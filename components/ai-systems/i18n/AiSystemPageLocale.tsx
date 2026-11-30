@@ -3,7 +3,7 @@ import {
   MessageCircle, Filter, CalendarDays, Clock, UserPlus, RefreshCw, Link2, PenLine, Image as ImageIcon, Euro, Repeat,
   Wrench, CreditCard, FileText, BarChart3, Sun, Network, Workflow, TrendingUp, ShieldCheck, Search, FolderOpen,
   Scale, Inbox, Languages, Users, Lock, Eye, BadgeCheck, Building2, BookOpen, Car, Plane, Receipt, Gavel, Phone, Check,
-  CalendarClock, Gift,
+  CalendarClock, Gift, ShoppingCart, Truck, Package, Tag, Megaphone, Store,
   type LucideIcon,
 } from "lucide-react";
 import { NAP } from "@/lib/seo/nap";
@@ -26,6 +26,7 @@ const ICONS: Record<AiIcon, LucideIcon> = {
   shield: ShieldCheck, search: Search, folder: FolderOpen, scale: Scale, inbox: Inbox, languages: Languages,
   users: Users, lock: Lock, eye: Eye, badge: BadgeCheck, building: Building2, book: BookOpen, car: Car, plane: Plane,
   receipt: Receipt, gavel: Gavel, phone: Phone, check: Check,
+  cart: ShoppingCart, truck: Truck, package: Package, tag: Tag, megaphone: Megaphone, store: Store,
 };
 
 function Ico({ name }: { name: AiIcon }) {

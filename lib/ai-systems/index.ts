@@ -4,6 +4,7 @@ import { lawFirms } from "./law-firms";
 import { clinics } from "./clinics";
 import { hotels } from "./hotels";
 import { restaurants } from "./restaurants";
+import { supermarkets } from "./supermarkets";
 import { tourism } from "./tourism";
 import { education } from "./education";
 import { igamingOperators } from "./igaming-operators";
@@ -13,7 +14,7 @@ import { businessAdmin } from "./business-admin";
 
 // Order here is the order on the /ai hub page. "Any business" stays last.
 export const AI_SYSTEMS: AiSystemContent[] = [
-  realEstate, lawFirms, clinics, hotels, restaurants, tourism, education,
+  realEstate, lawFirms, clinics, hotels, restaurants, supermarkets, tourism, education,
   igamingOperators, igamingSuppliers, igamingAffiliates, businessAdmin,
 ];
 
