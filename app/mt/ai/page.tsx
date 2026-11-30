@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FlagshipShell from "@/components/flagship/FlagshipShell";
 import { Arrow, WaForm, WaIcon, waLink } from "@/components/flagship/parts";
-import { LOCALE_INFO, SITE, hasTwins, localeAlternates, localeHref, localeUrl } from "@/lib/i18n/twins";
+import { LOCALE_INFO, SITE, hasTwins, isMtOnly, localeAlternates, localeHref, localeUrl } from "@/lib/i18n/twins";
 import { NAP } from "@/lib/seo/nap";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
 
@@ -38,6 +38,7 @@ const INDUSTRY_TEXT: { slug: string; name: string; line: string; schema: string 
   { slug: "clinics", name: "Kliniċi", line: "Tobba, dentisti u speċjalisti", schema: "Sistema tal-AI għall-kliniċi u l-isptarijiet privati" },
   { slug: "hotels", name: "Lukandi", line: "Lukandi u guesthouses", schema: "Sistema tal-AI għal-lukandi" },
   { slug: "restaurants", name: "Ristoranti", line: "Ristoranti, kafetteriji u bars", schema: "Sistema tal-AI għar-ristoranti" },
+  { slug: "supermarkets", name: "Supermarkits", line: "Supermarkits, malls u ħwienet kbar", schema: "Sistema tal-AI għas-supermarkits u l-ħwienet il-kbar" },
   { slug: "casinos", name: "Każinojiet", line: "Każinò, lukanda u poker room", schema: "Sistemi tal-AI u marketing għall-każinojiet" },
   { slug: "tourism", name: "Turiżmu", line: "Tours, dgħajjes u attivitajiet", schema: "Sistema tal-AI għan-negozji tat-turiżmu" },
   { slug: "education", name: "Skejjel", line: "Skejjel, kulleġġi u privat", schema: "Sistema tal-AI għall-iskejjel u l-kulleġġi" },
@@ -49,7 +50,7 @@ const INDUSTRY_TEXT: { slug: string; name: string; line: string; schema: string 
 
 const INDUSTRIES = INDUSTRY_TEXT.map((c) => {
   const path = `/ai/${c.slug}`;
-  const twin = hasTwins(path);
+  const twin = hasTwins(path) || isMtOnly(path);
   return { ...c, twin, href: twin ? localeHref(LOCALE, path) : path, url: localeUrl(twin ? LOCALE : "en", path) };
 });
 

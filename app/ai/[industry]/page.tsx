@@ -5,7 +5,7 @@ import AiSystemPage from "@/components/ai-systems/AiSystemPage";
 import { AI_SYSTEM_SLUGS, getAiSystem, nameInSentence } from "@/lib/ai-systems";
 import { NAP } from "@/lib/seo/nap";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
-import { twinLanguages } from "@/lib/i18n/twins";
+import { mtOnlyLanguages, twinLanguages } from "@/lib/i18n/twins";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 
 const BASE = "https://oarcdigital.com";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.metaTitle,
     description: c.metaDescription,
-    alternates: { canonical: url, languages: twinLanguages(`/ai/${c.slug}`) },
+    alternates: { canonical: url, languages: twinLanguages(`/ai/${c.slug}`) ?? mtOnlyLanguages(`/ai/${c.slug}`) },
     openGraph: {
       images: ogImageEntry(og),
       title: c.metaTitle,

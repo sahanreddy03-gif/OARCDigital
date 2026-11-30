@@ -1,6 +1,8 @@
-import { LOCALE_INFO, hasTwins, localeHref, type AnyLocale } from "@/lib/i18n/twins";
+import { LOCALE_INFO, hasTwins, isMtOnly, localeHref, type AnyLocale } from "@/lib/i18n/twins";
 
 const ORDER: readonly AnyLocale[] = ["en", "it", "mt"];
+/** Pages that exist in English and Maltese only (MT_ONLY in lib/i18n/twins.ts). */
+const ORDER_MT_ONLY: readonly AnyLocale[] = ["en", "mt"];
 
 const LEAD: Record<AnyLocale, string> = {
   en: "This page in",
@@ -11,7 +13,7 @@ const LEAD: Record<AnyLocale, string> = {
 /**
  * One quiet line that offers the same page in the other languages. It styles itself, so it
  * can sit on any page. Plain links (no JavaScript, no automatic redirect): the visitor chooses.
- * Renders nothing for a page that has no twins.
+ * Renders nothing for a page that has no twins. An English + Maltese page offers just those two.
  */
 export default function LanguageSwitch({
   current,
@@ -24,7 +26,8 @@ export default function LanguageSwitch({
   /** No own background or padding, for use inside the translated footer. */
   bare?: boolean;
 }) {
-  if (!hasTwins(path)) return null;
+  const order = hasTwins(path) ? ORDER : isMtOnly(path) ? ORDER_MT_ONLY : null;
+  if (!order) return null;
   return (
     <nav
       aria-label="Language"
@@ -41,7 +44,7 @@ export default function LanguageSwitch({
       }}
     >
       <span>{LEAD[current]}</span>
-      {ORDER.map((l) =>
+      {order.map((l) =>
         l === current ? (
           <span key={l} aria-current="true" style={{ color: "#fff", fontWeight: 700 }}>
             {LOCALE_INFO[l].label}

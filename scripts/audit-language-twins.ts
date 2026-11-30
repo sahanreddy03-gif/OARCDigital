@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { LOCALES, MT_ONLY, TWINS, localeHref } from "../lib/i18n/twins";
+import { AI_SYSTEM_SLUGS } from "../lib/ai-systems";
 
 const root = process.cwd();
 const fails: string[] = [];
@@ -35,7 +36,10 @@ function walk(dir: string, out: string[]): string[] {
 
 // Pages that exist in English and Maltese only.
 for (const p of MT_ONLY) {
-  if (!fs.existsSync(pageFile(p))) fails.push(`English page missing for ${p}`);
+  // English /ai/<industry> pages come from the shared app/ai/[industry] route.
+  const aiSlug = p.match(/^\/ai\/([^/]+)$/)?.[1];
+  const english = fs.existsSync(pageFile(p)) || (aiSlug !== undefined && AI_SYSTEM_SLUGS.includes(aiSlug));
+  if (!english) fails.push(`English page missing for ${p}`);
   const href = localeHref("mt", p);
   if (!fs.existsSync(pageFile(href))) fails.push(`missing ${href} (app${href}/page.tsx)`);
 }

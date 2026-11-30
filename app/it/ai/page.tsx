@@ -38,6 +38,7 @@ const INDUSTRY_TEXT: { slug: string; name: string; line: string; schema: string 
   { slug: "clinics", name: "Cliniche", line: "Medici, dentisti e specialisti", schema: "Sistema AI per cliniche e ospedali privati" },
   { slug: "hotels", name: "Hotel", line: "Hotel e guest house", schema: "Sistema AI per hotel" },
   { slug: "restaurants", name: "Ristoranti", line: "Ristoranti, caffè e bar", schema: "Sistema AI per ristoranti" },
+  { slug: "supermarkets", name: "Supermercati", line: "Supermercati, centri commerciali e retail", schema: "Sistema AI per supermercati e grande distribuzione" },
   { slug: "casinos", name: "Casinò", line: "Casinò, hotel e sala poker", schema: "Sistemi AI e marketing per casinò" },
   { slug: "tourism", name: "Turismo", line: "Tour, barche e attività", schema: "Sistema AI per attività turistiche" },
   { slug: "education", name: "Scuole", line: "Scuole, istituti e lezioni private", schema: "Sistema AI per scuole e istituti" },

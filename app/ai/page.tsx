@@ -34,6 +34,7 @@ const SHORT: Record<string, [string, string]> = {
   clinics: ["Clinics", "GPs, dentists and specialists"],
   hotels: ["Hotels", "Hotels and guesthouses"],
   restaurants: ["Restaurants", "Restaurants, cafés and bars"],
+  supermarkets: ["Supermarkets", "Supermarkets, malls and retail"],
   tourism: ["Tourism", "Tours, boats and activities"],
   education: ["Schools", "Schools, colleges and tuition"],
   "igaming-operators": ["iGaming operators", "Online casinos and sportsbooks"],

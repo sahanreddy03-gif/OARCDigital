@@ -7,7 +7,8 @@ export type AiIcon =
   | "image" | "euro" | "repeat" | "wrench" | "card" | "file" | "chart" | "sun"
   | "network" | "workflow" | "trending" | "shield" | "search" | "folder" | "scale"
   | "inbox" | "languages" | "users" | "lock" | "eye" | "badge" | "building" | "book"
-  | "car" | "plane" | "receipt" | "gavel" | "phone" | "check";
+  | "car" | "plane" | "receipt" | "gavel" | "phone" | "check"
+  | "cart" | "truck" | "package" | "tag" | "megaphone" | "store";
 
 export interface SourceLink { label: string; href: string }
 
