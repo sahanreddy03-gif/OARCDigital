@@ -74,6 +74,8 @@ export const SERVICE_ALIASES: Record<string, string> = {
   // Archived service: directory does not exist. Redirects to its canonical
   // counterpart so SEO equity consolidates instead of returning 404.
   "/services/branding-services": "/services/branding",
+  // Old social media URL (Google still crawls it): send it to the live page.
+  "/services/social-media-management": "/services/social-media-creative-management",
   // Task #116 (SEO Foundation) — duplicate / cannibalising service slugs
   // collapsed into canonical winners. Folders deleted; equity consolidates
   // on the target. See `.local/tasks/MASTER-seo-aeo-rebuild.md`.
