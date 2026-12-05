@@ -213,7 +213,7 @@ export default function ArticlePage({ article }: { article: BlogArticle }) {
           <div className="wrap">
             <h2 className="h2">{article.closing.title}</h2>
             <p className="lead">{article.closing.text}</p>
-            <WaForm id="article-plan" message={`${article.cta.whatsapp}{x}`} button={article.cta.label} placeholder={FIELD[locale]} label={FIELD[locale]} />
+            <WaForm locale={locale === "mt" ? "mt" : "en"} id="article-plan" message={`${article.cta.whatsapp}{x}`} button={article.cta.label} placeholder={FIELD[locale]} label={FIELD[locale]} />
             <p className="onote">
               <Link href={contact} data-testid="link-article-contact">{article.closing.contactLabel}</Link>
             </p>

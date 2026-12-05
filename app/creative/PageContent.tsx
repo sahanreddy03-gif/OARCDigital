@@ -21,6 +21,8 @@ import { SiInstagram, SiFacebook, SiTiktok, SiLinkedin, SiYoutube, SiGoogle, SiF
 import MinimalNav from '@/components/MinimalNav';
 import Footer from '@/components/Footer';
 import { NAP } from "@/lib/seo/nap";
+import EnquiryNextSteps from "@/components/EnquiryNextSteps";
+import { announceLead, leadWhatsAppUrl, openWhatsApp, type LeadDetails } from "@/lib/leadHandoff";
 import { ORG_SAMEAS } from "@/lib/schema";
 import AICreativeSection from '@/components/AICreativeSection';
 
@@ -534,12 +536,24 @@ function PricingModal({
   const [formData, setFormData] = useState({ name: '', email: '', company: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+  const details: LeadDetails = {
+    name: formData.name,
+    email: formData.email,
+    business: formData.company,
+    topic: selectedPackage ? `creative pricing (${selectedPackage})` : 'creative pricing',
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
     
     setIsSubmitting(true);
+    setSendFailed(false);
+    const failed = () => {
+      setSendFailed(true);
+      openWhatsApp(leadWhatsAppUrl(details));
+    };
     try {
       const response = await fetch('https://formspree.io/f/xlgavdlp', {
         method: 'POST',
@@ -559,9 +573,13 @@ function PricingModal({
       });
       if (response.ok) {
         setIsSubmitted(true);
+        announceLead('creative-pricing');
+      } else {
+        failed();
       }
     } catch (error) {
       console.error('Error:', error);
+      failed();
     }
     setIsSubmitting(false);
   };
@@ -639,6 +657,7 @@ function PricingModal({
                   {isSubmitting ? 'Sending...' : 'Get My Pricing'} <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </form>
+              {sendFailed && <EnquiryNextSteps details={details} failed className="mt-4 text-center" />}
 
               <p className="text-zinc-500 text-xs text-center mt-4">No spam, ever. Instant response guaranteed.</p>
             </>
@@ -649,6 +668,7 @@ function PricingModal({
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">Request Received!</h3>
               <p className="text-zinc-400">We'll send your custom pricing within 2 hours.</p>
+              <EnquiryNextSteps details={details} className="mt-5 text-left" />
               <Button 
                 onClick={onClose}
                 className="mt-6 bg-white/10 hover:bg-white/20 text-white px-8"

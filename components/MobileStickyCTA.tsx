@@ -13,7 +13,10 @@ export default function MobileStickyCTA() {
     pathname.startsWith("/h360") ||
     pathname.startsWith("/our-work") ||
     pathname.startsWith("/new-work") ||
-    pathname.startsWith("/aeo/digital-marketing-agency-malta")
+    pathname.startsWith("/aeo/digital-marketing-agency-malta") ||
+    // The offer page twins draw their own WhatsApp + Call bar on phones.
+    pathname.startsWith("/it/aeo/digital-marketing-agency-malta") ||
+    pathname.startsWith("/mt/aeo/digital-marketing-agency-malta")
   ) return null;
   const wa = whatsappUrl(pathname);
 

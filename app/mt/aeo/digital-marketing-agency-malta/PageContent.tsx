@@ -44,6 +44,18 @@ export default function PageContent({
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap"
       />
       <style dangerouslySetInnerHTML={{ __html: css }} />
+      {/* Phones: room under the page for the fixed WhatsApp + Call bar, so it never covers the price, text or footer,
+          and the site's floating chat buttons sit above the bar instead of on it. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            "@media (max-width:760px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}" +
+            '[data-testid=button-open-chat]{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}' +
+            '[data-testid=link-call-float]{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}}' +
+            // While a sheet (details form, team drawer) is open, the floating chat buttons stay out of its way.
+            'html:has(.veil:not([hidden])) [data-testid=button-open-chat],html:has(.veil:not([hidden])) [data-testid=link-call-float]{display:none!important}',
+        }}
+      />
       <div className={scopeClass} dangerouslySetInnerHTML={{ __html: markup }} />
     </LocalePage>
   );
