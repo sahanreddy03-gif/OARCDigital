@@ -10,6 +10,8 @@ import { m, AnimatePresence } from 'framer-motion';
 import Link from "next/link";
 import { SiWhatsapp } from 'react-icons/si';
 import { bookingUrl } from "@/lib/utm";
+import EnquiryNextSteps from "@/components/EnquiryNextSteps";
+import { announceLead, leadWhatsAppUrl, openWhatsApp, type LeadDetails } from "@/lib/leadHandoff";
 
 const pricingCategories = [
   {
@@ -363,10 +365,18 @@ function QuoteRequestForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [sendFailed, setSendFailed] = useState(false);
+  const details: LeadDetails = {
+    name: formData.name,
+    email: formData.email,
+    business: formData.company,
+    topic: formData.service ? `pricing (${formData.service})` : 'pricing',
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSendFailed(false);
     
     if (!formData.name.trim() || !formData.email.trim()) {
       setError('Please fill in your name and email');
@@ -378,7 +388,7 @@ function QuoteRequestForm() {
     try {
       const response = await fetch('https://formspree.io/f/xlgavdlp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           ...formData,
           source: 'Pricing Page - Quote Request',
@@ -388,11 +398,16 @@ function QuoteRequestForm() {
 
       if (response.ok) {
         setIsSubmitted(true);
+        announceLead('pricing');
       } else {
         setError('Something went wrong. Please try again.');
+        setSendFailed(true);
+        openWhatsApp(leadWhatsAppUrl(details));
       }
     } catch {
       setError('Connection error. Please try again.');
+      setSendFailed(true);
+      openWhatsApp(leadWhatsAppUrl(details));
     } finally {
       setIsSubmitting(false);
     }
@@ -413,14 +428,14 @@ function QuoteRequestForm() {
           We've received your details. Our team will get back to you within 24 hours with a custom pricing proposal tailored to your needs.
         </p>
         <a 
-          href="https://wa.me/35699263179?text=Hi%20OARC%20Digital%2C%20I%20just%20submitted%20a%20pricing%20request"
+          href={leadWhatsAppUrl(details)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-bold transition-all"
           data-testid="link-whatsapp-thankyou"
         >
           <SiWhatsapp className="w-5 h-5" />
-          Want a faster response? Chat now
+          Also send it on WhatsApp
         </a>
       </m.div>
     );
@@ -476,6 +491,7 @@ function QuoteRequestForm() {
         />
 
         {error && <p className="text-red-400 text-sm text-center">{error}</p>}
+        {sendFailed && <EnquiryNextSteps details={details} failed className="text-center" />}
 
         <Button 
           type="submit" 

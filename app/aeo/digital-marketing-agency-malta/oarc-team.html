@@ -556,12 +556,22 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .art *,.brun{animation:none!important}
   .cards{scroll-behavior:auto}
 }
+/* phones: one bar at the bottom, always there: WhatsApp left, call right. The page gets matching bottom padding (PageContent), so it never covers the price or text. */
+.mbar{display:none}
+@media (max-width:760px){
+  .wafab{display:none}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 rgba(11,11,11,.08),0 -12px 30px -20px rgba(11,11,11,.4)}
+  .mbar a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:999px;font:600 16px/1 var(--ui);text-decoration:none;white-space:nowrap}
+  .mbar .mwa{background:#1FA855;color:#fff}
+  .mbar .mcall{background:#0B0B0B;color:#fff}
+  .mbar svg{width:19px;height:19px;flex:none}
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head><body>
 
 <main id="top">
-<a class="wafab" href="https://wa.me/35679711799?text=Hi%20OARC.%20I%20saw%20the%20%E2%82%AC500%20team%20page." target="_blank" rel="noopener" data-testid="link-whatsapp-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp us</span></a>
+<a class="wafab" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener" data-testid="link-whatsapp-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp us</span></a>
 
 <!-- 1 · the promise and the offer -->
 <section class="hero">
@@ -590,7 +600,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
           <input id="o-site" autocomplete="url" enterkeyhint="go" placeholder="Your website or company name">
           <button class="btn btn-y ogo" type="submit">Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="onote"><a class="ofile" href="https://wa.me/35679711799?text=Hi%20OARC.%20Here%20are%20my%20company%20details%20for%20my%20custom%20plan." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Send files on WhatsApp</a></p>
+        <p class="onote"><a class="ofile" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Send files on WhatsApp</a></p>
       </div>
     </div>
   </div>
@@ -851,7 +861,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <p class="otop"><span class="otag"><i aria-hidden="true"></i>One-time offer</span><span class="olim">Never again</span></p>
       <p class="pprice"><s><span class="sr">Was </span>€3,500</s><span class="pbig">€500</span><span class="pmo">a month</span></p>
       <p class="pno">Yes, really. No card. No contract. Cancel any month.</p>
-      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hi%20OARC.%20I%20saw%20the%20%E2%82%AC500%20team%20page." target="_blank" rel="noopener">WhatsApp us</a></div>
+      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener">WhatsApp us</a></div>
       <p class="psmall">Everything we make stays yours. Your ad budget goes straight to Meta and Google, so you see every euro.</p>
     </div>
     <article class="mcard ai ln">
@@ -978,7 +988,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
         <input id="o-site2" autocomplete="url" enterkeyhint="go" placeholder="Your website or company name">
         <button class="btn btn-y" type="submit">Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
-      <a class="btn btn-o wa2" href="https://wa.me/35679711799?text=Hi%20OARC.%20I%20saw%20the%20%E2%82%AC500%20team%20page." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp us</a>
+      <a class="btn btn-o wa2" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp us</a>
     </div>
     <p class="fnote ln"><span>No card. No contract.</span><span>We come to you.</span><span>Your strategist calls the same day.</span></p>
   </div>
@@ -1012,9 +1022,10 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     </form>
     <div class="done" id="done" hidden>
       <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <h3>Got it. Your team has it.</h3>
+      <h3 id="dtitle">Got it. Your team has it.</h3>
       <p class="lede">We’ll reach you today to set up a visit.</p>
-      <p class="fine">WhatsApp is opening too. Press send there and add your photos.</p>
+      <p class="fine" id="dfine">WhatsApp is opening too. Press send there and add your photos.</p>
+      <a class="btn btn-k wide" id="dwa" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener" data-testid="link-done-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Open WhatsApp</a>
       <button class="btnline" type="button" data-close>Back to the page</button>
     </div>
   </div>
@@ -1032,6 +1043,9 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <button class="btn btn-k wide" type="button" data-start>Meet your team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </div>
+
+<!-- phones: always-visible contact bar -->
+<nav class="mbar" aria-label="Contact OARC"><a class="mwa" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener" data-testid="link-bar-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp us</span></a><a class="mcall" href="tel:+35679711799" data-testid="link-bar-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a></nav>
 
 <script>
 (function(){
@@ -1170,9 +1184,11 @@ $("#details").addEventListener("submit",function(e){
   if(!co) miss.push("your company name"); if(ph.length<8) miss.push("a phone number"); if(em&&!/^\S+@\S+\.\S+$/.test(em)) miss.push("a valid email");
   var err=$("#derr"); if(miss.length){ err.textContent="Add "+miss.join(", ").replace(/, ([^,]*)$/," and $1")+" so your team can reach you."; err.hidden=false; return; }
   err.hidden=true; $("#details").hidden=true; $("#done").hidden=false;
-  var msg=[planMode?"Hi OARC. Send me my custom plan (€500 team).":"Hi OARC. I want the €500 team.","Company: "+co,"Phone: "+$("#d-ph").value,"Email: "+em,"Website: "+($("#d-web").value||""),"Instagram: "+($("#d-ig").value||""),"Ask: "+((document.getElementById("need")&&document.getElementById("need").value)||"")].join("\n");
-  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta",transcript:msg})}).catch(function(){}); }catch(err){}
-  window.open("https://wa.me/35679711799?text="+encodeURIComponent(msg),"_blank","noopener");
+  var msg=["Hi OARC, I'm on your €500 offer page. Can you send me the details?","Company: "+co,"Phone: "+$("#d-ph").value,"Email: "+em,"Website: "+($("#d-web").value||""),"Instagram: "+($("#d-ig").value||""),"Ask: "+((document.getElementById("need")&&document.getElementById("need").value)||"")].join("\n");
+  var wurl="https://wa.me/35679711799?text="+encodeURIComponent(msg); $("#dwa").href=wurl;
+  var sendFailed=function(){ $("#dtitle").textContent='Almost there.'; $("#dfine").textContent='Our inbox did not get it. Press send in WhatsApp so your team gets it.'; };
+  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
+  window.open(wurl,"_blank","noopener");
 });
 
 /* team carousel */

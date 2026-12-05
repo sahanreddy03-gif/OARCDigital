@@ -38,6 +38,10 @@ export interface AiStrings {
   formSubmit: string;
   formSent: string;
   formError: string;
+  /** Link after a sent form: the same details on WhatsApp. */
+  formAlsoWa: string;
+  /** Link after a failed send: WhatsApp with the details typed in. */
+  formSendWa: string;
   /** Text pre-written into WhatsApp. {business} = c.business, a bare noun ("hotel", "studio legale"). */
   waDemo: string;
   waOffer: string;
@@ -75,6 +79,8 @@ export const AI_STRINGS: Record<Locale, AiStrings> = {
     formSubmit: "Voglio il mio mese gratuito",
     formSent: "Ricevuto. Ti scriviamo oggi.",
     formError: "L'invio non è riuscito. Scrivici su WhatsApp.",
+    formAlsoWa: "Mandalo anche su WhatsApp",
+    formSendWa: "Mandalo su WhatsApp",
     waDemo: "Ciao OARC, vorrei prenotare una demo. La mia attività: {business}.",
     waOffer: "Ciao OARC, vorrei richiedere il primo mese gratuito del sistema AI. La mia attività: {business}, a Malta.",
     thousands: ".",
@@ -107,6 +113,8 @@ export const AI_STRINGS: Record<Locale, AiStrings> = {
     formSubmit: "Irrid ix-xahar b'xejn tiegħi",
     formSent: "Waslitilna. Niktbulek illum.",
     formError: "Ma ntbagħtitx. Ipprova fuq WhatsApp minflok.",
+    formAlsoWa: "Ibagħtu wkoll fuq WhatsApp",
+    formSendWa: "Ibagħtu fuq WhatsApp",
     waDemo: "Hello OARC, nixtieq nibbukkja demo. In-negozju tiegħi: {business}.",
     waOffer: "Hello OARC, nixtieq nieħu l-ewwel xahar b'xejn tas-sistema tal-AI. In-negozju tiegħi: {business}, f'Malta.",
     thousands: ",",

@@ -140,7 +140,7 @@ export default function WebDevelopmentAgencyMaltaMt({ faqs }: Props) {
                 <p className="otop"><span className="otag">{"B'xejn"}</span><span className="olim">Fi 48 siegħa</span></p>
                 <h2>{"Il-pjan b'xejn għall-websajt tiegħek."}</h2>
                 <p>{"Ibgħatilna isem in-negozju tiegħek. Fi 48 siegħa tirċievi pjan għall-websajt tiegħek: x'għandha tgħid, kif għandha tidher u x'teħtieġ biex tbigħ."}</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={NAME} label={NAME} />
+                <WaForm locale="mt" id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={NAME} label={NAME} />
                 <p className="onote"><span>Jiftaħ WhatsApp. L-ebda telefonata. L-ebda formola twila.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Jew ikseb il-prezz tiegħek</a></p>
               </div>
 
@@ -383,7 +383,7 @@ export default function WebDevelopmentAgencyMaltaMt({ faqs }: Props) {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Agħmel il-websajt tiegħek <i>l-aqwa bejjiegħa tiegħek.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={NAME} label={NAME} />
+            <WaForm locale="mt" id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={NAME} label={NAME} />
             <p className="onote"><span>{"B'xejn. Fi 48 siegħa. Jiftaħ WhatsApp."}</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Jew ikseb il-prezz tiegħek</a></p>
             <p className="home">{"Il-web huwa wieħed mit-8 dipartimenti ta' OARC Digital. Issibna hawn: "}{NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode}.</p>
           </div>

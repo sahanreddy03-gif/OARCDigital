@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import EnquiryNextSteps from '@/components/EnquiryNextSteps';
+import { announceLead, leadWhatsAppUrl, openWhatsApp, type LeadDetails } from '@/lib/leadHandoff';
 
 type Props = {
   leadName: string;
@@ -17,6 +18,10 @@ export default function GuideLeadForm({ leadName, ctaLabel }: Props) {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) return;
     setStatus('loading');
+    const failed = () => {
+      setStatus('error');
+      openWhatsApp(leadWhatsAppUrl(typed));
+    };
     try {
       const res = await fetch('https://formspree.io/f/xlgavdlp', {
         method: 'POST',
@@ -33,11 +38,23 @@ export default function GuideLeadForm({ leadName, ctaLabel }: Props) {
           timestamp: new Date().toISOString(),
         }),
       });
-      setStatus(res.ok ? 'done' : 'error');
+      if (res.ok) {
+        setStatus('done');
+        announceLead('guide');
+      } else {
+        failed();
+      }
     } catch {
-      setStatus('error');
+      failed();
     }
   }
+
+  const typed: LeadDetails = {
+    name: form.name,
+    email: form.email,
+    business: form.company,
+    topic: leadName,
+  };
 
   if (status === 'done') {
     return (
@@ -48,6 +65,7 @@ export default function GuideLeadForm({ leadName, ctaLabel }: Props) {
         <EnquiryNextSteps
           name={form.name}
           topic="the guide"
+          details={{ ...typed, topic: `the guide (${leadName})` }}
           lead="Want to talk it through now?"
           tone="light"
           className="mt-4"
@@ -84,7 +102,12 @@ export default function GuideLeadForm({ leadName, ctaLabel }: Props) {
         <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} />
         <span>Send OARC insights for Malta operators (optional)</span>
       </label>
-      {status === 'error' && <p className="lp-form-error">Something failed—try again or email hello@oarcdigital.com.</p>}
+      {status === 'error' && (
+        <>
+          <EnquiryNextSteps details={typed} failed tone="light" className="mb-3" />
+          <p className="lp-form-error">Something failed—try again or email hello@oarcdigital.com.</p>
+        </>
+      )}
       <button type="submit" className="lp-cta lp-cta-full" disabled={status === 'loading'}>
         {status === 'loading' ? 'Sending…' : ctaLabel}
       </button>

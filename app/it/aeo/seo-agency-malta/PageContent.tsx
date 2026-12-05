@@ -118,7 +118,7 @@ export default function SEOAgencyMalta({ faqs }: Props) {
                 <p className="otop"><span className="otag">Gratis</span><span className="olim">In 48 ore</span></p>
                 <h2>Il tuo piano di posizionamento gratuito.</h2>
                 <p>Mandaci il nome della tua attività. In 48 ore ricevi un piano che mostra dove sei oggi, e come arrivare in cima.</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Voglio il mio piano" placeholder={FIELD} label={FIELD} />
+                <WaForm locale="it" id="blueprint" message={BLUEPRINT} button="Voglio il mio piano" placeholder={FIELD} label={FIELD} />
                 <p className="onote"><span>Si apre WhatsApp. Niente chiamate. Niente moduli lunghi.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Oppure chiedi il prezzo</a></p>
               </div>
 
@@ -370,7 +370,7 @@ export default function SEOAgencyMalta({ faqs }: Props) {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Non lasciare che la risposta <i>sia il tuo concorrente.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Voglio il mio piano" placeholder={FIELD} label={FIELD} />
+            <WaForm locale="it" id="blueprint2" message={BLUEPRINT} button="Voglio il mio piano" placeholder={FIELD} label={FIELD} />
             <p className="onote"><span>Gratis. In 48 ore. Si apre WhatsApp.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Oppure chiedi il prezzo</a></p>
             <p className="home">
               La ricerca è uno degli 8 reparti di OARC Digital.

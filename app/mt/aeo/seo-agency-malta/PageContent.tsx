@@ -118,7 +118,7 @@ export default function SEOAgencyMalta({ faqs }: Props) {
                 <p className="otop"><span className="otag">{"B'xejn"}</span><span className="olim">Fi 48 siegħa</span></p>
                 <h2>{"Il-pjan tar-ranking b'xejn tiegħek."}</h2>
                 <p>{"Ibgħatilna isem in-negozju tiegħek. Fi 48 siegħa tirċievi pjan li juri fejn tinsab illum, u kif titla' fuq nett."}</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={FIELD} label={FIELD} />
+                <WaForm locale="mt" id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={FIELD} label={FIELD} />
                 <p className="onote"><span>Jiftaħ WhatsApp. Bla telefonata. Bla formola twila.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Jew ikseb il-prezz tiegħek</a></p>
               </div>
 
@@ -370,7 +370,7 @@ export default function SEOAgencyMalta({ faqs }: Props) {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Tħallix lill-kompetitur tiegħek <i>ikun it-tweġiba.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={FIELD} label={FIELD} />
+            <WaForm locale="mt" id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={FIELD} label={FIELD} />
             <p className="onote"><span>{"B'xejn. Fi 48 siegħa. Jiftaħ WhatsApp."}</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Jew ikseb il-prezz tiegħek</a></p>
             <p className="home">
               {"It-tfittxija hija wieħed mit-8 dipartimenti ta' OARC Digital. Issibna hawn: "}{NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode}.

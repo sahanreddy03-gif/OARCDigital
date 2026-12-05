@@ -33,9 +33,16 @@ export function SearchIcon() {
   );
 }
 
+const CONTACT_FIELD = {
+  en: "Your phone or email",
+  it: "Il tuo telefono o email",
+  mt: "It-telefon jew l-email tiegħek",
+} as const;
+
 /**
- * One box, one button. The visitor types a business name and WhatsApp opens with the
- * message written for them. `message` must contain `{x}` where the name goes.
+ * The box: business name, phone or email, one button. On submit (FlagshipShell) the
+ * details go to the OARC inbox first (/api/leads, Formspree), then WhatsApp opens with
+ * the message written for them. `message` must contain `{x}` where the name goes.
  * Without JavaScript the form still sends the name to wa.me as the message.
  */
 export function WaForm({
@@ -45,6 +52,7 @@ export function WaForm({
   placeholder = "Your business name",
   label = "Your business name",
   buttonClass = "btn btn-y",
+  locale = "en",
 }: {
   id: string;
   message: string;
@@ -52,14 +60,19 @@ export function WaForm({
   placeholder?: string;
   label?: string;
   buttonClass?: string;
+  locale?: "en" | "it" | "mt";
 }) {
+  const contact = CONTACT_FIELD[locale];
   return (
     <form className="wa" data-wa={message} action={`https://wa.me/${FLAGSHIP_WA}`} method="get" target="_blank" data-testid={`form-${id}`}>
       <label className="sr" htmlFor={id}>{label}</label>
-      <input id={id} name="text" autoComplete="organization" enterKeyHint="send" placeholder={placeholder} data-testid={`input-${id}`} />
+      <input id={id} name="text" autoComplete="organization" placeholder={placeholder} data-testid={`input-${id}`} />
+      <label className="sr" htmlFor={`${id}-contact`}>{contact}</label>
+      <input id={`${id}-contact`} name="contact" autoComplete="tel" enterKeyHint="send" placeholder={contact} data-testid={`input-${id}-contact`} />
       <button className={buttonClass} type="submit" data-testid={`button-${id}`}>
         {button} <Arrow />
       </button>
+      <p className="wok" role="status" hidden data-testid={`status-${id}`} />
     </form>
   );
 }
