@@ -272,7 +272,7 @@ export default function PageContent() {
         <section className={`${s.section} ${a.sky}`}>
           <div className={s.wrap}>
             <div className={s.pair}>
-              <h2 className={a.big}>Need something bigger?<br /> We build that too.</h2>
+              <h2 className={`${a.big} ${a.mid}`}>Need something bigger?<br /> We build that too.</h2>
               <p className={s.lead}>Apps, AI tools, websites and whole systems, designed and built by our own team.</p>
             </div>
             <div className={a.tags}>{custom.map(([name, slug]) => (<Link href={`/services/${slug}`} key={slug}>{name}</Link>))}</div>

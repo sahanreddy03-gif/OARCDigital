@@ -40,7 +40,7 @@
 .also a { text-decoration:underline; text-underline-offset:4px; margin-right:18px; }
 
 /* Tom */
-.tom .big { font-size:clamp(2.3rem,4.5vw,4.4rem); }
+.tom .big,.big.mid { font-size:clamp(2.3rem,4.5vw,4.4rem); }
 .tom { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,90px); align-items:center; }
 .tom ul { list-style:none; margin:clamp(22px,2.4vw,34px) 0; padding:0; }
 .tom li { border-top:1px solid rgba(255,255,255,.2); padding:13px 0; font-size:clamp(1.1rem,1.5vw,1.4rem); letter-spacing:-.01em; }
