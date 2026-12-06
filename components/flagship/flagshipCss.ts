@@ -70,10 +70,13 @@ export const FLAGSHIP_CSS = `
 .fs .ocard>.otop{margin-top:0;font-size:13px;color:var(--kt)}
 .fs .ocard h2,.fs .ocard h3{margin-top:22px;font:400 clamp(34px,3.5vw,52px)/1 var(--se);letter-spacing:-.015em}
 .fs .ocard>p{margin-top:14px;font-size:16.5px;line-height:1.5;color:var(--kmute);max-width:44ch}
-.fs .wa{display:flex;gap:8px;margin-top:auto;padding-top:26px}
-.fs .wa input{flex:1;min-width:0;height:56px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0B0B0B;font:500 16.5px/1 var(--ui)}
+.fs .wa{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
+.fs .wa input{flex:1 1 190px;min-width:0;height:56px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0B0B0B;font:500 16.5px/1 var(--ui)}
 .fs .wa input::placeholder{color:#6f6e69}
-.fs .wa.bad input{box-shadow:0 0 0 3px #FF4B4B}
+.fs .wa .btn{flex:1 1 100%}
+.fs .wa input.bad{box-shadow:0 0 0 3px #FF4B4B}
+.fs .wa .wok{flex:1 1 100%;margin:4px 0 0;font-size:14.5px;line-height:1.4}
+.fs .wa .wok[hidden]{display:none}
 .fs .onote{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14.5px;color:var(--kmute)}
 .fs .onote a{color:var(--kt)}
 
@@ -217,7 +220,7 @@ export const FLAGSHIP_CSS = `
 @media (max-width:520px){
   .fs .wa{flex-direction:column}
   .fs .wa input{flex:none;width:100%}
-  .fs .wa .btn{width:100%}
+  .fs .wa .btn,.fs .wa .wok{flex:none;width:100%}
   .fs .screens{grid-template-columns:minmax(0,1fr)}
   .fs .scr.s-hide{display:none}
   .fs .btn{white-space:normal;text-align:center;line-height:1.15;padding:14px 22px}

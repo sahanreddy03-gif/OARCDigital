@@ -221,7 +221,7 @@ export default function AiHubPageMt() {
                 <p className="otop"><span className="otag">{"B'xejn"}</span><span className="olim">Fi 48 siegħa</span></p>
                 <h2>{"Il-pjan tal-AI tiegħek, b'xejn."}</h2>
                 <p>{"L-industrija tiegħek mhix hawn? Nibnu s-sistema madwarek. Ibgħatilna isem in-negozju tiegħek u fi 48 siegħa tirċievi mappa tax-xogħlijiet li l-intelliġenza artifiċjali (AI) tista' tneħħi minn fuq it-tim tiegħek."}</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={BUSINESS_NAME} label={BUSINESS_NAME} />
+                <WaForm locale="mt" id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={BUSINESS_NAME} label={BUSINESS_NAME} />
                 <p className="onote"><span>Jiftaħ WhatsApp. Bla telefonati. Bla formoli twal.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Jew ikseb il-prezz tiegħek</a></p>
               </div>
 
@@ -407,7 +407,7 @@ export default function AiHubPageMt() {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Ħalli l-AI tagħmel <i>ix-xogħol tedjanti.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={BUSINESS_NAME} label={BUSINESS_NAME} />
+            <WaForm locale="mt" id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder={BUSINESS_NAME} label={BUSINESS_NAME} />
             <p className="onote"><span>{"B'xejn. Fi 48 siegħa. Jiftaħ WhatsApp."}</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Jew ikseb il-prezz tiegħek</a></p>
             <p className="home">{"Id-dipartiment tal-AI u t-teknoloġija huwa wieħed mit-8 dipartimenti ta' OARC Digital. Issibna hawn: "}{NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode}.</p>
           </div>

@@ -1,5 +1,6 @@
 import type { InsertLead, Lead } from "@shared/schema";
 import { storage } from "@/lib/storage";
+import { sendEnquiry } from "@/lib/enquiry";
 import { z } from "zod";
 
 export const enquiryRequestSchema = z
@@ -31,47 +32,32 @@ export type LeadSubmission = {
   subject?: string;
 };
 
-// Formspree rejects the whole submission (422) when `_replyto` is not a valid
-// email. `contact` is often a phone number, or "phone · email" from the offer
-// page, so only pass an email that is actually in it.
-function replyToEmail(contact: string): string | undefined {
-  return contact.match(/[^\s@·,;<>()]+@[^\s@·,;<>()]+\.[a-z]{2,}/i)?.[0];
-}
+async function notifyByEmail(payload: LeadSubmission): Promise<boolean> {
+  return sendEnquiry({
+    _subject: payload.subject ?? `New OARC enquiry — ${payload.name} (${payload.service})`,
+    name: payload.name,
+    contact: payload.contact,
+    company: payload.company ?? "",
+    service: payload.service,
+    theme: payload.theme ?? "",
+    source: payload.source ?? "ARC Chat",
+    transcript: payload.transcript ?? "",
+    message:
+      payload.message ??
+      `New OARC enquiry — ${payload.name} | Interest: ${payload.service}` +
+        (payload.theme ? ` | Theme: ${payload.theme}` : "") +
+        (payload.transcript ? `
 
-async function notifyFormspree(payload: LeadSubmission): Promise<boolean> {
-  const replyTo = replyToEmail(payload.contact);
-  const response = await fetch("https://formspree.io/f/xlgavdlp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      ...(replyTo ? { _replyto: replyTo } : {}),
-      _subject: payload.subject ?? `New OARC enquiry — ${payload.name} (${payload.service})`,
-      name: payload.name,
-      contact: payload.contact,
-      company: payload.company ?? "",
-      service: payload.service,
-      theme: payload.theme ?? "",
-      source: payload.source ?? "ARC Chat",
-      transcript: payload.transcript ?? "",
-      message:
-        payload.message ??
-        `New OARC enquiry — ${payload.name} | Interest: ${payload.service}` +
-          (payload.theme ? ` | Theme: ${payload.theme}` : "") +
-          (payload.transcript ? `\n\n--- Context ---\n${payload.transcript}` : ""),
-    }),
+--- Context ---
+${payload.transcript}` : ""),
   });
-
-  // Deliberately log only an operational status. Contact details and message
-  // content must never enter application logs.
-  if (!response.ok) console.error("Formspree notification returned non-2xx", response.status);
-  return response.ok;
 }
 
 export async function submitLead(payload: LeadSubmission): Promise<{
   emailed: boolean;
   lead: Lead | null;
 }> {
-  const emailed = await notifyFormspree(payload);
+  const emailed = await notifyByEmail(payload);
   let lead: Lead | null = null;
 
   // Email delivery remains the primary path. Database persistence is only the

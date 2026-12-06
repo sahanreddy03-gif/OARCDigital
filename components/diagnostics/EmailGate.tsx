@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { m } from "framer-motion";
 import { Mail, Lock, CheckCircle2, ArrowRight } from "lucide-react";
+import EnquiryNextSteps from "@/components/EnquiryNextSteps";
+import { announceLead, leadWhatsAppUrl, openWhatsApp } from "@/lib/leadHandoff";
 
 interface EmailGateProps {
   toolName: string;
@@ -15,6 +17,7 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
   const [name, setName] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [sendFailed, setSendFailed] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,6 +28,7 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
     }
     setStatus("submitting");
     setErrorMsg("");
+    setSendFailed(false);
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -39,9 +43,12 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
       const data = await res.json();
       if (!res.ok || data?.error) throw new Error(data?.error || "Submit failed");
       setStatus("success");
+      announceLead("diagnostics");
       onUnlock?.(email.trim());
     } catch (err) {
       setStatus("error");
+      setSendFailed(true);
+      openWhatsApp(leadWhatsAppUrl(leadDetails));
       setErrorMsg(
         err instanceof Error && err.message
           ? err.message
@@ -49,6 +56,8 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
       );
     }
   };
+
+  const leadDetails = { name: name.trim(), email: email.trim(), topic: `the ${toolName} report` };
 
   if (status === "success") {
     return (
@@ -61,6 +70,7 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
         <p className="text-sm text-zinc-400">
           The complete {toolName} report is now showing on this page.
         </p>
+        <EnquiryNextSteps details={leadDetails} lead="Want us to walk you through it?" className="mt-5" />
       </div>
     );
   }
@@ -121,6 +131,7 @@ export default function EmailGate({ toolName, rowsHidden, onUnlock }: EmailGateP
         {status === "error" && errorMsg && (
           <p className="text-xs text-red-400" data-testid="text-gate-error">{errorMsg}</p>
         )}
+        {status === "error" && sendFailed && <EnquiryNextSteps details={leadDetails} failed />}
         <p className="text-[10px] text-zinc-500">
           We keep your email for one optional follow-up, and that is it. GDPR rules apply.
         </p>

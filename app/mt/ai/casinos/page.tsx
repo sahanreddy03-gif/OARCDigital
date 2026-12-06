@@ -202,7 +202,7 @@ export default function AiCasinosPageMt() {
                 <p className="otop"><span className="otag">{"B'xejn"}</span><span className="olim">Fi 48 siegħa</span></p>
                 <h2>{"Il-pjan b'xejn għall-każinò tiegħek."}</h2>
                 <p>{"Ibgħatilna isem il-każinò jew il-lukanda tiegħek. Fi 48 siegħa tirċievi pjan: fejn qed jintilfu l-mistednin, fejn qed jintilef il-ħin tal-istaff, u x'għandu jinbena l-ewwel."}</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder="Isem il-każinò jew il-lukanda tiegħek" label="Isem il-każinò jew il-lukanda tiegħek" />
+                <WaForm locale="mt" id="blueprint" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder="Isem il-każinò jew il-lukanda tiegħek" label="Isem il-każinò jew il-lukanda tiegħek" />
                 <p className="onote"><span>Jiftaħ WhatsApp. L-ebda telefonata. L-ebda formola twila.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Jew ikseb il-prezz tiegħek</a></p>
               </div>
 
@@ -527,7 +527,7 @@ export default function AiCasinosPageMt() {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Żomm is-sala <i>mimlija.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder="Isem il-każinò jew il-lukanda tiegħek" label="Isem il-każinò jew il-lukanda tiegħek" />
+            <WaForm locale="mt" id="blueprint2" message={BLUEPRINT} button="Irrid il-pjan tiegħi" placeholder="Isem il-każinò jew il-lukanda tiegħek" label="Isem il-każinò jew il-lukanda tiegħek" />
             <p className="onote"><span>{"B'xejn. Fi 48 siegħa. Jiftaħ WhatsApp."}</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Jew ikseb il-prezz tiegħek</a></p>
             <p className="home">Issib lil OARC Digital hawn: {NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode}. {"Għall-adulti biss. Jekk jogħġbok ilgħab b'mod responsabbli."}</p>
           </div>

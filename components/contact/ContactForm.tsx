@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Send } from "lucide-react";
 import { NAP } from "@/lib/seo/nap";
+import { announceLead, leadWhatsAppUrl, openWhatsApp, type LeadDetails } from "@/lib/leadHandoff";
 import EnquiryNextSteps from "@/components/EnquiryNextSteps";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -15,7 +16,7 @@ type ContactFormProps = {
   successMessage?: string;
 };
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xlgavdlp";
+const ENQUIRY_ENDPOINT = "/api/enquiry";
 
 export default function ContactForm({
   funnelTheme,
@@ -24,6 +25,7 @@ export default function ContactForm({
 }: ContactFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [sentName, setSentName] = useState("");
+  const [details, setDetails] = useState<LeadDetails>({});
   const isBlueprintForm = funnelTheme !== undefined;
   const fieldClasses = isBlueprintForm
     ? "bg-white/5 border-white/10 text-white placeholder:text-zinc-600 focus:border-[#c8102e]/60 focus:ring-1 focus:ring-[#c8102e]/30 transition-all"
@@ -34,8 +36,16 @@ export default function ContactForm({
     setStatus("sending");
     const form = e.currentTarget;
     const data = new FormData(form);
+    const typed: LeadDetails = {
+      name: String(data.get("name") ?? ""),
+      business: String(data.get("company") ?? ""),
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+      topic: funnelTheme,
+    };
+    setDetails(typed);
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(ENQUIRY_ENDPOINT, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
@@ -43,12 +53,15 @@ export default function ContactForm({
       if (res.ok) {
         setSentName(String(data.get("name") ?? ""));
         setStatus("success");
+        announceLead("contact");
         form.reset();
       } else {
         setStatus("error");
+        openWhatsApp(leadWhatsAppUrl(typed, "en"));
       }
     } catch {
       setStatus("error");
+      openWhatsApp(leadWhatsAppUrl(typed, "en"));
     }
   }
 
@@ -174,19 +187,17 @@ export default function ContactForm({
               <EnquiryNextSteps
                 name={sentName}
                 topic={funnelTheme}
+                details={details}
                 lead="Want a faster answer? Pick one:"
                 className="mt-4 text-center"
               />
             </div>
           )}
           {status === "error" && (
-            <p
-              role="alert"
-              data-testid="text-form-error"
-              className="text-red-400 text-center text-sm font-medium"
-            >
-              Something went wrong. Email us at {NAP.email}
-            </p>
+            <div role="alert" data-testid="text-form-error" className="rounded-xl border border-amber-400/30 bg-amber-400/5 p-4">
+              <EnquiryNextSteps name={sentName} topic={funnelTheme} details={details} failed className="text-center" />
+              <p className="mt-3 text-center text-xs text-zinc-400">Something went wrong. Email us at {NAP.email}</p>
+            </div>
           )}
 
           <p className="text-xs text-center text-zinc-500">
