@@ -5,38 +5,47 @@ export const runtime = "edge";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
-// Gallery look: near-black, ivory serif headline, hairline frame. No green.
-const BG = "#0b0b0c";
-const INK = "#f4efe6"; // warm ivory
-const MUTED = "#8f8a82";
-const LINE = "rgba(244,239,230,0.22)";
+// Share card (link preview) for every page that uses /og.
+// Style: one bold brand colour + giant name (like DEPT) over a strip of real
+// client work (like Instrument). No small text. Each page gets its own mix
+// and order of work photos, picked from the page title, so links look
+// different but always on-brand.
 
-// Shorten to at most `max` characters (ellipsis included), cutting at the last
-// whole word so cards never end mid-word ("…how to beat comp…"). Falls back to
-// a hard cut only when one word would eat most of the space (e.g. a long URL).
-function clamp(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const head = text.slice(0, max);
-  const lastSpace = head.lastIndexOf(" ");
-  const kept = lastSpace > max * 0.6 ? head.slice(0, lastSpace) : head.slice(0, max - 1);
-  return kept.replace(/[\s.,;:\-–—]+$/, "") + "…";
+const ORANGE = "#f26f22";
+const INK = "#16181d";
+
+// Real client work, 360x360, in public/og/work/.
+const WORK_COUNT = 8;
+const TILES = 5;
+
+// Small stable hash so the same page always gets the same photos.
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
 }
 
-// The wordmark is already on the card, so drop a trailing "| OARC Digital".
-function stripBrand(title: string): string {
-  const t = title.replace(/\s*[|–—-]\s*OARC Digital\s*$/i, "").trim();
-  return t || title;
+function pickTiles(seed: number): number[] {
+  const order = Array.from({ length: WORK_COUNT }, (_, i) => i);
+  let s = seed || 1;
+  for (let i = order.length - 1; i > 0; i--) {
+    s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0;
+    const j = s % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order.slice(0, TILES);
 }
 
-// Load Instrument Serif (the site's display serif) from Google Fonts, subset
-// to the characters on this card. Any failure falls back to the default font,
-// so the card always renders.
-async function loadSerif(text: string): Promise<ArrayBuffer | null> {
+// Instrument Serif (the site's display serif) from Google Fonts, subset to
+// the letters used. On any failure the card still renders in the default font.
+async function loadSerif(text: string, italic: boolean): Promise<ArrayBuffer | null> {
   try {
+    const family = italic ? "Instrument+Serif:ital@1" : "Instrument+Serif";
     const css = await (
-      await fetch(
-        `https://fonts.googleapis.com/css2?family=Instrument+Serif&text=${encodeURIComponent(text)}`,
-      )
+      await fetch(`https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`)
     ).text();
     const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
     if (!url) return null;
@@ -47,28 +56,24 @@ async function loadSerif(text: string): Promise<ArrayBuffer | null> {
   }
 }
 
-// Each /og URL fully describes its card (title/subtitle/eyebrow in the query),
-// so the PNG can be cached: 1 day in browsers, 7 days at the Vercel edge.
+// Each /og URL fully describes its card, so the PNG can be cached:
+// 1 day in browsers, 7 days at the Vercel edge.
 const CACHE_CONTROL =
   "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
 
 export async function GET(req: NextRequest): Promise<ImageResponse> {
-  const { searchParams } = new URL(req.url);
-  const title = clamp(stripBrand(searchParams.get("title") || "OARC Digital"), 80);
-  const subtitle = clamp(
-    searchParams.get("subtitle") ||
-      "Malta's first Creative + AI Systems Agency",
-    130,
-  );
-  const eyebrow = clamp(searchParams.get("eyebrow") || "Malta", 40);
+  const { searchParams, origin } = new URL(req.url);
+  const key = `${searchParams.get("title") || ""}|${searchParams.get("eyebrow") || ""}`;
+  const tiles = pickTiles(hash(key));
 
-  // Subset covers every character on the card, so no glyph falls back to
-  // another font and the whole card stays in one typeface.
-  const serif = await loadSerif(
-    `${title}${subtitle}${eyebrow.toUpperCase()}OARC DIGITALoarcdigital.comBirkirkara · Malta`,
-  );
-  const face = serif ? "Instrument Serif" : "sans-serif";
-  const big = title.length > 48 ? 72 : 92;
+  const [regular, italic] = await Promise.all([
+    loadSerif("OARC", false),
+    loadSerif("Digital", true),
+  ]);
+  const fonts = [
+    ...(regular ? [{ name: "Serif", data: regular, style: "normal" as const, weight: 400 as const }] : []),
+    ...(italic ? [{ name: "Serif", data: italic, style: "italic" as const, weight: 400 as const }] : []),
+  ];
 
   return new ImageResponse(
     (
@@ -77,90 +82,55 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: BG,
-          padding: 28,
-          fontFamily: face,
+          flexDirection: "column",
+          background: `linear-gradient(135deg, #f7843f 0%, ${ORANGE} 45%, #d9561a 100%)`,
+          fontFamily: fonts.length ? "Serif" : "sans-serif",
+          color: INK,
+          overflow: "hidden",
         }}
       >
         <div
           style={{
-            flex: 1,
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            border: `1px solid ${LINE}`,
-            padding: "48px 60px 44px",
+            alignItems: "baseline",
+            padding: "10px 0 0 64px",
+            lineHeight: 1,
           }}
         >
+          <div style={{ display: "flex", fontSize: 300, letterSpacing: -12 }}>OARC</div>
           <div
             style={{
               display: "flex",
-              justifyContent: "space-between",
-              color: INK,
-              fontSize: 20,
-              letterSpacing: 6,
-              textTransform: "uppercase",
+              fontSize: 170,
+              letterSpacing: -5,
+              fontStyle: "italic",
+              marginLeft: 34,
             }}
           >
-            <div style={{ display: "flex" }}>OARC Digital</div>
-            <div style={{ display: "flex", color: MUTED }}>{eyebrow}</div>
+            Digital
           </div>
+        </div>
 
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div
+        <div style={{ display: "flex", gap: 22, marginTop: 8, marginLeft: -70 }}>
+          {tiles.map((n, i) => (
+            <img
+              key={n}
+              src={`${origin}/og/work/${n}.jpg`}
+              width={250}
+              height={250}
               style={{
-                display: "flex",
-                fontSize: big,
-                lineHeight: 1.02,
-                letterSpacing: -1,
-                color: INK,
-                maxWidth: 1000,
-              }}
-            >
-              {title}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                width: 72,
-                height: 1,
-                background: INK,
-                margin: "34px 0 26px",
+                borderRadius: 18,
+                marginTop: i % 2 ? 34 : 0,
+                boxShadow: "0 18px 40px rgba(0,0,0,0.28)",
               }}
             />
-            <div
-              style={{
-                display: "flex",
-                fontSize: 30,
-                lineHeight: 1.35,
-                color: MUTED,
-                maxWidth: 900,
-              }}
-            >
-              {subtitle}
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              color: MUTED,
-              fontSize: 18,
-              letterSpacing: 3,
-            }}
-          >
-            <div style={{ display: "flex" }}>oarcdigital.com</div>
-            <div style={{ display: "flex" }}>Birkirkara · Malta</div>
-          </div>
+          ))}
         </div>
       </div>
     ),
     {
       ...size,
-      ...(serif
-        ? { fonts: [{ name: "Instrument Serif", data: serif, weight: 400 as const, style: "normal" as const }] }
-        : {}),
+      ...(fonts.length ? { fonts } : {}),
       headers: { "Cache-Control": CACHE_CONTROL },
     },
   );
