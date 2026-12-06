@@ -87,9 +87,9 @@ export default function Page() {
         <TrustedBrandsSection />
         <AICreativeSection />
         <Section5 />
-        <HomepageWhyOarc />
         <HomepageAIStaff />
         <HomepageOurWork />
+        <HomepageWhyOarc />
         <BlogPreviewSection />
         <DiagnosticsTeaser />
         <MoneyBackGuaranteeSection />

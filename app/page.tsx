@@ -123,15 +123,15 @@ export default function Page() {
         {/* Our Difference */}
         <Section5 />
 
-        {/* Why OARC Digital — answer-first facts (replaced the AI-only comparison table) */}
-        <HomepageWhyOarc />
-
         {/* AI Services Pillars - Dark Premium Zone */}
         <HomepageAIStaff />
 
 
         {/* One authoritative work record */}
         <HomepageOurWork />
+
+        {/* Why OARC Digital — answer-first facts (replaced the AI-only comparison table) */}
+        <HomepageWhyOarc />
 
 
         {/* Blog preview */}

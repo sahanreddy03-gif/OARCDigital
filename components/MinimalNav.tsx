@@ -220,10 +220,10 @@ export default function MinimalNav({
           aria-label="Open navigation menu"
           data-testid="button-menu-mark"
           className={`group relative flex h-10 items-center justify-center rounded-full transition-all duration-300 ${
-            showMobileTrigger ? "w-[68px] gap-1.5 border border-current/30 bg-black/20 px-2.5 backdrop-blur-sm" : "w-10"
+            showMobileTrigger ? `w-[68px] gap-1.5 border border-current/30 px-2.5 backdrop-blur-sm ${isLight ? "" : "bg-black/20"}` : "w-10"
           } ${
             isLight
-              ? "text-zinc-600/50 hover:text-zinc-900 hover:bg-black/5"
+              ? `${showMobileTrigger ? "bg-white/80 text-zinc-900" : "text-zinc-600/50"} hover:text-zinc-900 hover:bg-black/5`
               : "text-white/35 hover:text-white hover:bg-white/8"
           }`}
         >
