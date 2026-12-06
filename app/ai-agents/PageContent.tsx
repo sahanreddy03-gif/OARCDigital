@@ -124,7 +124,7 @@ export default function PageContent() {
   return (
     <>
       <AiAgentsSchema />
-      <MinimalNav theme="dark" />
+      <div className={a.nav}><MinimalNav theme="dark" showMobileTrigger /></div>
       <main className={`${s.page} ${s.super}`}>
         <section className={a.hero}>
           <video autoPlay loop muted playsInline preload="auto" poster={AI_AGENTS_HERO_POSTER} aria-hidden="true"><source src={AI_AGENTS_HERO_VIDEO} type="video/mp4" /></video>
@@ -164,7 +164,10 @@ export default function PageContent() {
           <div className={s.wrap}>
             <div className={s.pair}>
               <h2 className={a.big} data-speakable>Your next 15 hires never sleep.</h2>
-              <p className={s.lead}>Take one. Take five. Take the whole team. Each one is trained on your business, your prices and your way of talking.</p>
+              <div>
+                <p className={s.lead}>Take one. Take five. Take the whole team. Each one is trained on your business, your prices and your way of talking.</p>
+                <a className={s.btn} href="#industries">Or pick your industry</a>
+              </div>
             </div>
             <div className={a.team}>
               {team.map(([img, job, text, href]) => (
@@ -183,6 +186,19 @@ export default function PageContent() {
               </Link>
             </div>
             <p className={a.also}><Link href="/ai-agents/seo">SEO agent</Link><Link href="/services/ai-appointment-booker">Appointment agent</Link><Link href="/services/ai-compliance-auditor">Compliance agent</Link><Link href="/services/ai-real-estate-agent">Property agent</Link><Link href="/services/ai-staff">See all AI staff</Link></p>
+          </div>
+        </section>
+
+        <section className={s.section} id="industries" data-testid="section-ai-industries">
+          <div className={s.wrap}>
+            <div className={s.pair}>
+              <h2 className={a.big}>AI built for every industry.</h2>
+              <div>
+                <p className={s.lead}>Not one robot for everyone. {industries.length} complete systems, each built for how that business really works. Pick yours.</p>
+                <Link className={s.btn} href="/ai">See all AI systems</Link>
+              </div>
+            </div>
+            <IndustryPicker items={industries} />
           </div>
         </section>
 
@@ -214,19 +230,6 @@ export default function PageContent() {
             <div className={a.shift}>
               {shift.map(([time, what, done]) => (<div key={time}><b>{time}</b><p>{what}</p><p>{done}</p></div>))}
             </div>
-          </div>
-        </section>
-
-        <section className={s.section} id="industries" data-testid="section-ai-industries">
-          <div className={s.wrap}>
-            <div className={s.pair}>
-              <h2 className={a.big}>AI built for every industry.</h2>
-              <div>
-                <p className={s.lead}>Not one robot for everyone. {industries.length} complete systems, each built for how that business really works. Pick yours.</p>
-                <Link className={s.btn} href="/ai">See all AI systems</Link>
-              </div>
-            </div>
-            <IndustryPicker items={industries} />
           </div>
         </section>
 

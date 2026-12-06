@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { m, AnimatePresence } from 'framer-motion';
 import type { VoiceProductBrand } from '@/lib/voice-products/voiceProductBrands';
 import VoiceCompanyDemo from './VoiceCompanyDemo';
-import AiAgentsHeroVideo from '@/components/media/AiAgentsHeroVideo';
 import MinimalNav from '@/components/MinimalNav';
 import Footer from '@/components/Footer';
 import { NAP } from '@/lib/seo/nap';
@@ -16,15 +15,11 @@ export default function VoiceCompanyPage({ brand }: { brand: VoiceProductBrand }
 
   return (
     <>
-      <MinimalNav theme="dark" />
+      <div className="[&_button[aria-controls]]:text-white"><MinimalNav theme="dark" showMobileTrigger /></div>
       <main style={{ background: '#030303', color: '#fff', minHeight: '100vh' }}>
-        {/* Hero — full ai-agents 3D video background */}
-        <section style={{ position: 'relative', overflow: 'hidden', minHeight: 'min(92vh, 920px)' }}>
-          <AiAgentsHeroVideo overlay="bottom" />
-          <div style={{ position: 'absolute', inset: 0, background: brand.glow, pointerEvents: 'none', opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(105deg, ${brand.accent}55 0%, transparent 45%, transparent 100%)`, pointerEvents: 'none' }} />
-
-          <div style={{ position: 'relative', zIndex: 2, maxWidth: 1160, margin: '0 auto', padding: '100px 24px 56px', minHeight: 'min(92vh, 920px)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+        {/* Hero — plain black, no video (owner, Dec 2026) */}
+        <section style={{ overflow: 'hidden' }}>
+          <div style={{ maxWidth: 1160, margin: '0 auto', padding: '104px 24px 64px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginBottom: 20 }}>
               <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.14em', color: brand.accentLight, padding: '6px 12px', borderRadius: 99, border: `1px solid ${brand.accentLight}44`, background: `${brand.accentSoft}` }}>
                 {brand.eyebrow}
@@ -32,7 +27,7 @@ export default function VoiceCompanyPage({ brand }: { brand: VoiceProductBrand }
               <span style={{ fontSize: 28, fontWeight: 900, letterSpacing: '-0.06em', color: '#fff' }}>{brand.companyName}</span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 40, alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 48, alignItems: 'center' }}>
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 12, marginBottom: 20, padding: '12px 16px', borderRadius: 14, background: 'rgba(0,0,0,0.45)', border: `1px solid ${brand.accentLight}33` }}>
                   <span style={{ fontSize: 36, fontWeight: 800, color: brand.accentLight }}>{brand.metric.value}</span>
