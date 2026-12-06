@@ -64,7 +64,8 @@ function pageEvents(pathname: string) {
 export default function ConsentManager() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
-  const [lift, setLift] = useState(0);
+  // Where the card sits: px above the bottom edge, and its left/right edges.
+  const [place, setPlace] = useState<{ bottom: number; left: number; right: number } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const consent = useRef<ConsentChoice | null>(null);
   const lastTrackedPath = useRef<string | null>(null);
@@ -126,32 +127,31 @@ export default function ConsentManager() {
     };
   }, []);
 
-  // Keep the card above anything fixed at the bottom of the screen in its column
-  // (sticky WhatsApp/Call bars, floating WhatsApp/chat buttons). Re-checked on scroll,
-  // resize and once a second while the card is open, because some of those appear late
-  // (the chat button fades in ~2s after load, the WhatsApp button after scrolling).
+  // Keep the card clear of anything fixed at the bottom of the screen:
+  // - full-width bars (offer page WhatsApp/Call bar): the card sits just above them;
+  // - small floating buttons (WhatsApp bubble, ARC chat): the card gets narrower beside
+  //   them instead of climbing up into the page (so it never lands on prices or buttons).
+  // Re-checked on scroll, resize and once a second while open: some appear late.
   useLayoutEffect(() => {
     if (!open) return;
     let raf = 0;
     const measure = () => {
       raf = 0;
       const card = cardRef.current;
-      if (!card) return;
+      const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      const r = card.getBoundingClientRect();
+      const desktop = vw >= 640;
       const seen = new Set<Element>();
-      let top = vh;
-      for (let x = r.left + 4; x <= r.right - 4; x += Math.max(24, (r.width - 8) / 8)) {
-        for (let y = vh - 2; y > vh - 160; y -= 18) {
+      const fixed = new Set<Element>();
+      for (let x = 4; x < vw; x += 24) {
+        for (let y = vh - 2; y > vh - 220; y -= 18) {
           for (const el of document.elementsFromPoint(x, y)) {
-            if (card.contains(el) || seen.has(el)) continue;
+            if ((card && card.contains(el)) || seen.has(el)) continue;
             seen.add(el);
             let n: Element | null = el;
             while (n && n !== document.body) {
               if (getComputedStyle(n).position === "fixed") {
-                const box = n.getBoundingClientRect();
-                // Only small things pinned to the bottom, not headers or full-screen layers.
-                if (box.height > 0 && box.height < 200 && box.bottom >= vh - 140 && box.top > vh / 2) top = Math.min(top, box.top);
+                if (!card || !card.contains(n)) fixed.add(n);
                 break;
               }
               n = n.parentElement;
@@ -159,7 +159,33 @@ export default function ConsentManager() {
           }
         }
       }
-      setLift(top < vh ? Math.ceil(vh - top) : 0);
+      let barTop = vh;
+      const floaters: DOMRect[] = [];
+      fixed.forEach((n) => {
+        const b = n.getBoundingClientRect();
+        // Only small things pinned to the bottom half, not headers or full-screen layers.
+        if (b.height <= 0 || b.height >= 200 || b.top <= vh / 2) return;
+        if (b.width >= vw * 0.75) barTop = Math.min(barTop, b.top);
+        else floaters.push(b);
+      });
+      const bottom = 12 + (vh - barTop);
+      let left = desktop ? 20 : 12;
+      let right = desktop ? left + 340 : vw - 12;
+      const band = barTop - 12 - 130; // roughly where the card will be
+      for (const b of floaters) {
+        if (b.bottom < band || b.top > barTop || b.right <= left || b.left >= right) continue;
+        if (b.left + b.width / 2 < vw / 2) {
+          const l = b.right + 8;
+          if ((desktop ? 340 : right - l) >= 240) {
+            if (desktop) right = l + 340;
+            left = l;
+          }
+        } else if (b.left - 8 - left >= 240) {
+          right = b.left - 8;
+        }
+      }
+      const inset = vw - right;
+      setPlace((p) => (p && p.bottom === bottom && p.left === left && p.right === inset ? p : { bottom, left, right: inset }));
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(measure);
@@ -198,8 +224,8 @@ export default function ConsentManager() {
   const btn =
     "h-8 flex-1 rounded-full border border-zinc-300 bg-white px-3 text-[13px] font-medium text-zinc-900 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900";
 
-  // Small, quiet card: bottom-left, no overlay, no animation. `lift` moves it above any
-  // bottom bar/button so it never covers WhatsApp, Call, prices or headlines.
+  // Small, quiet card: bottom-left, no overlay, no animation. `place` keeps it clear of
+  // bottom bars/buttons so it never covers WhatsApp, Call, prices or headlines.
   return (
     <div
       ref={cardRef}
@@ -209,7 +235,11 @@ export default function ConsentManager() {
       data-testid="cookie-banner"
       lang={locale}
       className="fixed left-3 right-3 z-[10000] rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-zinc-700 shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:left-5 sm:right-auto sm:w-[340px]"
-      style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + ${12 + lift}px)` }}
+      style={
+        place
+          ? { bottom: `calc(env(safe-area-inset-bottom, 0px) + ${place.bottom}px)`, left: place.left, right: place.right, width: "auto" }
+          : { bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }
+      }
     >
       <p className="m-0 text-[13px] leading-snug">
         {t.text}{" "}
