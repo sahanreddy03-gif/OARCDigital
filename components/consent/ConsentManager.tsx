@@ -127,8 +127,9 @@ export default function ConsentManager() {
   }, []);
 
   // Keep the card above anything fixed at the bottom of the screen in its column
-  // (sticky WhatsApp/Call bars, floating WhatsApp/chat buttons). Re-checked on scroll and
-  // resize because some of those appear only after scrolling.
+  // (sticky WhatsApp/Call bars, floating WhatsApp/chat buttons). Re-checked on scroll,
+  // resize and once a second while the card is open, because some of those appear late
+  // (the chat button fades in ~2s after load, the WhatsApp button after scrolling).
   useLayoutEffect(() => {
     if (!open) return;
     let raf = 0;
@@ -164,11 +165,11 @@ export default function ConsentManager() {
       if (!raf) raf = requestAnimationFrame(measure);
     };
     measure();
-    const late = [400, 1500].map((ms) => setTimeout(schedule, ms));
+    const poll = setInterval(schedule, 1000);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
-      late.forEach(clearTimeout);
+      clearInterval(poll);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
