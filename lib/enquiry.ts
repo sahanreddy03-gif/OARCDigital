@@ -51,7 +51,7 @@ function viaResend(fields: EnquiryFields, subject: string, to: string, replyTo?:
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      Authorization: `Bearer ${process.env.RESEND_API_KEY?.trim()}`,
     },
     body: JSON.stringify({
       from: process.env.ENQUIRY_FROM || "OARC website <onboarding@resend.dev>",
@@ -70,7 +70,7 @@ export async function sendEnquiry(fields: EnquiryFields): Promise<boolean> {
   const subject = (fields._subject || `New OARC enquiry: ${who}`).replace(/\s+/g, " ").slice(0, 150);
 
   const sends = [viaFormspree(fields, subject, replyTo)];
-  if (process.env.RESEND_API_KEY) {
+  if (process.env.RESEND_API_KEY?.trim()) {
     const inboxes = (process.env.ENQUIRY_TO ?? "").split(",").map((v) => v.trim()).filter(Boolean);
     // One message per inbox: a refused address must not stop the other one.
     for (const to of inboxes) sends.push(viaResend(fields, subject, to, replyTo));

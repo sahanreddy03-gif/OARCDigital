@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Mail, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import ContactCard from "@/components/contact/ContactCard";
 import s from "@/components/contact/contact-page.module.css";
@@ -15,20 +16,15 @@ const SERVICES = [
   { href: "/services/ai-consulting", label: "AI Consulting" },
 ];
 
-function DirectLinks({ testId }: { testId: string }) {
+/** WhatsApp and Call, always on screen. */
+function FixedContact() {
   return (
-    <div data-testid={testId}>
-      <a className={s.directRow} href={whatsappUrl("/contact")} target="_blank" rel="noopener noreferrer">
-        <SiWhatsapp size={19} aria-hidden="true" /> WhatsApp <span>Chat now</span>
+    <div className={s.fixed} data-testid="contact-fixed">
+      <a className={s.fixedWhatsapp} href={whatsappUrl("/contact")} target="_blank" rel="noopener noreferrer">
+        <SiWhatsapp size={20} aria-hidden="true" /> WhatsApp
       </a>
-      <a className={s.directRow} href={`tel:${NAP.phoneE164}`}>
-        <Phone size={19} aria-hidden="true" /> Call <span>{NAP.phoneDisplay}</span>
-      </a>
-      <a className={s.directRow} href={`mailto:${NAP.email}`}>
-        <Mail size={19} aria-hidden="true" /> Email <span>{NAP.email}</span>
-      </a>
-      <a className={s.directRow} href={bookingUrl("/contact")} target="_blank" rel="noopener noreferrer">
-        <CalendarDays size={19} aria-hidden="true" /> Book a call <span>20 minutes</span>
+      <a className={s.fixedCall} href={`tel:${NAP.phoneE164}`} aria-label={`Call ${NAP.phoneDisplay}`}>
+        <Phone size={19} aria-hidden="true" /> Call
       </a>
     </div>
   );
@@ -43,31 +39,28 @@ export default function PageContent() {
       />
       <div className={s.page}>
         <section className={s.hero}>
-          <div className={`${s.wrap} ${s.heroGrid}`}>
-            <div>
-              <h1 className={s.h1}>
-                Let’s build something <span className={s.serif}>extraordinary</span>
-              </h1>
-              <p className={s.lead}>Tell us what you need. Our team in Malta will take it from there.</p>
-              <div className={s.direct}>
-                <DirectLinks testId="contact-direct" />
-              </div>
-            </div>
+          <div className={s.wrap}>
+            <h1 className={s.h1}>Talk to our experts</h1>
+            <p className={s.lead}>Leave your email. Our team in Malta will take it from there.</p>
             <div id="contact-form">
               <ContactCard />
-              <div className={s.mobileDirect}>
-                <DirectLinks testId="contact-direct-mobile" />
-              </div>
             </div>
+          </div>
+          <div className={s.picture}>
+            <Image
+              src="/images/contact/hello.webp"
+              alt="A woman in an orange suit laughing with her ear against a giant pink telephone"
+              fill
+              priority
+              unoptimized
+            />
           </div>
         </section>
 
         <section className={s.section}>
           <div className={`${s.wrap} ${s.visit}`}>
             <div data-testid="office-malta">
-              <h2 className={s.h2}>
-                Visit <span className={s.serif}>the studio</span>
-              </h2>
+              <h2 className={s.h2}>Visit the studio</h2>
               <address>
                 Level 1, The Brewhouse,
                 <br />
@@ -75,6 +68,13 @@ export default function PageContent() {
                 <br />
                 Mdina Road, {NAP.addressLocality} {NAP.postalCode}, Malta
               </address>
+              <p className={s.more}>
+                <a href={`mailto:${NAP.email}`}>{NAP.email}</a>
+                <a href={`tel:${NAP.phoneE164}`}>{NAP.phoneDisplay}</a>
+                <a href={bookingUrl("/contact")} target="_blank" rel="noopener noreferrer">
+                  Book a 20-minute call
+                </a>
+              </p>
             </div>
             <iframe
               className={s.map}
@@ -90,9 +90,7 @@ export default function PageContent() {
 
         <section className={s.section} data-testid="section-services">
           <div className={s.wrap}>
-            <h2 className={s.h2}>
-              Not sure <span className={s.serif}>where to start?</span>
-            </h2>
+            <h2 className={s.h2}>Not sure where to start?</h2>
             <div className={s.links}>
               {SERVICES.map((service) => (
                 <Link className={s.link} href={service.href} key={service.href}>
@@ -103,6 +101,7 @@ export default function PageContent() {
           </div>
         </section>
       </div>
+      <FixedContact />
       <LanguageSwitch current="en" path="/contact" />
     </Layout>
   );
