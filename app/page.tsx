@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PILLAR_SCHEMAS } from "@/lib/seo/pillarSchemaConfig";
 import { getHreflangAlternates, SpeakableJsonLd } from "@/lib/seo/discoveryTags";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import { HERO_CUSTOMERS_VIDEO } from "@/lib/media/heroCustomersVideo";
 
 const pillarMeta = PILLAR_SCHEMAS["/"];
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: HERO_VIDEO_OG.poster,
-        width: HERO_VIDEO_OG.width,
-        height: HERO_VIDEO_OG.height,
+        url: SHARE_IMAGE.url,
+        width: SHARE_IMAGE.width,
+        height: SHARE_IMAGE.height,
         alt: "OARC Digital, an AI-native marketing agency in Malta",
       },
     ],
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOMEPAGE_OG_TITLE,
     description: HOMEPAGE_OG_DESCRIPTION,
-    images: [HERO_VIDEO_OG.poster],
+    images: [SHARE_IMAGE.url],
   },
 };
 
