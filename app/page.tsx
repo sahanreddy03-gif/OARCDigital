@@ -6,9 +6,9 @@ import { HERO_CUSTOMERS_VIDEO } from "@/lib/media/heroCustomersVideo";
 
 const pillarMeta = PILLAR_SCHEMAS["/"];
 const HOMEPAGE_OG_TITLE =
-  "Malta's Number One Growth Company | Creative, Marketing, AI | Oarc Digital";
+  "Growth Invention Company | Tech, Marketing, AI Solutions & Creative | OARC";
 const HOMEPAGE_OG_DESCRIPTION =
-  "Oarc Digital creates new opportunities for customer growth, then brings together the right mix of marketing, technology, and AI to make them real.";
+  "OARC creates new opportunities for customer growth, then brings together the right mix of marketing, technology, and AI to make them real.";
 
 const HERO_VIDEO_OG = {
   title: HERO_CUSTOMERS_VIDEO.name,
