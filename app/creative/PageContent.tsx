@@ -1205,19 +1205,17 @@ export default function PageContent() {
               className="text-center px-6"
             >
               <h1 
-                className="text-white font-bold uppercase tracking-tight mb-8"
+                className="text-white font-black uppercase tracking-tight mb-8"
                 style={{ 
-                  fontSize: 'clamp(2.5rem, 8vw, 6rem)',
-                  letterSpacing: '-0.02em',
-                  lineHeight: '1.05'
+                  fontSize: 'clamp(3.2rem, 8.6vw, 9rem)',
+                  letterSpacing: '-0.025em',
+                  lineHeight: '1'
                 }}
                 data-testid="text-hero-headline"
                 data-speakable
               >
-                CREATIVE AGENCY MALTA<br />
-                <span className="italic" style={{ fontFamily: 'Georgia, serif' }}>
-                  brand, social &amp; video that sells
-                </span>
+                We are the modern<br />{' '}
+                marketing agency
               </h1>
             </m.div>
           </div>
