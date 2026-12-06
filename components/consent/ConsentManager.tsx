@@ -290,6 +290,12 @@ export default function ConsentManager() {
           : { bottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)" }
       }
     >
+      {/* Offer page: while a sheet (details form, team drawer) is open, stay off its fields. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: "html:has(.veil:not([hidden])) [data-testid=cookie-banner]{display:none}",
+        }}
+      />
       <div className="flex items-center gap-2">
         <p className="m-0 min-w-0 flex-1 text-[12.5px] leading-tight">
           {t.text}{" "}
