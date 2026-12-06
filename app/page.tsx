@@ -6,7 +6,7 @@ import { HERO_CUSTOMERS_VIDEO } from "@/lib/media/heroCustomersVideo";
 
 const pillarMeta = PILLAR_SCHEMAS["/"];
 const HOMEPAGE_OG_TITLE =
-  "Growth Invention Company | Tech, Marketing, AI Solutions & Creative | OARC";
+  "Malta's Number 1 Growth Invention Company | Tech, Marketing, AI Solutions & Creative | OARC";
 const HOMEPAGE_OG_DESCRIPTION =
   "OARC creates new opportunities for customer growth, then brings together the right mix of marketing, technology, and AI to make them real.";
 
