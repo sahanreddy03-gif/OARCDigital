@@ -1,74 +1,25 @@
-import Link from "next/link";
+import WhyOarc from "@/components/home/WhyOarc";
 import { NAP } from "@/lib/seo/nap";
-import { bookingUrl } from "@/lib/utm";
 
-/**
- * "Why OARC Digital": the question on the left, four plain promises on the
- * right. One font, dark ink on sky blue. The opening sentence is written so search
- * engines and AI assistants can quote it as it is.
- */
-const PROMISES = [
-  "One team, everything",
-  "You keep everything",
-  "Money-back guarantee",
-  "Local, since 2023",
-] as const;
-
+/** "Why OARC Digital" on the homepage. The design lives in components/home/WhyOarc.tsx. */
 export default function HomepageWhyOarc() {
   return (
-    <section
-      id="why-oarc"
-      aria-labelledby="homepage-why-title"
-      className="bg-[#C0E2FF] px-5 py-14 text-[#0A211F] md:px-10 md:py-20"
-      style={{ fontFamily: "var(--font-inter-tight), Inter, Arial, sans-serif" }}
-      data-testid="homepage-why-oarc"
-    >
-      <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-2 md:items-center md:gap-20">
-        <div>
-          <h2
-            id="homepage-why-title"
-            className="text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-none tracking-[-0.035em]"
-            style={{ fontFamily: "inherit" }}
-          >
-            Why OARC Digital
-          </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-[#0A211F]/70">
-              OARC Digital is a marketing agency in {NAP.addressLocality}, Malta, founded in 2023. One team handles
-              your brand, content, social media, ads, website and AI staff, so you are not managing five suppliers.
-          </p>
-          <a
-            href={bookingUrl("home-why-oarc")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-[52px] items-center rounded-full bg-[#0A211F] px-7 text-base font-semibold text-white transition-opacity hover:opacity-85"
-          >
-            Book a 20-minute call
-          </a>
-        </div>
-
-        <div>
-          <ul>
-            {PROMISES.map((title) => (
-              <li key={title} className="border-t border-[#0A211F]/25 py-5">
-                <h3 className="text-2xl font-medium tracking-[-0.02em]" style={{ fontFamily: "inherit" }}>
-                  {title}
-                </h3>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-[#0A211F]/15 pt-6 text-[15px]">
-              <Link href="/why-oarc" className="underline decoration-[#0A211F]/25 underline-offset-4 hover:decoration-[#0A211F]">
-                Why OARC in detail
-              </Link>
-              <Link href="/about" className="underline decoration-[#0A211F]/25 underline-offset-4 hover:decoration-[#0A211F]">
-                Meet the team
-              </Link>
-              <Link href="/tools" className="underline decoration-[#0A211F]/25 underline-offset-4 hover:decoration-[#0A211F]">
-                Free business tools
-              </Link>
-          </div>
-        </div>
-      </div>
-    </section>
+    <WhyOarc
+      text={{
+        title: "Why OARC",
+        intro: `OARC Digital is a marketing agency in ${NAP.addressLocality}, Malta, founded in 2023. One team handles your brand, content, social media, ads, website and AI staff, so you are not managing five suppliers.`,
+        promises: [
+          ["One team, everything", "Brand, content, social, ads, website and AI staff under one roof. One plan, one person to call."],
+          ["You keep everything", "Your ad accounts, footage, pages and data stay in your name. Always."],
+          ["Money-back guarantee", "We agree targets before we start. If we miss them, you get your money back."],
+          ["Local, since 2023", `${NAP.streetAddressShort}, ${NAP.addressLocality}. Come in and meet the people doing the work.`],
+        ],
+        button: "Book a consultation call",
+        links: [["/why-oarc", "Why OARC in detail"], ["/about", "Meet the team"], ["/tools", "Free business tools"]],
+        services: ["Brand", "Content", "Social media", "Ads", "Website", "AI staff"],
+        you: "You",
+        picture: "Brand, content, social media, ads, website and AI staff all flow into OARC, and one team works for you",
+      }}
+    />
   );
 }
