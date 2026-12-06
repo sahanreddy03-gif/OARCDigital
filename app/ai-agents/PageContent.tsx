@@ -46,20 +46,20 @@ industries.splice(industries.findIndex((x) => x.slug === "restaurants") + 1, 0, 
 });
 
 const team = [
-  ["atlas", "Sales", "Calls every lead back and books the meeting.", "/services/ai-sdr-agent"],
-  ["nova", "Support", "Answers every question, day and night.", "/services/ai-support-specialist"],
-  ["aria", "Bookings", "Fills your calendar and reminds everyone.", "/services/ai-appointment-booker"],
-  ["vault", "Finance", "Sends the invoice. Chases the money.", "/ai/business-admin"],
-  ["echo", "Follow-up", "Wins back the leads you forgot.", "/services/ai-voice-follow-up"],
-  ["harmony", "Customer care", "Picks up every call, with a smile.", "/services/ai-voice-csr"],
-  ["maverick", "New business", "Finds your next customers.", "/services/lead-generation"],
-  ["cipher", "Data", "Tells you what is working, every morning.", "/services/ai-data-analyst"],
-  ["luna", "Marketing", "Runs the campaign while you run the business.", "/services/marketing-automation-suite"],
-  ["orion", "Admin", "Does the paperwork nobody wants.", "/services/ai-admin-agent"],
-  ["summit", "Sales manager", "Keeps every deal moving.", "/services/ai-voice-sales"],
-  ["quill", "Content", "Writes your posts, pages and blogs.", "/services/content-marketing"],
-  ["pulse", "Email", "Sends the emails people open.", "/services/email-marketing"],
-  ["sage", "HR", "Books interviews and helps new staff settle in.", "/services/custom-ai-agents"],
+  ["atlas", "Sales", "Calls every lead back and books the meeting.", "/ai-agents/sales"],
+  ["nova", "Support", "Answers every question, day and night.", "/ai-agents/support"],
+  ["aria", "Bookings", "Fills your calendar and reminds everyone.", "/ai-agents/bookings"],
+  ["vault", "Finance", "Sends the invoice. Chases the money.", "/ai-agents/finance"],
+  ["echo", "Follow-up", "Wins back the leads you forgot.", "/ai-agents/followup"],
+  ["harmony", "Customer care", "Picks up every call, with a smile.", "/ai-agents/customer-support"],
+  ["maverick", "New business", "Finds your next customers.", "/ai-agents/business-dev"],
+  ["cipher", "Data", "Tells you what is working, every morning.", "/ai-agents/analytics"],
+  ["luna", "Marketing", "Runs the campaign while you run the business.", "/ai-agents/marketing"],
+  ["orion", "Admin", "Does the paperwork nobody wants.", "/ai-agents/operations"],
+  ["summit", "Sales manager", "Keeps every deal moving.", "/ai-agents/sales-manager"],
+  ["quill", "Content", "Writes your posts, pages and blogs.", "/ai-agents/content"],
+  ["pulse", "Email", "Sends the emails people open.", "/ai-agents/email"],
+  ["sage", "HR", "Books interviews and helps new staff settle in.", "/ai-agents/hr"],
 ];
 
 const shift = [
@@ -118,7 +118,7 @@ const aiAgentsFAQs = [
 ];
 
 const towns = [["valletta", "Valletta"], ["sliema", "Sliema"], ["st-julians", "St Julian’s"], ["mosta", "Mosta"], ["birkirkara", "Birkirkara"], ["qormi", "Qormi"], ["hamrun", "Ħamrun"], ["naxxar", "Naxxar"]];
-const pages = [["/", "Home"], ["/agent-economy", "Agent economy"], ["/creative", "Creative"], ["/solutions", "Solutions"], ["/services/ai-staff", "AI staff"], ["/services/automation", "Automation"], ["/services/seo-services", "SEO"], ["/h360", "H360"], ["/malta", "Malta"]];
+const pages = [["/", "Home"], ["/agent-economy", "Agent economy"], ["/creative", "Creative"], ["/solutions", "Solutions"], ["/services/ai-staff", "AI staff"], ["/services/automation", "Automation"], ["/services/seo-services", "SEO"], ["/h360", "H360"], ["/malta", "Malta"], ["/h360/restaurant-phone-ai-malta", "Restaurant phone AI"], ["/contact", "Contact"]];
 
 export default function PageContent() {
   return (
@@ -182,7 +182,7 @@ export default function PageContent() {
                 <img src={AI_AGENTS_HERO_POSTER} alt="Your own custom AI employee" loading="lazy" decoding="async" />
               </Link>
             </div>
-            <p className={a.also}><Link href="/services/ai-compliance-auditor">Compliance agent</Link><Link href="/services/ai-real-estate-agent">Property agent</Link><Link href="/services/ai-staff">See all AI staff</Link></p>
+            <p className={a.also}><Link href="/ai-agents/seo">SEO agent</Link><Link href="/services/ai-appointment-booker">Appointment agent</Link><Link href="/services/ai-compliance-auditor">Compliance agent</Link><Link href="/services/ai-real-estate-agent">Property agent</Link><Link href="/services/ai-staff">See all AI staff</Link></p>
           </div>
         </section>
 
