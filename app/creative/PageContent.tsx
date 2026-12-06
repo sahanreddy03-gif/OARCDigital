@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
-import Image from "next/image";
 import Link from "next/link";
 import { m, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-const heroVideoSrc = '/media/2026-01-07_01_1767825976557.mp4';
+const heroVideoSrc = '/media/creative-hero-loop.mp4';
 import { serviceImages } from '@/assets/serviceImages';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { 
@@ -16,9 +15,19 @@ import {
   TrendingUp, Users, BarChart3, Shield, Clock, Gift, Star, X,
   MessageSquare, Palette, Video, Globe, Mail, Megaphone, Bot,
   Instagram, Linkedin, Play, Award, Lightbulb, Layers, RefreshCw,
-  Eye, Crosshair, Brain, Crown, Rocket, LineChart, Lock, Unlock
+  Eye, Crosshair, Brain, Crown, Rocket, LineChart, Lock, Unlock,
+  Monitor, Newspaper, Radio, Signpost, Smartphone, Tv, type LucideIcon
 } from 'lucide-react';
-import { SiInstagram, SiFacebook, SiTiktok, SiLinkedin, SiYoutube, SiGoogle, SiFigma, SiSlack, SiNotion, SiMeta, SiShopify, SiHubspot, SiMailchimp, SiZapier, SiWhatsapp } from 'react-icons/si';
+import {
+  SiAirbnb, SiAmazon, SiApplepodcasts, SiAppstore, SiBluesky, SiDiscord, SiEtsy, SiFacebook, SiFigma, SiGoogle, SiGoogleads, SiGooglemaps,
+  SiGoogleplay, SiHubspot, SiInstagram, SiKick, SiLinkedin, SiMailchimp, SiMedium, SiMessenger, SiMeta, SiNotion, SiPinterest, SiQuora, SiReddit,
+  SiShopify, SiSlack, SiSnapchat, SiSpotify, SiSubstack, SiTelegram, SiThreads, SiTiktok, SiTripadvisor, SiTrustpilot, SiTwitch, SiUbereats,
+  SiViber, SiVimeo, SiWhatsapp, SiX, SiYoutube, SiYoutubeshorts, SiZapier,
+} from 'react-icons/si';
+import type { IconType } from 'react-icons';
+import ApprovedQuotes from '@/components/ApprovedQuotes';
+import { creativeQuotes } from '@/lib/reviews/approvedQuotes';
+import s from '@/components/studio/studio.module.css';
 import MinimalNav from '@/components/MinimalNav';
 import Footer from '@/components/Footer';
 import { NAP } from "@/lib/seo/nap";
@@ -128,13 +137,51 @@ const valuePillars = [
   },
 ];
 
-const channels = [
-  { name: 'Instagram', icon: SiInstagram, desc: 'Posts, carousels, Reels, Stories' },
-  { name: 'Facebook', icon: SiFacebook, desc: 'Organic, paid, retargeting visuals' },
-  { name: 'TikTok', icon: SiTiktok, desc: 'Short-form video, trends, storytelling' },
-  { name: 'LinkedIn', icon: SiLinkedin, desc: 'B2B content, brand authority' },
-  { name: 'Google & YouTube', icon: SiGoogle, desc: 'Display & video creatives' },
-  { name: 'Email & CRM', icon: Mail, desc: 'Email campaigns, automation assets' },
+// How we can help you: the eight cards that were here, plus branding, video, ads, websites and influencers.
+const helpCards: { title: string; href: string; image: string; testId?: string; text: string }[] = [
+  { title: "Social Creative", href: "/services/social-media-creative-management", image: serviceImages.socialMedia, testId: "link-creative-spoke-social-media-creative-management",
+    text: "We create content people actually want to watch. By listening to audiences, not opinions, we build ideas that drive relevance. A modern blend of traditional thinking and social-first storytelling." },
+  { title: "Branding", href: "/services/branding", image: serviceImages.branding, testId: "link-creative-spoke-branding",
+    text: "Identity systems, naming, and brand guidelines built for Malta and EU operators." },
+  { title: "Video Production", href: "/services/video-production", image: serviceImages.video, testId: "link-creative-spoke-video-production",
+    text: "Short-form, long-form and TVC-grade video — script to grade in one studio." },
+  { title: "Paid Advertising", href: "/services/paid-advertising", image: '/images/services/paid-advertising-banner.webp', testId: "link-creative-spoke-paid-advertising",
+    text: "Meta, Google, TikTok and LinkedIn — creative + media buying under one roof." },
+  { title: "Web Design", href: "/services/web-design", image: serviceImages.webDesign, testId: "link-creative-spoke-web-design",
+    text: "Conversion-led websites with measurable funnels, not just pretty pages." },
+  { title: "Influencer Marketing", href: "/services/influencer-marketing", image: '/images/optimized/social-media-creators.webp',
+    text: "Vetted creators who amplify your message authentically." },
+  { title: "SEO & Digital Marketing", href: "/services/seo-services", image: serviceImages.productDesign,
+    text: "Dominate search results and build lasting organic traffic. From technical SEO to content strategy, we help your brand get found by the right people at the right time." },
+  { title: "AI Automation & Agents", href: "/ai-agents", image: serviceImages.aiEnhanced,
+    text: "Deploy AI employees that work 24/7. From automated content creation to intelligent customer support, we help you scale operations without scaling headcount." },
+  { title: "Media", href: "/services", image: serviceImages.adCreative,
+    text: "We're focused on driving business results, not just potential reach. We understand where consumers spend their time and turn attention into action through modern planning and analytics." },
+  { title: "Strategy", href: "/services", image: serviceImages.concept,
+    text: "We put human beings at the forefront of everything we do, ensuring our ideas are culturally rich and consumer-led. The most effective way to drive relevance and growth." },
+  { title: "Commerce & Revenue", href: "/services", image: serviceImages.designSystems,
+    text: "Build automated revenue engines that convert. From social commerce to lead generation funnels, we create systems that turn browsers into buyers on autopilot." },
+  { title: "Analytics", href: "/services", image: serviceImages.presentation,
+    text: "Numbers don't build relevance, people do. Our analytics go beyond dashboards, decoding culture in real time. We turn raw data into the insights that matter for your brand." },
+  { title: "Consulting", href: "/services/ai-consulting", image: serviceImages.aiConsulting,
+    text: "Work alongside seasoned strategists, creators, and platform specialists to unlock modern solutions to your biggest business challenges. Walk away with actionable ideas and a strategic roadmap." },
+];
+const moreServices: [string, string][] = [
+  ["content-marketing", "Content Marketing"],
+  ["email-marketing", "Email Marketing"],
+  ["motion-design", "Motion Design"],
+  ["ad-creative", "Ad Creative"],
+  ["design-systems", "Design Systems"],
+  ["presentation-pitch", "Presentation & Pitch"],
+  ["immersive-3d-ar", "Immersive 3D & AR"],
+  ["social", "Organic Social"],
+];
+
+// Every channel we make creative for, in three rows that scroll by themselves.
+const channelRows: [string, IconType | LucideIcon][][] = [
+  [["Instagram", SiInstagram], ["TikTok", SiTiktok], ["Facebook", SiFacebook], ["YouTube", SiYoutube], ["LinkedIn", SiLinkedin], ["X", SiX], ["Threads", SiThreads], ["Snapchat", SiSnapchat], ["Pinterest", SiPinterest], ["YouTube Shorts", SiYoutubeshorts], ["Reddit", SiReddit], ["Bluesky", SiBluesky], ["Twitch", SiTwitch], ["Kick", SiKick], ["Discord", SiDiscord], ["Vimeo", SiVimeo]],
+  [["Google Search", SiGoogle], ["Google Ads", SiGoogleads], ["Meta Ads", SiMeta], ["Google Maps", SiGooglemaps], ["WhatsApp", SiWhatsapp], ["Messenger", SiMessenger], ["Telegram", SiTelegram], ["Viber", SiViber], ["Email & CRM", Mail], ["Mailchimp", SiMailchimp], ["SMS", Smartphone], ["Spotify", SiSpotify], ["Apple Podcasts", SiApplepodcasts], ["Substack", SiSubstack], ["Medium", SiMedium], ["Quora", SiQuora]],
+  [["Websites", Globe], ["Shopify", SiShopify], ["Amazon", SiAmazon], ["Etsy", SiEtsy], ["App Store", SiAppstore], ["Google Play", SiGoogleplay], ["Tripadvisor", SiTripadvisor], ["Trustpilot", SiTrustpilot], ["Airbnb", SiAirbnb], ["Uber Eats", SiUbereats], ["TV", Tv], ["Radio", Radio], ["Billboards", Signpost], ["Print", Newspaper], ["Screens in store", Monitor]],
 ];
 
 const differentiators = [
@@ -932,11 +979,11 @@ function PricingSection() {
 
 function WhatsAppCTASection() {
   return (
-    <section className="py-12 bg-[#c4ff4d]">
+    <section className="bg-[#C0E2FF] py-14">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left">
           <div>
-            <h3 className="text-2xl md:text-3xl font-bold text-zinc-900">
+            <h3 className="text-3xl md:text-5xl font-normal tracking-tight text-[#0A211F]">
               Ready to talk? Let's chat.
             </h3>
           </div>
@@ -944,7 +991,7 @@ function WhatsAppCTASection() {
             href="https://wa.me/35699263179?text=Hi%20OARC%20Digital%2C%20I%27m%20interested%20in%20your%20creative%20services" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-zinc-900 text-white px-8 py-4 rounded-full font-bold hover:bg-zinc-800 transition-colors shadow-xl"
+            className="inline-flex items-center gap-3 bg-[#0A211F] text-white px-8 py-4 rounded-full font-medium transition-opacity hover:opacity-85"
             data-testid="button-whatsapp-cta"
           >
             <SiWhatsapp className="w-6 h-6" />
@@ -953,46 +1000,6 @@ function WhatsAppCTASection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function FAQItem({ item, index }: { item: { q: string; a: string }; index: number }) {
-  const [isOpen, setIsOpen] = useState(index === 0);
-  
-  return (
-    <m.div 
-      className="border-b border-zinc-200 last:border-0"
-      initial={false}
-    >
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex items-center justify-between text-left group"
-        data-testid={`button-faq-${index}`}
-      >
-        <span className="font-semibold text-zinc-900 pr-4 group-hover:text-[#9ed919] transition-colors">
-          {item.q}
-        </span>
-        <m.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <ChevronDown className="w-5 h-5 text-zinc-400 flex-shrink-0" />
-        </m.div>
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <m.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 text-zinc-600 leading-relaxed">{item.a}</p>
-          </m.div>
-        )}
-      </AnimatePresence>
-    </m.div>
   );
 }
 
@@ -1013,14 +1020,14 @@ export default function PageContent() {
 
   // Service carousel items
   const carouselServices = [
-    { title: "Ad creative", image: "/attached_assets/premium-work/client-media/ricky-jr-burger-01.jpg" },
-    { title: "Social media creative", image: "/attached_assets/premium-work/client-media/drink-n-more-04.jpg" },
-    { title: "Video production", image: "/attached_assets/premium-work/client-media/tiffany-performer.jpg" },
-    { title: "Motion design", image: "/attached_assets/premium-work/client-media/tiffany-friday-noir.jpg" },
-    { title: "AI-enhanced creative", image: "/attached_assets/premium-work/client-media/kreta-03.jpg" },
-    { title: "Immersive design", image: "/attached_assets/premium-work/client-media/tiffany-atmosphere.jpg" },
-    { title: "Branding services", image: "/attached_assets/premium-work/client-media/palino-01.jpg" },
-    { title: "Website design", image: "/attached_assets/premium-work/client-media/ricky-jr-burger-03.jpg" },
+    { title: "Ad creative", image: serviceImages.adCreative },
+    { title: "Social media creative", image: serviceImages.socialMedia },
+    { title: "Video production", image: serviceImages.video },
+    { title: "Motion design", image: serviceImages.motion },
+    { title: "AI-enhanced creative", image: serviceImages.aiEnhanced },
+    { title: "Immersive design", image: serviceImages.immersive },
+    { title: "Branding services", image: serviceImages.branding },
+    { title: "Website design", image: serviceImages.webDesign },
   ];
 
   // Split for mobile 2-column layout
@@ -1164,7 +1171,7 @@ export default function PageContent() {
 
       <MinimalNav theme="dark" />
       
-      <main className="bg-[#F0FFF4]">
+      <main className={`${s.page} ${s.super}`}>
         {/* ========== HERO SECTION - VAYNERMEDIA STYLE ========== */}
         <section ref={heroRef} className="relative h-[78vh] md:h-[82vh] lg:h-[87vh] overflow-hidden bg-black">
           {/* Full-width video background with optimized loading */}
@@ -1174,7 +1181,8 @@ export default function PageContent() {
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
+              poster="/media/creative-hero-poster.jpg"
               className="w-full h-full object-cover object-[center_40%] md:object-[center_35%] lg:object-center md:saturate-[0.85] md:hue-rotate-[-5deg]"
               style={{ 
                 willChange: 'transform',
@@ -1198,17 +1206,17 @@ export default function PageContent() {
               className="text-center px-6"
             >
               <h1 
-                className="text-white font-bold uppercase tracking-tight mb-8"
+                className="text-white font-normal uppercase mb-8"
                 style={{ 
-                  fontSize: 'clamp(2.5rem, 8vw, 6rem)',
-                  letterSpacing: '-0.02em',
-                  lineHeight: '1.05'
+                  fontSize: 'clamp(2.1rem, 5.6vw, 5.6rem)',
+                  letterSpacing: '-0.035em',
+                  lineHeight: '0.98'
                 }}
                 data-testid="text-hero-headline"
                 data-speakable
               >
                 CREATIVE AGENCY MALTA<br />
-                <span className="italic" style={{ fontFamily: 'Georgia, serif' }}>
+                <span>
                   brand, social &amp; video that sells
                 </span>
               </h1>
@@ -1325,7 +1333,12 @@ export default function PageContent() {
                     carouselServices.map((service, index) => (
                       <Link href="/services" key={`${setIndex}-${index}`}>
                         <div className="group flex-shrink-0 w-[280px] lg:w-[320px] relative rounded-2xl overflow-hidden cursor-pointer" style={{ aspectRatio: '3/3.5' }}>
-                          <Image src={service.image} alt={service.title} fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                           <div className="absolute bottom-4 left-4 right-4">
                             <p className="text-white font-medium text-lg md:text-xl">{service.title}</p>
@@ -1349,7 +1362,12 @@ export default function PageContent() {
                       {leftColumnServices.map((service, index) => (
                         <Link href="/services" key={`left-${index}`}>
                           <div className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer" style={{ aspectRatio: '3/3.5' }}>
-                            <Image src={service.image} alt={service.title} fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" />
+                            <img
+                              src={service.image}
+                              alt={service.title}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                             <div className="absolute bottom-3 left-3 right-3">
                               <p className="text-white font-medium text-sm">{service.title}</p>
@@ -1369,7 +1387,12 @@ export default function PageContent() {
                       {rightColumnServices.map((service, index) => (
                         <Link href="/services" key={`right-${index}`}>
                           <div className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer" style={{ aspectRatio: '3/3.5' }}>
-                            <Image src={service.image} alt={service.title} fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" />
+                            <img
+                              src={service.image}
+                              alt={service.title}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                             <div className="absolute bottom-3 left-3 right-3">
                               <p className="text-white font-medium text-sm">{service.title}</p>
@@ -1385,7 +1408,7 @@ export default function PageContent() {
         </section>
 
         {/* ========== BLACK BRAND LOGO STRIP ========== */}
-        <section className="py-6 overflow-hidden" style={{ backgroundColor: '#000000' }}>
+        <section className="py-6 overflow-hidden" style={{ backgroundColor: '#0A211F' }}>
           <div className="relative">
             <m.div
               className="flex items-center gap-16"
@@ -1419,163 +1442,35 @@ export default function PageContent() {
           </div>
         </section>
 
-        {/* ========== HOW WE CAN HELP YOU SECTION ========== */}
-        <section className="py-20 md:py-28 overflow-hidden" style={{ backgroundColor: '#FFFFFF' }}>
-          <div className="container mx-auto px-6 lg:px-12">
-            {/* Section Header */}
-            <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <h2 
-                className="font-bold mb-4"
-                style={{ 
-                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                  lineHeight: '1.1',
-                  letterSpacing: '-0.02em',
-                  color: '#1A2E29',
-                  fontFamily: 'system-ui, -apple-system, sans-serif'
-                }}
-              >
-                HOW WE CAN HELP YOU
-              </h2>
-              <p 
-                className="text-lg md:text-xl max-w-2xl mx-auto mb-8"
-                style={{ color: '#4A5568' }}
-              >
-                We're relentlessly focused on one thing: growing your brand through creativity & AI.
-              </p>
-              <Link href="/contact">
-                <m.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 rounded-full text-lg font-semibold transition-all"
-                  style={{ 
-                    backgroundColor: '#1A2E29', 
-                    color: '#FFFFFF'
-                  }}
-                  data-testid="button-learn-more-help"
-                >
-                  Learn More
-                </m.button>
-              </Link>
-            </m.div>
-
-            {/* Service Cards Carousel */}
-            <div className="relative -mx-6 lg:-mx-12 group/carousel">
-              {/* Left Arrow */}
-              <button 
-                onClick={(e) => {
-                  const container = e.currentTarget.parentElement?.querySelector('.cards-scroll-container');
-                  if (container) container.scrollBy({ left: -340, behavior: 'smooth' });
-                }}
-                className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white shadow-lg items-center justify-center hover:bg-gray-50 transition-all opacity-0 group-hover/carousel:opacity-100"
-                data-testid="button-help-scroll-left"
-              >
-                <ChevronLeft className="w-6 h-6 text-gray-700" />
-              </button>
-              
-              {/* Right Arrow */}
-              <button 
-                onClick={(e) => {
-                  const container = e.currentTarget.parentElement?.querySelector('.cards-scroll-container');
-                  if (container) container.scrollBy({ left: 340, behavior: 'smooth' });
-                }}
-                className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white shadow-lg items-center justify-center hover:bg-gray-50 transition-all opacity-0 group-hover/carousel:opacity-100"
-                data-testid="button-help-scroll-right"
-              >
-                <ChevronRight className="w-6 h-6 text-gray-700" />
-              </button>
-
-              <div className="cards-scroll-container flex gap-5 overflow-x-auto pb-4 px-6 lg:px-12 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                {[
-                  { 
-                    category: "SOCIAL-FIRST STORYTELLING",
-                    title: "Social Creative",
-                    description: "We create content people actually want to watch. By listening to audiences, not opinions, we build ideas that drive relevance. A modern blend of traditional thinking and social-first storytelling.",
-                    image: serviceImages.socialMedia
-                  },
-                  { 
-                    category: "AMPLIFIED REACH",
-                    title: "Media",
-                    description: "We're focused on driving business results, not just potential reach. We understand where consumers spend their time and turn attention into action through modern planning and analytics.",
-                    image: serviceImages.adCreative
-                  },
-                  { 
-                    category: "TARGETED IMPACT",
-                    title: "Strategy",
-                    description: "We put human beings at the forefront of everything we do, ensuring our ideas are culturally rich and consumer-led. The most effective way to drive relevance and growth.",
-                    image: serviceImages.concept
-                  },
-                  { 
-                    category: "BORROW OUR BRAINS",
-                    title: "Consulting",
-                    description: "Work alongside seasoned strategists, creators, and platform specialists to unlock modern solutions to your biggest business challenges. Walk away with actionable ideas and a strategic roadmap.",
-                    image: serviceImages.branding
-                  },
-                  { 
-                    category: "SEARCH VISIBILITY",
-                    title: "SEO & Digital Marketing",
-                    description: "Dominate search results and build lasting organic traffic. From technical SEO to content strategy, we help your brand get found by the right people at the right time.",
-                    image: serviceImages.webDesign
-                  },
-                  { 
-                    category: "INTELLIGENT SCALE",
-                    title: "AI Automation & Agents",
-                    description: "Deploy AI employees that work 24/7. From automated content creation to intelligent customer support, we help you scale operations without scaling headcount.",
-                    image: serviceImages.aiEnhanced
-                  },
-                  { 
-                    category: "CONVERSION-READY",
-                    title: "Commerce & Revenue",
-                    description: "Build automated revenue engines that convert. From social commerce to lead generation funnels, we create systems that turn browsers into buyers on autopilot.",
-                    image: serviceImages.designSystems
-                  },
-                  { 
-                    category: "SOCIAL SIGNALS",
-                    title: "Analytics",
-                    description: "Numbers don't build relevance, people do. Our analytics go beyond dashboards, decoding culture in real time. We turn raw data into the insights that matter for your brand.",
-                    image: serviceImages.presentation
-                  },
-                ].map((service, index) => (
-                  <Link href="/services" key={index}>
-                    <m.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.05 * index }}
-                      className="group flex-shrink-0 w-[280px] md:w-[320px] snap-start cursor-pointer"
-                      data-testid={`card-help-service-${index}`}
-                    >
-                      <div className="relative rounded-xl overflow-hidden mb-4" style={{ aspectRatio: '4/3' }}>
-                        <img
-                          src={service.image}
-                          alt={service.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                      </div>
-                      <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: '#888888' }}>
-                        {service.category}
-                      </p>
-                      <h3 className="text-2xl font-bold mb-3" style={{ color: '#1A2E29' }}>
-                        {service.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed" style={{ color: '#4A5568' }}>
-                        {service.description}
-                      </p>
-                    </m.div>
-                  </Link>
-                ))}
+        {/* ========== HOW WE CAN HELP YOU ========== */}
+        <section className={s.section}>
+          <div className={s.wrap}>
+            <div className={s.pair}>
+              <h2 className={s.h2}>How we can help you</h2>
+              <div>
+                <p className={s.lead}>We&apos;re relentlessly focused on one thing: growing your brand through creativity &amp; AI.</p>
+                <Link href="/contact" className={s.btn} data-testid="button-learn-more-help">Learn More</Link>
               </div>
+            </div>
+            <div className={s.help}>
+              {helpCards.map((card, index) => (
+                <Link href={card.href} key={card.title} className={s.helpCard} data-testid={card.testId ?? `card-help-service-${index}`}>
+                  <span className={s.helpArt}><img src={card.image} alt={card.title} loading="lazy" style={card.title.startsWith("SEO") ? { objectPosition: "right" } : undefined} /></span>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </Link>
+              ))}
+            </div>
+            <div className={s.more}>
+              {moreServices.map(([slug, title]) => (
+                <Link key={slug} href={`/services/${slug}`} data-testid={`link-creative-spoke-${slug}`}>{title}<span aria-hidden="true">→</span></Link>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ========== OARC VS ALTERNATIVES - SUPERSIDE STYLE ========== */}
-        <section className="py-20 md:py-32 overflow-hidden" style={{ backgroundColor: '#0A2818' }}>
+        <section className="py-20 md:py-32 overflow-hidden" style={{ backgroundColor: '#0A211F' }}>
           <div className="container mx-auto px-6 lg:px-12">
             
             {/* Part 1: Checkmark Comparison Grid */}
@@ -1585,27 +1480,7 @@ export default function PageContent() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <p 
-                className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: 'rgba(255,255,255,0.5)', letterSpacing: '0.3em', fontFamily: 'var(--font-heatrobox)' }}
-              >
-                OARC VS. TRADITIONAL ALTERNATIVES
-              </p>
-              <h2 
-                className="font-bold mb-6"
-                style={{ 
-                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                  lineHeight: '1.1',
-                  letterSpacing: '-0.02em',
-                  color: 'white'
-                }}
-              >
-                Traditional agency or DIY tools?
-                <br />
-                <span className="italic" style={{ fontFamily: 'Georgia, serif', color: '#c4ff4d' }}>
-                  Neither.
-                </span>
-              </h2>
+              <h2 className={`${s.h2} text-white`}>Traditional agency or DIY tools?<br />Neither.</h2>
             </m.div>
 
             {/* Superside-style Checkmark Grid */}
@@ -1613,14 +1488,14 @@ export default function PageContent() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="max-w-5xl mx-auto mb-20 overflow-x-auto"
+              className="max-w-5xl mx-auto"
             >
-              <div className="min-w-[600px]">
+              <div>
                 {/* Header Row */}
-                <div className="grid grid-cols-6 gap-2 mb-2">
+                <div className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 px-4 md:gap-2 mb-3">
                   <div className="col-span-1"></div>
                   {['AI Enhanced', 'SEO Included', 'Competitor Intel', 'Speed', 'Cost-Effective'].map((header) => (
-                    <div key={header} className="text-center text-xs md:text-sm font-medium" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                    <div key={header} className="mx-auto self-end text-left text-[13px] font-medium [writing-mode:vertical-rl] rotate-180 md:rotate-0 md:text-center md:text-sm md:[writing-mode:horizontal-tb]" style={{ color: 'rgba(255,255,255,0.7)' }}>
                       {header}
                     </div>
                   ))}
@@ -1628,14 +1503,14 @@ export default function PageContent() {
                 
                 {/* OARC Row - Highlighted */}
                 <m.div 
-                  className="grid grid-cols-6 gap-2 items-center rounded-full py-4 px-4 mb-3"
-                  style={{ backgroundColor: '#c4ff4d' }}
+                  className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 md:gap-2 items-center rounded-xl py-5 px-4 mb-3"
+                  style={{ backgroundColor: '#C0E2FF' }}
                   whileHover={{ scale: 1.01 }}
                 >
-                  <div className="font-bold text-sm md:text-base" style={{ color: '#0A2818', fontFamily: 'var(--font-heatrobox)' }}>OARC Digital</div>
+                  <div className="font-medium text-sm md:text-base" style={{ color: '#0A211F' }}>OARC Digital</div>
                   {[true, true, true, true, true].map((checked, i) => (
                     <div key={i} className="flex justify-center">
-                      <Check className="w-5 h-5 md:w-6 md:h-6" style={{ color: '#0A2818' }} />
+                      <Check className="w-5 h-5 md:w-6 md:h-6" style={{ color: '#0A211F' }} />
                     </div>
                   ))}
                 </m.div>
@@ -1649,7 +1524,7 @@ export default function PageContent() {
                 ].map((row, rowIndex) => (
                   <div 
                     key={rowIndex}
-                    className="grid grid-cols-6 gap-2 items-center py-4 px-4 border-b"
+                    className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 md:gap-2 items-center py-4 px-4 border-b"
                     style={{ borderColor: 'rgba(255,255,255,0.1)' }}
                   >
                     <div className="text-sm md:text-base" style={{ color: 'rgba(255,255,255,0.8)' }}>{row.name}</div>
@@ -1671,7 +1546,7 @@ export default function PageContent() {
         </section>
 
         {/* ========== SAME DELIVERABLES - WHITE/LIGHT SECTION (VAYNER STYLE) ========== */}
-        <section className="py-16 md:py-20" style={{ backgroundColor: '#F8FAF9' }}>
+        <section className="py-16 md:py-20" style={{ backgroundColor: '#F7F9F2' }}>
           <div className="container mx-auto px-6 lg:px-12">
             <m.div
               initial={{ opacity: 0, y: 30 }}
@@ -1679,15 +1554,7 @@ export default function PageContent() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h3 
-                className="font-bold mb-4"
-                style={{ 
-                  fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
-                  color: '#1A2E29'
-                }}
-              >
-                Same deliverables. <span style={{ color: '#0A2818', fontWeight: 800 }}>10X more value.</span>
-              </h3>
+              <h2 className={`${s.h2} mb-4`}>Same deliverables. 10X more value.</h2>
               <p style={{ color: '#4A5568' }} className="text-lg">
                 Every service comes with AI enhancement at no extra cost.
               </p>
@@ -1699,13 +1566,13 @@ export default function PageContent() {
               viewport={{ once: true }}
               className="max-w-4xl mx-auto"
             >
-              <div className="rounded-2xl overflow-hidden bg-white shadow-lg" style={{ border: '1px solid #E2E8F0' }}>
+              <div className="rounded-2xl overflow-hidden bg-white " style={{ border: '1px solid #E2E8F0' }}>
                 {/* Table Header */}
                 <div className="grid grid-cols-2">
-                  <div className="p-5 font-bold text-center text-sm md:text-base" style={{ backgroundColor: '#F1F5F9', color: '#64748B', borderRight: '1px solid #E2E8F0' }}>
+                  <div className="p-5 font-medium text-center text-sm md:text-base" style={{ backgroundColor: '#F1F5F9', color: '#64748B', borderRight: '1px solid #E2E8F0' }}>
                     Traditional Agency
                   </div>
-                  <div className="p-5 font-bold text-center text-sm md:text-base" style={{ background: 'linear-gradient(90deg, #c4ff4d 0%, #9ed919 100%)', color: '#0A2818', fontFamily: 'var(--font-heatrobox)' }}>
+                  <div className="p-5 font-medium text-center text-sm md:text-base" style={{ background: '#C0E2FF', color: '#0A211F' }}>
                     OARC Digital
                   </div>
                 </div>
@@ -1723,8 +1590,8 @@ export default function PageContent() {
                     <div className="p-4 md:p-5 text-sm" style={{ color: '#64748B', borderRight: '1px solid #E2E8F0' }}>
                       {row.traditional}
                     </div>
-                    <div className="p-4 md:p-5 text-sm font-medium flex items-center" style={{ color: '#1A2E29', backgroundColor: 'rgba(196, 255, 77, 0.08)' }}>
-                      <Check className="w-4 h-4 mr-3 flex-shrink-0" style={{ color: '#22C55E' }} />
+                    <div className="p-4 md:p-5 text-sm font-medium flex items-center" style={{ color: '#0A211F', backgroundColor: '#FFFFFF' }}>
+                      <Check className="w-4 h-4 mr-3 flex-shrink-0" style={{ color: '#0A211F' }} />
                       {row.oarc}
                     </div>
                   </m.div>
@@ -1735,7 +1602,7 @@ export default function PageContent() {
         </section>
 
         {/* ========== OARC ADVANTAGE CONTINUES - DARK ========== */}
-        <section className="py-20 md:py-24" style={{ backgroundColor: '#0A2818' }}>
+        <section className="py-20 md:py-24" style={{ backgroundColor: '#FFAFED' }}>
           <div className="container mx-auto px-6 lg:px-12">
 
             {/* Part 3: Value Cards with Stats */}
@@ -1745,21 +1612,7 @@ export default function PageContent() {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <p 
-                className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: 'rgba(255,255,255,0.5)', letterSpacing: '0.2em', fontFamily: 'var(--font-heatrobox)' }}
-              >
-                THE OARC ADVANTAGE
-              </p>
-              <h3 
-                className="font-bold"
-                style={{ 
-                  fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
-                  color: 'white'
-                }}
-              >
-                4 pillars of strategic value
-              </h3>
+              <h2 className={s.h2}>4 pillars of strategic value</h2>
             </m.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -1773,38 +1626,13 @@ export default function PageContent() {
                   whileHover={{ y: -5, scale: 1.02 }}
                   className="group"
                 >
-                  <div 
-                    className="h-full rounded-2xl p-6 transition-all"
-                    style={{ 
-                      backgroundColor: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      backdropFilter: 'blur(10px)'
-                    }}
-                  >
-                    <div 
-                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                      style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
-                    >
-                      <pillar.icon className="w-6 h-6" style={{ color: 'rgba(255, 255, 255, 0.8)' }} />
-                    </div>
-                    
-                    <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                      {pillar.title}
-                    </p>
-                    <h4 className="text-lg font-bold mb-3" style={{ color: 'white' }}>
-                      {pillar.headline}
-                    </h4>
-                    <p className="text-sm mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                      {pillar.description}
-                    </p>
-                    
-                    <div className="pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                      <span className="text-3xl font-bold" style={{ color: '#c4ff4d' }}>
-                        {pillar.stat}
-                      </span>
-                      <span className="text-xs ml-2" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                        {pillar.statLabel}
-                      </span>
+                  <div className="h-full rounded-2xl bg-white p-6">
+                    <pillar.icon className="mb-5 h-7 w-7" aria-hidden="true" />
+                    <h3 className="mb-3 text-2xl font-medium leading-tight tracking-tight">{pillar.title}</h3>
+                    <p className="mb-5 text-base leading-relaxed">{pillar.headline}. {pillar.description}</p>
+                    <div className="border-t border-black/15 pt-4">
+                      <span className="block text-4xl tracking-tight">{pillar.stat}</span>
+                      <span className="text-sm">{pillar.statLabel}</span>
                     </div>
                   </div>
                 </m.div>
@@ -1819,9 +1647,8 @@ export default function PageContent() {
                   whileTap={{ scale: 0.98 }}
                   className="px-8 py-4 rounded-full text-lg font-semibold transition-all"
                   style={{ 
-                    backgroundColor: '#c4ff4d', 
-                    color: '#0A2818',
-                    boxShadow: '0 10px 40px rgba(196, 255, 77, 0.3)'
+                    backgroundColor: '#0A211F', 
+                    color: '#FFFFFF'
                   }}
                   data-testid="button-book-intro-call"
                 >
@@ -1832,269 +1659,86 @@ export default function PageContent() {
           </div>
         </section>
 
-        {/* ========== CHANNELS SECTION - VAYNER STYLE ========== */}
-        <AnimatedSection className="py-20 md:py-28 bg-[#fafaf8]">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-4">
-                Channels we design & manage creative for
-              </h2>
-              <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
-                Wherever your audience is — we design creative that fits.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
-              {channels.map((channel, index) => (
-                <m.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ y: -5, scale: 1.05 }}
-                  className="bg-white rounded-2xl p-5 text-center hover:shadow-xl transition-all border border-zinc-100 group"
-                >
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-zinc-100 group-hover:bg-[#c4ff4d]/20 flex items-center justify-center transition-colors">
-                    <channel.icon className="w-6 h-6 text-zinc-700" />
+        {/* ========== CHANNELS ========== */}
+        <section className={`${s.section} ${s.sage}`}>
+          <div className={`${s.wrap} ${s.pair}`}>
+            <h2 className={s.h2}>Channels we design &amp; manage creative for</h2>
+            <div><p className={s.lead}>Wherever your audience is — we design creative that fits.</p></div>
+          </div>
+          <div className={s.rows}>
+            {channelRows.map((row, i) => {
+              const chips = row.map(([name, Icon]) => <span className={s.chip} key={name}><Icon aria-hidden="true" />{name}</span>);
+              return (
+                <div className={s.row} key={i}>
+                  <div className={`${s.track} ${s.rev}`} style={{ animationDuration: `${80 + i * 14}s` }}>
+                    {chips}
+                    <div className={s.twin} aria-hidden="true">{chips}</div>
                   </div>
-                  <h3 className="font-semibold text-zinc-900 text-sm mb-1">{channel.name}</h3>
-                  <p className="text-xs text-zinc-500">{channel.desc}</p>
-                </m.div>
-              ))}
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* ========== GET CUSTOM PRICING CTA ========== */}
-        <AnimatedSection className="py-20 md:py-28 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto text-center space-y-6">
-              <Badge className="bg-orange-500/10 text-orange-400 border-orange-500/20">
-                Limited Capacity
-              </Badge>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-                Get Your Custom Creative Package
-              </h2>
-              <p className="text-white/60 text-lg max-w-2xl mx-auto">
-                Every brand is unique. Tell us about your goals and we'll build a tailored creative package with transparent pricing - everything included, no surprises.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
-                <a
-                  href="https://wa.me/35699263179?text=Hi%20OARC%20Digital%2C%20I%27m%20interested%20in%20creative%20services%20pricing%20for%20my%20business"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button 
-                    size="lg" 
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-6 text-lg rounded-full"
-                    data-testid="button-get-custom-creative-pricing"
-                  >
-                    <SiWhatsapp className="w-5 h-5 mr-2" /> Get Prices Now
-                  </Button>
-                </a>
-                <Link href="/contact">
-                  <Button 
-                    size="lg" 
-                    variant="outline" 
-                    className="border-white/20 text-white hover:bg-white/5 px-8 py-6 text-lg rounded-full"
-                    data-testid="button-contact-creative-pricing"
-                  >
-                    Book a Call <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-              <p className="text-white/40 text-sm">
-                Typically respond within 2 hours during business hours
-              </p>
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* ========== WHATSAPP CTA - VAYNER STYLE ========== */}
-        <WhatsAppCTASection />
-
-        {/* ========== ENTITY + MONEY SIBLINGS (AEO/GEO) ========== */}
-        <section className="py-12 md:py-16 bg-white border-t border-zinc-100" data-testid="creative-entity-block">
-          <div className="container mx-auto px-6 max-w-3xl text-center">
-            <p className="text-base md:text-lg text-zinc-700 leading-relaxed" data-speakable>
-              OARC Digital is a Birkirkara creative agency for Malta owners who need brand, social, and video that sell—and the same team can connect that creative to AI agents, Voice AI Worker, and automation so demand gets answered.
-            </p>
-            <p className="mt-6 text-sm text-zinc-500" data-testid="creative-money-links">
-              Explore:{" "}
-              <Link href="/" className="text-zinc-900 underline-offset-2 hover:underline">Home</Link>
-              {" · "}
-              <Link href="/ai-agents" className="text-zinc-900 underline-offset-2 hover:underline">AI agents</Link>
-              {" · "}
-              <Link href="/solutions" className="text-zinc-900 underline-offset-2 hover:underline">Solutions</Link>
-              {" · "}
-              <Link href="/voice-ai-worker" className="text-zinc-900 underline-offset-2 hover:underline">Voice AI Worker</Link>
-              {" · "}
-              <Link href="/services/automation" className="text-zinc-900 underline-offset-2 hover:underline">Automation</Link>
-              {" · "}
-              <Link href="/services/seo-services" className="text-zinc-900 underline-offset-2 hover:underline">SEO</Link>
-              {" · "}
-              <Link href="/services/branding" className="text-zinc-900 underline-offset-2 hover:underline">Branding</Link>
-              {" · "}
-              <Link href="/services/video-production" className="text-zinc-900 underline-offset-2 hover:underline">Video</Link>
-              {" · "}
-              <Link href="/malta" className="text-zinc-900 underline-offset-2 hover:underline">Malta hubs</Link>
-            </p>
-            <p className="mt-3 text-sm text-zinc-500" data-testid="creative-malta-location-links">
-              Malta markets:{" "}
-              <Link href="/malta/valletta" className="text-zinc-800 underline-offset-2 hover:underline">Valletta</Link>
-              {" · "}
-              <Link href="/malta/sliema" className="text-zinc-800 underline-offset-2 hover:underline">Sliema</Link>
-              {" · "}
-              <Link href="/malta/st-julians" className="text-zinc-800 underline-offset-2 hover:underline">St Julian&apos;s</Link>
-              {" · "}
-              <Link href="/malta/mosta" className="text-zinc-800 underline-offset-2 hover:underline">Mosta</Link>
-              {" · "}
-              <Link href="/malta/birkirkara" className="text-zinc-800 underline-offset-2 hover:underline">Birkirkara</Link>
-              {" · "}
-              <Link href="/malta/qormi" className="text-zinc-800 underline-offset-2 hover:underline">Qormi</Link>
-              {" · "}
-              <Link href="/malta/hamrun" className="text-zinc-800 underline-offset-2 hover:underline">Ħamrun</Link>
-              {" · "}
-              <Link href="/malta/naxxar" className="text-zinc-800 underline-offset-2 hover:underline">Naxxar</Link>
-            </p>
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        {/* ========== FAQ SECTION - SUPERSIDE STYLE ========== */}
-        <AnimatedSection className="py-20 md:py-28 bg-white">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto">
-              <div className="text-center mb-12">
-                <Badge className="bg-zinc-100 text-zinc-700 mb-4">FAQ</Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-zinc-900">
-                  Frequently Asked Questions
-                </h2>
-              </div>
-              
-              <div className="bg-zinc-50 rounded-3xl p-8">
-                {faqItems.map((item, index) => (
-                  <FAQItem key={index} item={item} index={index} />
-                ))}
-              </div>
-            </div>
+        {/* ========== WHATSAPP ========== */}
+        <WhatsAppCTASection />
+
+        <ApprovedQuotes quotes={creativeQuotes} />
+
+        {/* ========== FAQ ========== */}
+        <section className={s.section}>
+          <div className={`${s.wrap} ${s.faq}`}>
+            <h2 className={s.h2}>Frequently Asked Questions</h2>
+            <div>{faqItems.map((x) => (<details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>))}</div>
           </div>
-        </AnimatedSection>
+        </section>
 
-        {/* ========== EXPLORE THE CREATIVE SPOKES — 10+ INTERNAL LINKS + IMAGE GRID ========== */}
-        <section className="py-20 md:py-28" style={{ backgroundColor: '#FFFFFF' }} data-testid="section-creative-spokes">
-          <div className="container mx-auto px-6 lg:px-12 max-w-6xl">
-            <div className="text-center mb-12">
-              <h2
-                className="font-bold mb-4"
-                style={{
-                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                  lineHeight: '1.1',
-                  letterSpacing: '-0.02em',
-                  color: '#1A2E29',
-                }}
-              >
-                EXPLORE EVERY CREATIVE SPOKE
-              </h2>
-              <p className="text-lg md:text-xl max-w-3xl mx-auto" style={{ color: '#4A5568' }}>
-                Pick the discipline that's holding your funnel back. Each spoke ships standalone or as part of
-                a Creative-on-Demand retainer — same team, same brand voice, one workflow.
-              </p>
-            </div>
-
-            {/* Registry image grid — hero + 4 supporting */}
-            <div className="grid grid-cols-12 gap-3 mb-12" data-testid="grid-creative-images">
-              <picture className="col-span-12 md:col-span-8 rounded-2xl overflow-hidden block" style={{ border: '1px solid rgba(26,46,41,0.08)' }}>
-                <source srcSet="/images/registry/creative-ai-powerhouse-studio-malta.avif" type="image/avif" />
-                <source srcSet="/images/registry/creative-ai-powerhouse-studio-malta.webp" type="image/webp" />
-                <img
-                  src="/images/registry/creative-ai-powerhouse-studio-malta.jpg"
-                  alt="Creative AI studio producing brand-matched imagery for a Malta agency"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
-                />
-              </picture>
-              <picture className="col-span-12 md:col-span-4 rounded-2xl overflow-hidden block" style={{ border: '1px solid rgba(26,46,41,0.08)' }}>
-                <source srcSet="/images/registry/ai-video-production-pipeline-malta.avif" type="image/avif" />
-                <source srcSet="/images/registry/ai-video-production-pipeline-malta.webp" type="image/webp" />
-                <img
-                  src="/images/registry/ai-video-production-pipeline-malta.jpg"
-                  alt="AI-assisted video production pipeline for short-form social"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
-                />
-              </picture>
-              <picture className="col-span-6 md:col-span-6 rounded-2xl overflow-hidden block" style={{ border: '1px solid rgba(26,46,41,0.08)' }}>
-                <source srcSet="/images/registry/ad-creative-variants-generator-malta.avif" type="image/avif" />
-                <source srcSet="/images/registry/ad-creative-variants-generator-malta.webp" type="image/webp" />
-                <img
-                  src="/images/registry/ad-creative-variants-generator-malta.jpg"
-                  alt="Dozens of ad creative variants generated from a single brand brief"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
-                />
-              </picture>
-              <picture className="col-span-6 md:col-span-6 rounded-2xl overflow-hidden block" style={{ border: '1px solid rgba(26,46,41,0.08)' }}>
-                <source srcSet="/images/registry/creative-media-studio-malta-content-production.avif" type="image/avif" />
-                <source srcSet="/images/registry/creative-media-studio-malta-content-production.webp" type="image/webp" />
-                <img
-                  src="/images/registry/creative-media-studio-malta-content-production.jpg"
-                  alt="OARC creative media studio in Malta — content production floor"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
-                />
-              </picture>
-              <picture className="col-span-12 rounded-2xl overflow-hidden block" style={{ border: '1px solid rgba(26,46,41,0.08)' }}>
-                <source srcSet="/images/registry/seo-content-flywheel-malta.avif" type="image/avif" />
-                <source srcSet="/images/registry/seo-content-flywheel-malta.webp" type="image/webp" />
-                <img
-                  src="/images/registry/seo-content-flywheel-malta.jpg"
-                  alt="SEO content flywheel — how creative output compounds into search demand for Malta brands"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[21/9]"
-                />
-              </picture>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="grid-creative-spokes">
-              {[
-                { slug: "social-media-creative-management", title: "Social Media Creative", desc: "Always-on content engine for IG, TikTok, LinkedIn and YouTube — strategy, shooting and posting." },
-                { slug: "branding", title: "Branding", desc: "Identity systems, naming, and brand guidelines built for Malta and EU operators." },
-                { slug: "video-production", title: "Video Production", desc: "Short-form, long-form and TVC-grade video — script to grade in one studio." },
-                { slug: "web-design", title: "Web Design", desc: "Conversion-led websites with measurable funnels, not just pretty pages." },
-                { slug: "paid-advertising", title: "Paid Advertising", desc: "Meta, Google, TikTok and LinkedIn — creative + media buying under one roof." },
-                { slug: "content-marketing", title: "Content Marketing", desc: "SEO-anchored editorial that earns rankings and answers buyer questions." },
-                { slug: "email-marketing", title: "Email Marketing", desc: "Lifecycle, broadcast and automation flows that pay for themselves in 90 days." },
-                { slug: "motion-design", title: "Motion Design", desc: "Animated logos, explainers and product motion for ads and product surfaces." },
-                { slug: "ad-creative", title: "Ad Creative", desc: "Hooks, scroll-stoppers and creative variants tested at media-buyer scale." },
-                { slug: "design-systems", title: "Design Systems", desc: "Reusable component libraries that keep brand and product in lock-step." },
-                { slug: "presentation-pitch", title: "Presentation & Pitch", desc: "Investor decks, sales decks and keynote design for Malta founders and exec teams." },
-                { slug: "immersive-3d-ar", title: "Immersive 3D & AR", desc: "Interactive product, retail and event experiences in 3D, WebGL and AR." },
-              ].map((spoke) => (
-                <Link
-                  key={spoke.slug}
-                  href={`/services/${spoke.slug}`}
-                  data-testid={`link-creative-spoke-${spoke.slug}`}
-                  className="block"
-                >
-                  <Card className="p-6 h-full hover-elevate active-elevate-2" style={{ borderColor: 'rgba(26,46,41,0.08)' }}>
-                    <h3 className="font-semibold mb-2 flex items-center justify-between gap-2" style={{ color: '#1A2E29' }}>
-                      <span>{spoke.title}</span>
-                      <ArrowRight className="w-4 h-4 flex-shrink-0" style={{ color: '#1A2E29' }} />
-                    </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#4A5568' }}>{spoke.desc}</p>
-                  </Card>
-                </Link>
-              ))}
-            </div>
+        {/* ========== ENTITY + MONEY SIBLINGS (AEO/GEO) ========== */}
+        <section className="py-12 md:py-16 " data-testid="creative-entity-block">
+          <div className="container mx-auto px-6 max-w-3xl text-center">
+            <p className="text-base md:text-lg leading-relaxed" data-speakable>
+              OARC Digital is a Birkirkara creative agency for Malta owners who need brand, social, and video that sell—and the same team can connect that creative to AI agents, Voice AI Worker, and automation so demand gets answered.
+            </p>
+            <p className="mt-6 text-sm " data-testid="creative-money-links">
+              Explore:{" "}
+              <Link href="/" className="underline-offset-2 hover:underline">Home</Link>
+              {" · "}
+              <Link href="/ai-agents" className="underline-offset-2 hover:underline">AI agents</Link>
+              {" · "}
+              <Link href="/solutions" className="underline-offset-2 hover:underline">Solutions</Link>
+              {" · "}
+              <Link href="/voice-ai-worker" className="underline-offset-2 hover:underline">Voice AI Worker</Link>
+              {" · "}
+              <Link href="/services/automation" className="underline-offset-2 hover:underline">Automation</Link>
+              {" · "}
+              <Link href="/services/seo-services" className="underline-offset-2 hover:underline">SEO</Link>
+              {" · "}
+              <Link href="/services/branding" className="underline-offset-2 hover:underline">Branding</Link>
+              {" · "}
+              <Link href="/services/video-production" className="underline-offset-2 hover:underline">Video</Link>
+              {" · "}
+              <Link href="/malta" className="underline-offset-2 hover:underline">Malta hubs</Link>
+            </p>
+            <p className="mt-3 text-sm " data-testid="creative-malta-location-links">
+              Malta markets:{" "}
+              <Link href="/malta/valletta" className="underline-offset-2 hover:underline">Valletta</Link>
+              {" · "}
+              <Link href="/malta/sliema" className="underline-offset-2 hover:underline">Sliema</Link>
+              {" · "}
+              <Link href="/malta/st-julians" className="underline-offset-2 hover:underline">St Julian&apos;s</Link>
+              {" · "}
+              <Link href="/malta/mosta" className="underline-offset-2 hover:underline">Mosta</Link>
+              {" · "}
+              <Link href="/malta/birkirkara" className="underline-offset-2 hover:underline">Birkirkara</Link>
+              {" · "}
+              <Link href="/malta/qormi" className="underline-offset-2 hover:underline">Qormi</Link>
+              {" · "}
+              <Link href="/malta/hamrun" className="underline-offset-2 hover:underline">Ħamrun</Link>
+              {" · "}
+              <Link href="/malta/naxxar" className="underline-offset-2 hover:underline">Naxxar</Link>
+            </p>
           </div>
-
-          {/* ItemList JSON-LD — priority Malta locality hubs */}
+                  {/* ItemList JSON-LD — priority Malta locality hubs */}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -2139,17 +1783,17 @@ export default function PageContent() {
               { slug: "design-systems", name: "Design Systems" },
               { slug: "presentation-pitch", name: "Presentation & Pitch" },
               { slug: "immersive-3d-ar", name: "Immersive 3D & AR" },
-            ].map((s, i) => ({
+            ].map((item, i) => ({
               "@type": "ListItem",
               "position": i + 1,
-              "url": `https://oarcdigital.com/services/${s.slug}`,
-              "name": s.name,
+              "url": `https://oarcdigital.com/services/${item.slug}`,
+              "name": item.name,
             })),
           }) }} />
         </section>
 
-        {/* ========== FINAL CTA - GET IN TOUCH STYLE ========== */}
-        <section className="py-24 md:py-32" style={{ backgroundColor: '#0A0A0A' }}>
+        {/* ========== FINAL CTA ========== */}
+        <section className="py-24 md:py-32" style={{ backgroundColor: '#0A211F' }}>
           <div className="container mx-auto px-6 text-center">
             <m.div
               initial={{ opacity: 0, y: 30 }}
@@ -2158,17 +1802,17 @@ export default function PageContent() {
             >
               {/* Bold Headline - GET IN TOUCH Style */}
               <h2 
-                className="font-black tracking-tight mb-12"
+                className="font-normal mb-12"
                 style={{ 
                   fontSize: 'clamp(2.5rem, 8vw, 5rem)',
                   lineHeight: '1',
                   color: 'white',
-                  letterSpacing: '-0.02em'
+                  letterSpacing: '-0.035em'
                 }}
               >
                 READY TO TURN
                 <br />
-                <span style={{ color: '#c4ff4d' }}>CREATIVE INTO</span>
+                <span style={{ color: '#C0E2FF' }}>CREATIVE INTO</span>
                 <br />
                 REVENUE?
               </h2>
@@ -2185,7 +1829,7 @@ export default function PageContent() {
                 <m.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="bg-[#c4ff4d] text-zinc-900 px-10 py-4 rounded-full text-lg font-bold inline-flex items-center gap-3 mb-10"
+                  className="bg-white text-[#0A211F] px-10 py-4 rounded-full text-lg font-medium inline-flex items-center gap-3 mb-10"
                   data-testid="button-final-cta"
                 >
                   GET PRICING <ArrowRight className="w-5 h-5" />
@@ -2194,7 +1838,7 @@ export default function PageContent() {
               
               {/* Free Audit Line */}
               <p style={{ color: 'rgba(255,255,255,0.5)' }} className="text-sm mb-6">
-                Includes a <span style={{ color: '#c4ff4d' }} className="font-semibold">free Creative Audit</span> for Malta-based brands.
+                Includes a <span style={{ color: '#C0E2FF' }} className="font-semibold">free Creative Audit</span> for Malta-based brands.
               </p>
               
               {/* Limited Notice */}
