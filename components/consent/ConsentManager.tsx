@@ -2,15 +2,17 @@
 
 // Cookie banner + everything that may only run after consent.
 //
-// - Renders nothing on the server and shows the banner only after the browser is idle,
-//   so it never delays the first screen and never shifts the layout (it is position: fixed).
+// - Renders nothing on the server and shows a small, quiet card only after the browser is
+//   idle: it never delays the first screen and never shifts the layout (position: fixed).
+//   It floats ABOVE any fixed bar or button at the bottom of the screen (offer page
+//   WhatsApp/Call bar, MobileStickyCTA, chat buttons) so it never covers them.
 // - Accept: Google Consent Mode -> granted, Meta Pixel loads (PageView + page events).
 // - Reject: Google stays denied, nothing from Meta ever loads.
 // - Any element with data-cookie-settings (footer "Cookie settings") reopens the banner.
 // - Contact clicks (WhatsApp / call / Instagram DM) are caught by ONE delegated listener,
 //   and form leads arrive as the window event "oarc:lead" ({ detail: { form } }).
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   readConsent,
@@ -25,21 +27,21 @@ const OFFER_PAGE = /^\/(?:it\/|mt\/)?aeo\/digital-marketing-agency-malta\/?$/;
 const COPY = {
   en: {
     label: "Cookie choice",
-    text: "We use cookies to see which ads bring you here and to improve this site.",
+    text: "We use cookies for ads measurement.",
     policy: "Cookie policy",
     accept: "Accept",
     reject: "Reject",
   },
   it: {
     label: "Scelta dei cookie",
-    text: "Usiamo i cookie per capire quali annunci ti portano qui e per migliorare il sito.",
+    text: "Usiamo i cookie per misurare gli annunci.",
     policy: "Cookie policy",
     accept: "Accetta",
     reject: "Rifiuta",
   },
   mt: {
     label: "L-għażla tal-cookies",
-    text: "Nużaw il-cookies biex naraw liema reklami jġibuk hawn u biex intejbu din il-websajt.",
+    text: "Nużaw il-cookies biex inkejlu r-reklami.",
     policy: "Il-policy tal-cookies",
     accept: "Aċċetta",
     reject: "Irrifjuta",
@@ -62,6 +64,8 @@ function pageEvents(pathname: string) {
 export default function ConsentManager() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
+  const [lift, setLift] = useState(0);
+  const cardRef = useRef<HTMLDivElement>(null);
   const consent = useRef<ConsentChoice | null>(null);
   const lastTrackedPath = useRef<string | null>(null);
 
@@ -122,6 +126,55 @@ export default function ConsentManager() {
     };
   }, []);
 
+  // Keep the card above anything fixed at the bottom of the screen in its column
+  // (sticky WhatsApp/Call bars, floating WhatsApp/chat buttons). Re-checked on scroll and
+  // resize because some of those appear only after scrolling.
+  useLayoutEffect(() => {
+    if (!open) return;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const card = cardRef.current;
+      if (!card) return;
+      const vh = window.innerHeight;
+      const r = card.getBoundingClientRect();
+      const seen = new Set<Element>();
+      let top = vh;
+      for (let x = r.left + 4; x <= r.right - 4; x += Math.max(24, (r.width - 8) / 8)) {
+        for (let y = vh - 2; y > vh - 160; y -= 18) {
+          for (const el of document.elementsFromPoint(x, y)) {
+            if (card.contains(el) || seen.has(el)) continue;
+            seen.add(el);
+            let n: Element | null = el;
+            while (n && n !== document.body) {
+              if (getComputedStyle(n).position === "fixed") {
+                const box = n.getBoundingClientRect();
+                // Only small things pinned to the bottom, not headers or full-screen layers.
+                if (box.height > 0 && box.height < 200 && box.bottom >= vh - 140 && box.top > vh / 2) top = Math.min(top, box.top);
+                break;
+              }
+              n = n.parentElement;
+            }
+          }
+        }
+      }
+      setLift(top < vh ? Math.ceil(vh - top) : 0);
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    const late = [400, 1500].map((ms) => setTimeout(schedule, ms));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      late.forEach(clearTimeout);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open, pathname]);
+
   const choose = useCallback(
     (choice: ConsentChoice) => {
       const before = consent.current;
@@ -142,35 +195,34 @@ export default function ConsentManager() {
   if (!open) return null;
 
   const btn =
-    "min-h-[40px] flex-1 rounded-full bg-white px-5 text-[14px] font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-[120px] sm:flex-none";
+    "h-8 flex-1 rounded-full border border-zinc-300 bg-white px-3 text-[13px] font-medium text-zinc-900 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900";
 
-  // A slim bar along the bottom edge: below the first-screen calls to action on desktop
-  // (one line) and as short as possible on phones.
+  // Small, quiet card: bottom-left, no overlay, no animation. `lift` moves it above any
+  // bottom bar/button so it never covers WhatsApp, Call, prices or headlines.
   return (
     <div
+      ref={cardRef}
       role="dialog"
       aria-modal="false"
       aria-label={t.label}
       data-testid="cookie-banner"
       lang={locale}
-      className="fixed inset-x-0 bottom-0 z-[10000] border-t border-white/10 bg-zinc-950/95 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.25)] backdrop-blur"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed left-3 right-3 z-[10000] rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-zinc-700 shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:left-5 sm:right-auto sm:w-[340px]"
+      style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + ${12 + lift}px)` }}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
-        <p className="m-0 flex-1 text-[13px] leading-snug text-zinc-300 sm:text-[14px]">
-          {t.text}{" "}
-          <a href="/legal/cookie-policy" hrefLang="en" className="whitespace-nowrap text-white underline underline-offset-2">
-            {t.policy}
-          </a>
-        </p>
-        <div className="flex gap-2">
-          <button type="button" className={btn} onClick={() => choose("denied")} data-testid="button-cookie-reject">
-            {t.reject}
-          </button>
-          <button type="button" className={btn} onClick={() => choose("granted")} data-testid="button-cookie-accept">
-            {t.accept}
-          </button>
-        </div>
+      <p className="m-0 text-[13px] leading-snug">
+        {t.text}{" "}
+        <a href="/legal/cookie-policy" hrefLang="en" className="whitespace-nowrap text-zinc-900 underline underline-offset-2">
+          {t.policy}
+        </a>
+      </p>
+      <div className="mt-2 flex gap-2">
+        <button type="button" className={btn} onClick={() => choose("denied")} data-testid="button-cookie-reject">
+          {t.reject}
+        </button>
+        <button type="button" className={btn} onClick={() => choose("granted")} data-testid="button-cookie-accept">
+          {t.accept}
+        </button>
       </div>
     </div>
   );
