@@ -461,7 +461,6 @@ export default function HeroSection() {
           className={`hero-type md:hidden relative h-[100svh] flex flex-col overflow-hidden ${interTight.className}`}
           style={{
             paddingTop: "max(4.25rem, calc(env(safe-area-inset-top) + 3.25rem))",
-            paddingBottom: "max(0.2rem, env(safe-area-inset-bottom))",
           }}
         >
           <div className="shrink-0 px-1 text-center">
@@ -496,19 +495,16 @@ export default function HeroSection() {
           <div className="shrink-0 w-full px-3 mt-2 flex gap-2 justify-center">
             <CompactMobileGlassCard
               label="Creative"
-              subtitle="Brand, strategy, design"
               href="/creative"
               testId="button-nav-creative"
             />
             <CompactMobileGlassCard
               label="AI Staff"
-              subtitle="Sales, support, bookings"
               href="/ai-agents"
               testId="button-nav-ai"
             />
             <CompactMobileGlassCard
               label="Automation"
-              subtitle="Fully customised"
               href="/solutions"
               testId="button-nav-growth"
             />
@@ -532,7 +528,7 @@ export default function HeroSection() {
           </p>
 
           {/* Carousel — fixed at the bottom of the first viewport; do not move */}
-          <div className="shrink-0 isolate mt-1.5" data-testid="hero-mobile-carousel-wrap">
+          <div className="relative flex-1 min-h-0 isolate mt-1.5" data-testid="hero-mobile-carousel-wrap">
             <MobileHeroMasonryGrid />
           </div>
         </div>
