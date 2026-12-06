@@ -23,7 +23,7 @@ export default function GuideLeadForm({ leadName, ctaLabel }: Props) {
       openWhatsApp(leadWhatsAppUrl(typed));
     };
     try {
-      const res = await fetch('https://formspree.io/f/xlgavdlp', {
+      const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({

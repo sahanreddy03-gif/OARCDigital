@@ -16,7 +16,7 @@ type ContactFormProps = {
   successMessage?: string;
 };
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xlgavdlp";
+const ENQUIRY_ENDPOINT = "/api/enquiry";
 
 export default function ContactForm({
   funnelTheme,
@@ -45,7 +45,7 @@ export default function ContactForm({
     };
     setDetails(typed);
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(ENQUIRY_ENDPOINT, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },

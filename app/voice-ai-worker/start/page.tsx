@@ -22,7 +22,7 @@ export default function VoiceAIWorkerStartPage() {
     });
     setWaHref(wa);
     try {
-      const res=await fetch("https://formspree.io/f/xlgavdlp",{method:"POST",body:data,headers:{Accept:"application/json"}});
+      const res=await fetch("/api/enquiry",{method:"POST",body:data,headers:{Accept:"application/json"}});
       if(res.ok){ setStatus("success"); announceLead("voice-ai-worker"); form.reset(); }
       else { setStatus("error"); openWhatsApp(wa); }
     } catch { setStatus("error"); openWhatsApp(wa); }

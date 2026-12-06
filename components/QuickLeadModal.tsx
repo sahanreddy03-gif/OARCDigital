@@ -63,7 +63,7 @@ export default function QuickLeadModal({
     setDetails(typed);
     
     try {
-      const response = await fetch('https://formspree.io/f/xlgavdlp', {
+      const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
