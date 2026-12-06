@@ -2,8 +2,9 @@
 
 // Cookie banner + everything that may only run after consent.
 //
-// - Renders nothing on the server and shows a small, quiet card only after the browser is
-//   idle: it never delays the first screen and never shifts the layout (position: fixed).
+// - Renders nothing on the server and shows a small, quiet card only after the visitor
+//   scrolls or after 8 seconds: the first screen is never disturbed, never delayed and
+//   never shifted (position: fixed).
 //   It floats ABOVE any fixed bar or button at the bottom of the screen (offer page
 //   WhatsApp/Call bar, MobileStickyCTA, chat buttons) so it never covers them.
 // - Accept: Google Consent Mode -> granted, Meta Pixel loads (PageView + page events).
@@ -82,9 +83,27 @@ export default function ConsentManager() {
       return;
     }
     if (stored === "denied") return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    if (w.requestIdleCallback) w.requestIdleCallback(() => setOpen(true), { timeout: 2500 });
-    else setTimeout(() => setOpen(true), 1200);
+    // Owner rule: never disturb the first screen. The card appears only after the visitor
+    // scrolls, or after 8 seconds, whichever comes first. Nothing is tracked before a
+    // choice anyway, so waiting loses no data.
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+      // Already chose via the footer "Cookie settings" in the meantime: stay hidden.
+      if (!readConsent()) setOpen(true);
+    };
+    const onScroll = () => {
+      if (window.scrollY > 40) show();
+    };
+    const timer = setTimeout(show, 8000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
   }, []);
 
   // One PageView (and ViewContent on the offer page) per page, only after Accept.
