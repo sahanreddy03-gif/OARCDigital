@@ -9,6 +9,7 @@ import { Providers } from "./providers";
 import SpeculationRules from "@/components/SpeculationRules";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
 import Analytics from "@/components/Analytics";
+import ConsentManager from "@/components/consent/ConsentManager";
 import { NAP, POSTAL_ADDRESS, GEO_COORDINATES } from "@/lib/seo/nap";
 import { ORG_SAMEAS } from "@/lib/schema";
 
@@ -331,6 +332,8 @@ export default function RootLayout({
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {/* Meta Business domain verification for oarcdigital.com (server-rendered on every page). */}
+        <meta name="facebook-domain-verification" content="i2lf6iq8iqjch8nhduw6wus6rqce98" />
       </head>
       <body suppressHydrationWarning>
         {/* Swallow the cross-origin SecurityError emitted by the Replit
@@ -369,6 +372,7 @@ export default function RootLayout({
         <Providers>{children}</Providers>
         <MobileStickyCTA />
         <Analytics />
+        <ConsentManager />
 
         {/* Partytown + Google Ads — production only.
             In dev, Partytown spawns a sandboxed iframe that calls
@@ -391,20 +395,31 @@ export default function RootLayout({
               strategy="afterInteractive"
               dangerouslySetInnerHTML={{ __html: partytownSnippet() }}
             />
-            <script
-              type="text/partytown"
-              src="https://www.googletagmanager.com/gtag/js?id=AW-17812517147"
-            />
+            {/* Google Consent Mode v2: everything denied until the visitor clicks Accept
+                (components/consent/ConsentManager.tsx sends the update). A returning visitor
+                who already accepted is granted straight away from the oarc_consent cookie.
+                This runs BEFORE gtag.js loads, so the tag never starts without a consent state. */}
             <script
               type="text/partytown"
               dangerouslySetInnerHTML={{
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
+                  // Partytown forwards main-thread window.gtag(...) calls (consent update,
+                  // WhatsApp/phone conversion clicks) to window.gtag here: it must exist.
+                  window.gtag = gtag;
+                  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+                  if (/(?:^|; *)oarc_consent=granted/.test(document.cookie)) {
+                    gtag('consent', 'update', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'});
+                  }
                   gtag('js', new Date());
                   gtag('config', 'AW-17812517147');
                 `,
               }}
+            />
+            <script
+              type="text/partytown"
+              src="https://www.googletagmanager.com/gtag/js?id=AW-17812517147"
             />
           </>
         )}

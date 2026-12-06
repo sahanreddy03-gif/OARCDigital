@@ -236,6 +236,9 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
             <Link href="/legal/cookie-policy" className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="link-footer-cookies">
               Cookie Policy
             </Link>
+            <button type="button" data-cookie-settings className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="button-footer-cookie-settings">
+              Cookie settings
+            </button>
             <Link href="/legal/terms-conditions" className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="link-footer-terms">
               Terms & Conditions
             </Link>
