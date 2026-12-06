@@ -496,19 +496,16 @@ export default function HeroSection() {
           <div className="shrink-0 w-full px-3 mt-2 flex gap-2 justify-center">
             <CompactMobileGlassCard
               label="Kreattività"
-              subtitle="Brand, strateġija, disinn"
               href="/creative"
               testId="button-nav-creative"
             />
             <CompactMobileGlassCard
               label="Staff tal-AI"
-              subtitle="Bejgħ, appoġġ, bookings"
               href="/ai-agents"
               testId="button-nav-ai"
             />
             <CompactMobileGlassCard
               label="Awtomazzjoni"
-              subtitle="Imfassla apposta għalik"
               href="/solutions"
               testId="button-nav-growth"
             />
