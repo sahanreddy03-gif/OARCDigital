@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LocalePage from "@/components/i18n/LocalePage";
 import LocaleSchema from "@/components/i18n/LocaleSchema";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import { HERO_CUSTOMERS_VIDEO } from "@/lib/media/heroCustomersVideo";
 import { LOCALE_INFO, localeAlternates, localeUrl } from "@/lib/i18n/twins";
 import { DESCRIPTION, TITLE, faqs } from "./_home/meta";
@@ -28,9 +29,9 @@ const PATH = "/"; // the ENGLISH path
 const URL = localeUrl(LOCALE, PATH);
 
 const POSTER = {
-  url: HERO_CUSTOMERS_VIDEO.absolutePosterJpg,
-  width: HERO_CUSTOMERS_VIDEO.width,
-  height: HERO_CUSTOMERS_VIDEO.height,
+  url: SHARE_IMAGE.url,
+  width: SHARE_IMAGE.width,
+  height: SHARE_IMAGE.height,
   alt: "OARC Digital, agenzia di marketing a Malta nata con l’AI",
 };
 

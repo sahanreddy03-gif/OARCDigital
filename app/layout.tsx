@@ -246,7 +246,7 @@ export const metadata: Metadata = {
       "Malta's AI-native marketing agency: an in-house creative studio, AI workers and business systems built around measurable growth.",
     type: "website",
     url: "https://oarcdigital.com/",
-    images: [{ url: "https://oarcdigital.com/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "https://oarcdigital.com/og/share.jpg", width: 1200, height: 630 }],
     locale: "en_MT",
     siteName: "OARC Digital",
   },
@@ -269,7 +269,7 @@ export const metadata: Metadata = {
     title: "OARC Digital — One AI-native team for creative, growth & automation",
     description:
       "Malta's AI-native marketing agency: an in-house creative studio, AI workers and business systems built around measurable growth.",
-    images: ["https://oarcdigital.com/og-image.png"],
+    images: ["https://oarcdigital.com/og/share.jpg"],
   },
   icons: {
     icon: [

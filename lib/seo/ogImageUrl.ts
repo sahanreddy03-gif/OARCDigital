@@ -1,11 +1,7 @@
-// Build a fully-qualified URL to the dynamic brand-matched OG card route
-// (app/og/route.tsx). Pages pass their human-readable title/subtitle/eyebrow
-// and get back an absolute URL safe to drop into Next.js metadata
-// `openGraph.images` and `twitter.images`.
-//
-// Used by the core 60 pages and beyond (Task #131 follow-up wiring).
+// Share picture (link preview) helpers. Every page shows the same photo, so the
+// title/subtitle/eyebrow that pages pass only feed the image alt text.
 
-const BASE = "https://oarcdigital.com";
+import { SHARE_IMAGE } from "./shareImage";
 
 export interface OgImageOptions {
   title: string;
@@ -13,12 +9,8 @@ export interface OgImageOptions {
   eyebrow?: string;
 }
 
-export function ogImageUrl({ title, subtitle, eyebrow }: OgImageOptions): string {
-  const params = new URLSearchParams();
-  params.set("title", title);
-  if (subtitle) params.set("subtitle", subtitle);
-  if (eyebrow) params.set("eyebrow", eyebrow);
-  return `${BASE}/og?${params.toString()}`;
+export function ogImageUrl(_opts: OgImageOptions): string {
+  return SHARE_IMAGE.url;
 }
 
 export function ogImageEntry(opts: OgImageOptions) {
