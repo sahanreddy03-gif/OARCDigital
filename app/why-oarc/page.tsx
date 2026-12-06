@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "OARC Digital",
     images: [
       {
-        url: "https://oarcdigital.com/og-image.png",
+        url: "https://oarcdigital.com/og/share.jpg",
         width: 1200,
         height: 630,
         alt: "Why Choose OARC Over Other Marketing Agencies in Malta — comparison page",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["https://oarcdigital.com/og-image.png"],
+    images: ["https://oarcdigital.com/og/share.jpg"],
   },
 };
 

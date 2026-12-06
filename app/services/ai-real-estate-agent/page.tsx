@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import ServiceClient from "@/components/services/AIEmployeeServiceClient";
 import DeepContent from "./PageContent";
 import RouteSchema from "@/components/RouteSchema";
@@ -9,7 +10,6 @@ const URL = `https://oarcdigital.com/services/${SLUG}`;
 const TITLE = "AI Real Estate Agent Malta | Sliema Property Sales";
 const DESCRIPTION =
   "Bilingual AI for Malta property: qualifies buyers 24/7, books viewings, follows up on stale leads, and pushes deal-ready prospects to your agents.";
-const HERO_OG = "https://oarcdigital.com/images/services/real-estate-ai-employee.jpg";
 const AUDIENCE = [
   "Real Estate Agencies",
   "Property Developers",
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     type: "article",
-    images: [{ url: HERO_OG, width: 1200, height: 630, alt: TITLE }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_OG],
+    images: [SHARE_IMAGE.url],
   },
 };
 

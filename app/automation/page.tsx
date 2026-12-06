@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     description: pillarMeta.description,
     url: "https://oarcdigital.com/automation",
     type: "website",
-    images: [{ url: "https://oarcdigital.com/og-image.png" }],
+    images: [{ url: "https://oarcdigital.com/og/share.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
     title: pillarMeta.title,
     description: pillarMeta.description,
-    images: ["https://oarcdigital.com/og-image.png"],
+    images: ["https://oarcdigital.com/og/share.jpg"],
   },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import PageContent from "./PageContent";
 import ApprovedQuotes from "@/components/ApprovedQuotes";
 import { creativeQuotes } from "@/lib/reviews/approvedQuotes";
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
     description: pillarMeta.description,
     url: "https://oarcdigital.com/creative",
     type: "website",
-    images: [{ url: "https://oarcdigital.com/attached_assets/ai-enhanced-creative-optimized.jpg", width: 1200, height: 630, alt: "OARC Digital creative studio — AI-augmented brand, video and social production Malta" }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: pillarMeta.title,
     description: pillarMeta.description,
-    images: ["https://oarcdigital.com/attached_assets/ai-enhanced-creative-optimized.jpg"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

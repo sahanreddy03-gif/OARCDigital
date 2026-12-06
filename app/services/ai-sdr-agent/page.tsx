@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import PageContent from "@/components/services/AIEmployeeServiceClient";
 import DeepContent from "./PageContent";
 import RouteSchema from "@/components/RouteSchema";
@@ -10,7 +11,6 @@ const SCHEMA = SERVICE_SCHEMAS[SLUG];
 const URL = `https://oarcdigital.com/services/${SLUG}`;
 const TITLE = "AI SDR Agent Malta | Qualify + Book | OARC";
 const DESCRIPTION = SCHEMA.description;
-const HERO_OG = "https://oarcdigital.com/attached_assets/ai-sdr-agent-optimized.webp";
 const AUDIENCE = [
   "B2B SaaS",
   "Professional Services",
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     type: "article",
-    images: [{ url: HERO_OG, width: 1200, height: 630, alt: TITLE }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_OG],
+    images: [SHARE_IMAGE.url],
   },
 };
 
