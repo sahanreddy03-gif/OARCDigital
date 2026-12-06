@@ -55,7 +55,7 @@ export default function NeedHelpCTA() {
     <section
       ref={sectionRef}
       className="py-8 md:py-10 relative overflow-hidden"
-      style={{ backgroundColor: "#e8f5e9" }}
+      style={{ backgroundColor: "#FFAFED" }}
       data-testid="section-need-help-cta"
     >
       <div className="container mx-auto px-6 md:px-8 lg:px-10 max-w-6xl relative">
@@ -68,15 +68,15 @@ export default function NeedHelpCTA() {
             <div
               ref={iconRef}
               className="hidden sm:flex w-12 h-12 rounded-full items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "rgba(34, 197, 94, 0.15)", opacity: 0 }}
+              style={{ backgroundColor: "rgba(10, 33, 31, 0.1)", opacity: 0 }}
             >
-              <MessageCircle className="w-6 h-6" style={{ color: "#16a34a" }} />
+              <MessageCircle className="w-6 h-6" style={{ color: "#0A211F" }} />
             </div>
             <div className="text-center md:text-left">
-              <h3 className="text-xl md:text-2xl font-semibold" style={{ color: "#0a0a0a" }} data-testid="heading-need-help">
+              <h3 className="text-xl md:text-2xl font-semibold" style={{ color: "#0A211F" }} data-testid="heading-need-help">
                 Trid għajnuna biex tiddeċiedi? Ejja nitkellmu.
               </h3>
-              <p className="text-sm mt-1 hidden sm:block" style={{ color: "rgba(0, 0, 0, 0.6)" }}>
+              <p className="text-sm mt-1 hidden sm:block" style={{ color: "rgba(10, 33, 31, 0.8)" }}>
                 Ikseb rakkomandazzjonijiet apposta għan-negozju tiegħek
               </p>
             </div>
@@ -86,7 +86,7 @@ export default function NeedHelpCTA() {
             <Button
               size="lg"
               className="rounded-full font-semibold shadow-lg whitespace-nowrap"
-              style={{ backgroundColor: "#0a0a0a", color: "#ffffff" }}
+              style={{ backgroundColor: "#0A211F", color: "#ffffff" }}
               data-testid="button-schedule-consultation"
             >
               {"Ibbukkja konsultazzjoni b'xejn"}

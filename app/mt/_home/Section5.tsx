@@ -8,7 +8,7 @@ const revenueCentered = "/attached_assets/07c35cf0cbddd33390e2f878e287f38703ae7b
 import dynamic from 'next/dynamic';
 const AntigravityParticles = dynamic(() => import('@/components/AntigravityParticles'), { ssr: false });
 
-const BG = '#F5F5F0';
+const BG = '#F7F9F2';
 
 const differentiators = [
   {
@@ -68,7 +68,7 @@ function MobileCard({ item, index }: { item: typeof differentiators[0]; index: n
             transitionDelay: `${index * 150 + 300}ms`,
           }}
         >
-          <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#0A2818] via-[#0A2818]/50 to-transparent w-1/3" />
+          <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#0A211F] via-[#0A211F]/50 to-transparent w-1/3" />
           <h3 className="text-2xl sm:text-3xl font-light text-zinc-900">
             <span className="italic">{item.title}</span>
           </h3>
@@ -141,7 +141,7 @@ function DesktopCard({ item, index }: { item: typeof differentiators[0]; index: 
           }`}
         >
           <div
-            className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#0A2818] to-transparent transition-all duration-400 ${
+            className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#0A211F] to-transparent transition-all duration-400 ${
               isHovered ? 'w-[60%]' : 'w-0'
             }`}
           />
@@ -192,7 +192,7 @@ export default function Section5() {
             className="font-bold text-zinc-900"
             style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', letterSpacing: '-0.03em', lineHeight: '1.15' }}
           >
-            {"X'jagħmilna "}<span className="italic" style={{ color: '#0A2818' }}>differenti</span>
+            {"X'jagħmilna "}<span className="italic" style={{ color: '#0A211F' }}>differenti</span>
           </h2>
           <p className="text-zinc-500 mt-3 text-base md:text-lg">L-għażla perfetta għall-brands li jimxu malajr</p>
         </div>
@@ -245,12 +245,6 @@ export default function Section5() {
         }
       ` }} />
 
-      {/* Thin shadow edge — just enough to signal the section break */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 pointer-events-none"
-        style={{ height: '40px', background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.18))' }}
-      />
     </section>
   );
 }

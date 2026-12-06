@@ -130,9 +130,9 @@ const NEEDS = [
  * espresso = brand, money, restaurants (yellow title, paper text).
  */
 const TONES = {
-  ink: { card: "bg-[#0E0E0E] text-[#F5F3EE]", title: "#F9FF84" },
-  cobalt: { card: "bg-white text-[#0E0E0E] ring-1 ring-[#171614]/10", title: "#0035AD" },
-  espresso: { card: "bg-[#3E2723] text-[#F5F3EE]", title: "#F9FF84" },
+  ink: { card: "bg-[#0A211F] text-[#F7F9F2]", title: "#C0E2FF" },
+  cobalt: { card: "bg-white text-[#0A211F] ring-1 ring-[#0A211F]/10", title: "#0A211F" },
+  espresso: { card: "bg-[#C0E2FF] text-[#0A211F]", title: "#0A211F" },
 } as const;
 
 export default function HomepageNeedsSection() {
@@ -140,7 +140,7 @@ export default function HomepageNeedsSection() {
     <section
       id="departments"
       aria-labelledby="homepage-needs-title"
-      className="bg-[#F2EFE9] px-4 py-16 text-[#171614] md:px-10 md:py-24"
+      className="bg-[#F7F9F2] px-4 py-16 text-[#0A211F] md:px-10 md:py-24"
       data-testid="homepage-needs"
     >
       <div className="mx-auto max-w-[1180px]">

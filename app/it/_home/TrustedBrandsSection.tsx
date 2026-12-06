@@ -117,7 +117,7 @@ export default function TrustedBrandsSection() {
               width:100%;
               max-width:100%;
               overflow-x:hidden;
-              background:#0B0C0D;
+              background:#0A211F;
               padding:clamp(12px,1.7vw,22px) 0;
               border-top:1px solid rgba(245,245,243,.08);
               border-bottom:1px solid rgba(245,245,243,.08);

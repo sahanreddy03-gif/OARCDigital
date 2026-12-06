@@ -58,6 +58,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [POSTER.url] },
 };
 
+const HOME_COLOURS = {
+  "--paper": "#F7F9F2",
+  "--ink": "#0A211F",
+  "--background": "77 37% 96%",
+  "--primary": "175 53% 8%",
+} as React.CSSProperties;
+
 export default function Page() {
   const heroVideoJsonLd = {
     "@context": "https://schema.org",
@@ -78,8 +85,10 @@ export default function Page() {
           overflow:hidden ancestor breaks position:sticky descendants in iOS Safari. */}
       <div>
         <HeroSection />
+        {/* Homepage colours (Superside-style): paper ground, ink words. */}
+        <div style={HOME_COLOURS}>
 
-        <div style={{ background: "#F2EFE9" }}>
+        <div style={{ background: "#F7F9F2" }}>
           <div id="homepage-floating-controls-trigger" aria-hidden="true" className="h-px w-full" />
           <HomepageNeedsSection />
         </div>
@@ -96,6 +105,7 @@ export default function Page() {
         <NeedHelpCTA />
         <MostPopularServices />
         <FAQ />
+        </div>
       </div>
     </LocalePage>
   );
