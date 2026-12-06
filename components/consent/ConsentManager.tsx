@@ -2,9 +2,10 @@
 
 // Cookie banner + everything that may only run after consent.
 //
-// - Renders nothing on the server and shows a small, quiet card only after the visitor
-//   scrolls or after 8 seconds: the first screen is never disturbed, never delayed and
-//   never shifted (position: fixed).
+// - Renders nothing on the server. Only visitors from a Meta ad (fbclid or
+//   utm_source=meta/facebook/instagram, remembered for the visit) see a small, quiet card,
+//   and only after they scroll or after 8 seconds: the first screen is never disturbed,
+//   never delayed and never shifted (position: fixed). Nobody else sees it or is tracked.
 //   It floats ABOVE any fixed bar or button at the bottom of the screen (offer page
 //   WhatsApp/Call bar, MobileStickyCTA, chat buttons) so it never covers them.
 // - Accept: Google Consent Mode -> granted, Meta Pixel loads (PageView + page events).
@@ -57,6 +58,30 @@ function contactChannel(href: string): string | null {
   return null;
 }
 
+const AD_VISIT_KEY = "oarc_ad_visit";
+const META_SOURCES = /^(?:meta|facebook|fb|instagram|ig)$/i;
+
+/** True if this visit started from a Meta ad (fbclid or utm_source=meta/facebook/instagram). */
+function isAdVisit(): boolean {
+  let remembered = false;
+  try {
+    remembered = sessionStorage.getItem(AD_VISIT_KEY) === "1";
+  } catch {
+    // Storage blocked: fall back to the current URL only.
+  }
+  if (remembered) return true;
+  const q = new URLSearchParams(window.location.search);
+  const fromAd = q.has("fbclid") || META_SOURCES.test(q.get("utm_source") || "");
+  if (fromAd) {
+    try {
+      sessionStorage.setItem(AD_VISIT_KEY, "1");
+    } catch {
+      // ignore
+    }
+  }
+  return fromAd;
+}
+
 function pageEvents(pathname: string) {
   trackMeta("PageView");
   if (OFFER_PAGE.test(pathname)) trackMeta("ViewContent", { content_name: "500 offer page" });
@@ -83,6 +108,11 @@ export default function ConsentManager() {
       return;
     }
     if (stored === "denied") return;
+    // Owner rule (option 3): only visitors who came from a Meta ad ever see the card.
+    // Everyone else gets no card and no tracking (they can still opt in via the footer
+    // "Cookie settings"). The ad signal is remembered for the visit, so the card still
+    // shows after the visitor clicks to another page and the fbclid/utm is gone.
+    if (!isAdVisit()) return;
     // Owner rule: never disturb the first screen. The card appears only after the visitor
     // scrolls, or after 8 seconds, whichever comes first. Nothing is tracked before a
     // choice anyway, so waiting loses no data.
