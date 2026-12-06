@@ -10,7 +10,7 @@
  *  • RAF-driven, GPU transform only (translateY)
  *  • Columns scroll UP, each at a different pace (parallax rhythm)
  *  • Seamless loop: 6 items doubled → 12 per column
- *  • Top/bottom edge-fade blends into hero dark background
+ *  • Fills its wrapper (no edge fades), so it reaches the bottom of the screen
  */
 
 import { useRef, useEffect } from "react";
@@ -162,8 +162,8 @@ export default function MobileHeroMasonryGrid() {
 
   return (
     <div
-      className="relative w-full overflow-hidden select-none"
-      style={{ height: 256, display: "flex", gap: COL_GAP }}
+      className="absolute inset-0 overflow-hidden select-none"
+      style={{ display: "flex", gap: COL_GAP }}
       data-testid="hero-mobile-masonry-grid"
     >
       {/* ── Column 0 ── */}
@@ -198,23 +198,6 @@ export default function MobileHeroMasonryGrid() {
           {looped2.map((item, i) => <Card key={i} {...item} />)}
         </div>
       </div>
-
-      {/* Top fade — blends into hero dark bg above */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-10"
-        style={{
-          height: 40,
-          background: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, transparent 100%)",
-        }}
-      />
-      {/* Bottom fade — blends into whatever is below */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10"
-        style={{
-          height: 40,
-          background: "linear-gradient(to top, rgba(0,0,0,1) 0%, transparent 100%)",
-        }}
-      />
     </div>
   );
 }

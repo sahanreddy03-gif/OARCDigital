@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import PageContent from "./PageContent";
 import RouteSchema from "@/components/RouteSchema";
 import { PILLAR_SCHEMAS } from "@/lib/seo/pillarSchemaConfig";
@@ -16,13 +17,13 @@ export const metadata: Metadata = {
     description: pillarMeta.description,
     url: "https://oarcdigital.com/ai-agents",
     type: "website",
-    images: [{ url: "https://oarcdigital.com/attached_assets/custom-ai-solutions-robots-optimized.webp", width: 1200, height: 630, alt: "OARC Digital AI agents — Malta AI workforce for sales, support, bookings and ops" }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: pillarMeta.title,
     description: pillarMeta.description,
-    images: ["https://oarcdigital.com/attached_assets/custom-ai-solutions-robots-optimized.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 
