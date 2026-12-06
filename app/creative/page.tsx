@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import PageContent from "./PageContent";
+import ApprovedQuotes from "@/components/ApprovedQuotes";
+import { creativeQuotes } from "@/lib/reviews/approvedQuotes";
 import RouteSchema from "@/components/RouteSchema";
 import { PILLAR_SCHEMAS } from "@/lib/seo/pillarSchemaConfig";
 import { getHreflangAlternates, SpeakableJsonLd } from "@/lib/seo/discoveryTags";
@@ -40,6 +42,7 @@ export default function Page() {
         faqs={pillar.faqs}
       />
       <PageContent />
+      <ApprovedQuotes quotes={creativeQuotes} />
     </>
   );
 }
