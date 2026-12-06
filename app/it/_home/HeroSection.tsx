@@ -462,7 +462,6 @@ export default function HeroSection() {
           className={`hero-type md:hidden relative h-[100svh] flex flex-col overflow-hidden ${interTight.className}`}
           style={{
             paddingTop: "max(4.25rem, calc(env(safe-area-inset-top) + 3.25rem))",
-            paddingBottom: "max(0.2rem, env(safe-area-inset-bottom))",
           }}
         >
           <div className="shrink-0 px-1 text-center">
@@ -530,7 +529,7 @@ export default function HeroSection() {
           </p>
 
           {/* Carousel — fixed at the bottom of the first viewport; do not move */}
-          <div className="shrink-0 isolate mt-1.5" data-testid="hero-mobile-carousel-wrap">
+          <div className="relative flex-1 min-h-0 isolate mt-1.5" data-testid="hero-mobile-carousel-wrap">
             <MobileHeroMasonryGrid />
           </div>
         </div>
