@@ -7,7 +7,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-const heroVideoSrc = '/media/creative-hero-loop.mp4';
+const heroVideoSrc = '/media/2026-01-07_01_1767825976557.mp4';
 import { serviceImages } from '@/assets/serviceImages';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { 
@@ -1171,7 +1171,7 @@ export default function PageContent() {
 
       <MinimalNav theme="dark" />
       
-      <main className={`${s.page} ${s.super}`}>
+      <main className="bg-[#F0FFF4]">
         {/* ========== HERO SECTION - VAYNERMEDIA STYLE ========== */}
         <section ref={heroRef} className="relative h-[78vh] md:h-[82vh] lg:h-[87vh] overflow-hidden bg-black">
           {/* Full-width video background with optimized loading */}
@@ -1181,8 +1181,7 @@ export default function PageContent() {
               loop
               muted
               playsInline
-              preload="metadata"
-              poster="/media/creative-hero-poster.jpg"
+              preload="auto"
               className="w-full h-full object-cover object-[center_40%] md:object-[center_35%] lg:object-center md:saturate-[0.85] md:hue-rotate-[-5deg]"
               style={{ 
                 willChange: 'transform',
@@ -1206,17 +1205,17 @@ export default function PageContent() {
               className="text-center px-6"
             >
               <h1 
-                className="text-white font-normal uppercase mb-8"
+                className="text-white font-bold uppercase tracking-tight mb-8"
                 style={{ 
-                  fontSize: 'clamp(2.1rem, 5.6vw, 5.6rem)',
-                  letterSpacing: '-0.035em',
-                  lineHeight: '0.98'
+                  fontSize: 'clamp(2.5rem, 8vw, 6rem)',
+                  letterSpacing: '-0.02em',
+                  lineHeight: '1.05'
                 }}
                 data-testid="text-hero-headline"
                 data-speakable
               >
                 CREATIVE AGENCY MALTA<br />
-                <span>
+                <span className="italic" style={{ fontFamily: 'Georgia, serif' }}>
                   brand, social &amp; video that sells
                 </span>
               </h1>
@@ -1240,6 +1239,7 @@ export default function PageContent() {
           </m.div>
         </section>
 
+        <div className={`${s.page} ${s.super}`}>
         {/* ========== INFINITE SCROLLING MARQUEE ========== */}
         <section className="relative overflow-hidden" style={{ backgroundColor: '#C0E2FF' }}>
           <div className="py-4 md:py-5">
@@ -1849,6 +1849,7 @@ export default function PageContent() {
             </m.div>
           </div>
         </section>
+        </div>
       </main>
 
       <Footer hideGetInTouch={true} />
