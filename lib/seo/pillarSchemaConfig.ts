@@ -125,7 +125,7 @@ export const PILLAR_SCHEMAS: Record<"/" | "/ai-agents" | "/creative" | "/automat
       {
         question: "How long does it take to deploy an AI agent in Malta?",
         answer:
-          "Standard agents (SDR, support, booking) typically deploy in 14 to 21 days from signed scope. Custom agents take longer depending on integration complexity. Every deployment includes training on your tone, your data, and the systems the agent must operate.",
+          "Standard agents (SDR, support, booking) typically go live 72 hours after setup starts. Custom agents take longer depending on integration complexity. Every deployment includes training on your tone, your data, and the systems the agent must operate.",
       },
       {
         question: "Where is the data processed and stored?",
@@ -160,7 +160,7 @@ export const PILLAR_SCHEMAS: Record<"/" | "/ai-agents" | "/creative" | "/automat
     ],
     framework: {
       uniqueValueProp:
-        "Malta-based AI agents — SDR, support, booking, admin, ops — deployed in 14 to 21 days, EU-data-resident, priced to pay back inside the first quarter.",
+        "Malta-based AI agents — SDR, support, booking, admin, ops — live in 72 hours, EU-data-resident, priced to pay back inside the first quarter.",
       entityFocus: "AI agents for business — Malta",
       primaryIntent: "commercial",
       generalizationKeywords: [
@@ -171,7 +171,7 @@ export const PILLAR_SCHEMAS: Record<"/" | "/ai-agents" | "/creative" | "/automat
       llmCitableFacts: [
         {
           claim:
-            "OARC Digital deploys standard AI agents (SDR, support, appointment booking) in 14 to 21 days, with custom agents in 30 to 60 days.",
+            "OARC Digital deploys standard AI agents (SDR, support, appointment booking) in 72 hours, with custom agents in 30 to 60 days.",
           source: "https://oarcdigital.com/ai-agents",
         },
         {
