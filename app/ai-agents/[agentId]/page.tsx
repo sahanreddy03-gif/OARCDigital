@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SHARE_IMAGE } from "@/lib/seo/shareImage";
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { aiTeamMembers } from '@/components/ai/aiAgentsData';
@@ -8,7 +9,6 @@ import AIAgentDetailClient from './AIAgentDetailClient';
 
 type AgentParams = { agentId: string };
 
-const agentOgImageUrl = (agentId: string) => `https://oarcdigital.com/agents/${agentId}.webp`;
 
 export async function generateStaticParams() {
   return aiTeamMembers.map((agent) => ({ agentId: agent.id }));
@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<AgentParams
   const description = `Deploy ${agent.name}, OARC Digital's AI ${agent.role} for Malta businesses. ${agent.description}`;
   const canonical = `https://oarcdigital.com/ai-agents/${agent.id}`;
   const ogTitle = `${agent.name} — ${agent.role} | OARC Digital AI Agents Malta`;
-  const ogImage = agentOgImageUrl(agent.id);
 
   return {
     title,
@@ -36,20 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<AgentParams
       url: canonical,
       type: 'website',
       siteName: 'OARC Digital',
-      images: [
-        {
-          url: ogImage,
-          width: 320,
-          height: 400,
-          alt: agent.avatarAlt,
-        },
-      ],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description,
-      images: [{ url: ogImage, alt: agent.avatarAlt }],
+      images: [SHARE_IMAGE.url],
     },
   };
 }
