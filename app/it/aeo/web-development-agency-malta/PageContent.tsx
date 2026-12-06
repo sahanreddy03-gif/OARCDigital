@@ -140,7 +140,7 @@ export default function WebDevelopmentAgencyMaltaIt({ faqs }: Props) {
                 <p className="otop"><span className="otag">Gratis</span><span className="olim">In 48 ore</span></p>
                 <h2>Il piano gratuito per il tuo sito web.</h2>
                 <p>Scrivici il nome della tua attività. In 48 ore ricevi un piano per il tuo sito web: cosa deve dire, che aspetto deve avere e cosa gli serve per vendere.</p>
-                <WaForm id="blueprint" message={BLUEPRINT} button="Voglio il mio piano" placeholder={NAME} label={NAME} />
+                <WaForm locale="it" id="blueprint" message={BLUEPRINT} button="Voglio il mio piano" placeholder={NAME} label={NAME} />
                 <p className="onote"><span>Apre WhatsApp. Niente chiamate. Niente moduli lunghi.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-hero">Oppure chiedi il prezzo</a></p>
               </div>
 
@@ -383,7 +383,7 @@ export default function WebDevelopmentAgencyMaltaIt({ faqs }: Props) {
         <section className="fin dark">
           <div className="wrap">
             <h2 className="h2" data-rv>Fai del tuo sito il tuo <i>miglior venditore.</i></h2>
-            <WaForm id="blueprint2" message={BLUEPRINT} button="Voglio il mio piano" placeholder={NAME} label={NAME} />
+            <WaForm locale="it" id="blueprint2" message={BLUEPRINT} button="Voglio il mio piano" placeholder={NAME} label={NAME} />
             <p className="onote"><span>Gratis. In 48 ore. Apre WhatsApp.</span><a href={PRICE} target="_blank" rel="noopener" data-testid="link-price-close">Oppure chiedi il prezzo</a></p>
             <p className="home">Il web è uno degli 8 reparti di OARC Digital. Ci trovi in {NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode}.</p>
           </div>

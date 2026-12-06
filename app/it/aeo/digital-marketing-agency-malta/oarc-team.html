@@ -556,6 +556,16 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .art *,.brun{animation:none!important}
   .cards{scroll-behavior:auto}
 }
+/* phones: one bar at the bottom, always there: WhatsApp left, call right. The page gets matching bottom padding (PageContent), so it never covers the price or text. */
+.mbar{display:none}
+@media (max-width:760px){
+  .wafab{display:none}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 rgba(11,11,11,.08),0 -12px 30px -20px rgba(11,11,11,.4)}
+  .mbar a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:999px;font:600 16px/1 var(--ui);text-decoration:none;white-space:nowrap}
+  .mbar .mwa{background:#1FA855;color:#fff}
+  .mbar .mcall{background:#0B0B0B;color:#fff}
+  .mbar svg{width:19px;height:19px;flex:none}
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head><body>
@@ -583,7 +593,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       </nav>
       <div class="offer">
         <p class="otop"><span class="otag"><i aria-hidden="true"></i>Offerta una tantum</span><span class="olim">Mai più</span></p>
-        <p class="oprice"><s><span class="sr">Prima </span>€3,500</s><b>€500</b><span>al mese</span></p>
+        <p class="oprice"><s><span class="sr">Prima </span>€2,500</s><b>€500</b><span>al mese</span></p>
         <p class="oask">Parlaci della tua attività. Ti mandiamo il tuo piano.</p>
         <form class="oplan" id="oplan" novalidate>
           <label class="sr" for="o-site">Il tuo sito web, Instagram o il nome della tua attività</label>
@@ -834,7 +844,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <tr><th scope="row">Le tue richieste</th><td>Raramente incluse</td><td class="us">Risposta in pochi minuti</td></tr>
       <tr><th scope="row">Cosa vedi</th><td>Report pieni di like</td><td class="us">Ogni euro e ogni cliente</td></tr>
       <tr><th scope="row">Contratto</th><td>Vincolato per mesi</td><td class="us">Disdici in qualsiasi mese</td></tr>
-      <tr class="pr"><th scope="row">Prezzo</th><td><s class="was">€3,500</s> al mese</td><td class="us"><b>€500</b> al mese</td></tr>
+      <tr class="pr"><th scope="row">Prezzo</th><td><s class="was">€2,500</s> al mese</td><td class="us"><b>€500</b> al mese</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -849,7 +859,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   <div class="ptrack" id="plans" tabindex="0" aria-label="Tre modi per lavorare con noi">
     <div class="pcard ln">
       <p class="otop"><span class="otag"><i aria-hidden="true"></i>Offerta una tantum</span><span class="olim">Mai più</span></p>
-      <p class="pprice"><s><span class="sr">Prima </span>€3,500</s><span class="pbig">€500</span><span class="pmo">al mese</span></p>
+      <p class="pprice"><s><span class="sr">Prima </span>€2,500</s><span class="pbig">€500</span><span class="pmo">al mese</span></p>
       <p class="pno">Sì, davvero. Niente carta. Niente contratto. Disdici in qualsiasi mese.</p>
       <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Voglio il mio piano <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Ciao%20OARC.%20Ho%20visto%20la%20pagina%20del%20team%20da%20%E2%82%AC500." target="_blank" rel="noopener">Scrivici su WhatsApp</a></div>
       <p class="psmall">Tutto quello che creiamo resta tuo. Il tuo budget pubblicitario va direttamente a Meta e Google, così vedi ogni euro.</p>
@@ -1012,9 +1022,10 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     </form>
     <div class="done" id="done" hidden>
       <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <h3>Ricevuto. È già dal tuo team.</h3>
+      <h3 id="dtitle">Ricevuto. È già dal tuo team.</h3>
       <p class="lede">Ti contattiamo oggi per fissare una visita.</p>
-      <p class="fine">Si sta aprendo anche WhatsApp. Premi invia lì e aggiungi le tue foto.</p>
+      <p class="fine" id="dfine">Si sta aprendo anche WhatsApp. Premi invia lì e aggiungi le tue foto.</p>
+      <a class="btn btn-k wide" id="dwa" href="https://wa.me/35679711799?text=Ciao%20OARC.%20Ho%20visto%20la%20pagina%20del%20team%20da%20%E2%82%AC500." target="_blank" rel="noopener" data-testid="link-done-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Apri WhatsApp</a>
       <button class="btnline" type="button" data-close>Torna alla pagina</button>
     </div>
   </div>
@@ -1032,6 +1043,9 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <button class="btn btn-k wide" type="button" data-start>Conosci il tuo team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </div>
+
+<!-- phones: always-visible contact bar -->
+<nav class="mbar" aria-label="Contatta OARC"><a class="mwa" href="https://wa.me/35679711799?text=Ciao%20OARC.%20Ho%20visto%20la%20pagina%20del%20team%20da%20%E2%82%AC500." target="_blank" rel="noopener" data-testid="link-bar-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a><a class="mcall" href="tel:+35679711799" data-testid="link-bar-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Chiama</span></a></nav>
 
 <script>
 (function(){
@@ -1171,8 +1185,10 @@ $("#details").addEventListener("submit",function(e){
   var err=$("#derr"); if(miss.length){ err.textContent="Aggiungi "+miss.join(", ").replace(/, ([^,]*)$/," e $1")+", così il tuo team può contattarti."; err.hidden=false; return; }
   err.hidden=true; $("#details").hidden=true; $("#done").hidden=false;
   var msg=[planMode?"Ciao OARC. Mandatemi il mio piano su misura (team da €500).":"Ciao OARC. Voglio il team da €500.","Attività: "+co,"Telefono: "+$("#d-ph").value,"Email: "+em,"Sito web: "+($("#d-web").value||""),"Instagram: "+($("#d-ig").value||""),"Richiesta: "+((document.getElementById("need")&&document.getElementById("need").value)||"")].join("\n");
-  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (IT)",transcript:msg})}).catch(function(){}); }catch(err){}
-  window.open("https://wa.me/35679711799?text="+encodeURIComponent(msg),"_blank","noopener");
+  var wurl="https://wa.me/35679711799?text="+encodeURIComponent(msg); $("#dwa").href=wurl;
+  var sendFailed=function(){ $("#dtitle").textContent='Ci siamo quasi.'; $("#dfine").textContent='La nostra casella non l’ha ricevuto. Premi invia su WhatsApp così arriva al tuo team.'; };
+  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (IT)",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer-it"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
+  window.open(wurl,"_blank","noopener");
 });
 
 /* team carousel */

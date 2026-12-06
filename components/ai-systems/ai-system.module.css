@@ -409,6 +409,10 @@
 .lead button:disabled{opacity:.6;cursor:default}
 .cta .leadErr{flex:1 1 100%;margin:6px 0 0;font-size:14.5px;color:var(--red)}
 .cta .leadOk{margin-top:14px;font:500 17px/1.4 var(--sans);color:var(--yellow)}
+.leadWa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:600 15.5px/1 var(--sans);padding:14px 22px;border-radius:999px;background:#1FA855;color:#fff;text-decoration:none}
+.leadWa:hover{background:#178a45}
+.leadDone{display:flex;flex-direction:column;align-items:center}
+.lead .leadWa{flex:1 1 100%;margin-top:4px}
 
 /* floating bar: proof + one button */
 .bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);background:#1F1E1C;color:#F5F3EE;border:1px solid rgba(245,243,238,.16);border-radius:999px;padding:7px 7px 7px 18px;box-shadow:0 18px 50px -8px rgba(0,0,0,.8);font-family:var(--sans);transform:translate(-50%,140%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}

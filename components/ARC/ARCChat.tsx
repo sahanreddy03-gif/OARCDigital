@@ -8,6 +8,7 @@ import { ARCTypingIndicator } from './ARCTypingIndicator';
 import { checkInstantResponse } from '@/lib/instantResponses';
 import { getRandomGreeting, H360_SUGGESTIONS } from '@/lib/arc/arcPromptShared';
 import { NAP } from "@/lib/seo/nap";
+import { announceLead } from "@/lib/leadHandoff";
 
 interface Message {
   id: string;
@@ -129,7 +130,9 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
           source: 'ARC Chat — proactive',
           transcript: newMessages.map(m => `${m.isUser ? 'USER' : 'ARC'}: ${m.content}`).join('\n\n'),
         }),
-      }).catch(() => {});
+      })
+        .then((res) => { if (res.ok) announceLead('arc-chat'); })
+        .catch(() => {});
     }
 
     // Fast path: local instant response

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { announceLead, leadWhatsAppUrl, openWhatsApp } from "@/lib/leadHandoff";
 import { ChevronLeft, ChevronRight, Gift, Pause, Play, Search, X } from "lucide-react";
 import type { AiSystemContent, AskVisual, Spotlight } from "@/lib/ai-systems/types";
 import type { Locale } from "@/lib/i18n/twins";
@@ -226,12 +227,15 @@ export function PriceForm({ service, source, locale }: { service: string; source
   const t = AI_STRINGS[locale];
   const id = useId();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [waHref, setWaHref] = useState("");
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
     if (!name || !contact) return;
+    const wa = leadWhatsAppUrl({ name, contact, topic: service }, locale);
+    setWaHref(wa);
     setState("sending");
     try {
       const res = await fetch("/api/leads", {
@@ -241,14 +245,23 @@ export function PriceForm({ service, source, locale }: { service: string; source
       });
       if (!res.ok) {
         setState("error");
+        openWhatsApp(wa);
         return;
       }
       setState("sent");
+      announceLead(`ai-price-${locale}`);
     } catch {
       setState("error");
+      openWhatsApp(wa);
     }
   };
-  if (state === "sent") return <p className={s.leadOk} role="status">{t.formSent}</p>;
+  if (state === "sent")
+    return (
+      <div className={s.leadDone}>
+        <p className={s.leadOk} role="status">{t.formSent}</p>
+        <a className={s.leadWa} href={waHref} target="_blank" rel="noopener" data-testid="link-price-whatsapp">{t.formAlsoWa}</a>
+      </div>
+    );
   return (
     <form className={s.lead} onSubmit={submit} data-testid="form-price">
       <label className={s.sr} htmlFor={`${id}-n`}>{t.formName}</label>
@@ -257,6 +270,7 @@ export function PriceForm({ service, source, locale }: { service: string; source
       <input id={`${id}-c`} name="contact" type="text" placeholder={t.formContact} autoComplete="tel" required maxLength={120} />
       <button type="submit" disabled={state === "sending"}>{state === "sending" ? t.formSending : t.formSubmit}</button>
       {state === "error" && <p className={s.leadErr} role="alert">{t.formError}</p>}
+      {state === "error" && <a className={s.leadWa} href={waHref} target="_blank" rel="noopener" data-testid="link-price-whatsapp">{t.formSendWa}</a>}
     </form>
   );
 }

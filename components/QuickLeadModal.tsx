@@ -5,6 +5,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { X, Check, Zap, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import EnquiryNextSteps from '@/components/EnquiryNextSteps';
+import { announceLead, leadWhatsAppUrl, openWhatsApp, type LeadDetails } from '@/lib/leadHandoff';
 
 interface QuickLeadModalProps {
   isOpen: boolean;
@@ -41,6 +42,7 @@ export default function QuickLeadModal({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState({ name: '', plan: '' });
+  const [details, setDetails] = useState<LeadDetails | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,9 +53,17 @@ export default function QuickLeadModal({
     
     setIsSubmitting(true);
     setError(null);
+    const plan = formData.plan || planName || '';
+    const typed: LeadDetails = {
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      topic: plan && plan !== 'Just a consultation' ? plan : undefined,
+    };
+    setDetails(typed);
     
     try {
-      const response = await fetch('https://formspree.io/f/xlgavdlp', {
+      const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -74,12 +84,14 @@ export default function QuickLeadModal({
       if (response.ok) {
         setSent({ name: formData.name, plan: formData.plan || planName || '' });
         setIsSubmitted(true);
+        announceLead('quick-lead');
         setFormData({ name: '', email: '', phone: '', plan: '' });
       } else {
         throw new Error('Submission failed');
       }
     } catch (err) {
       setError('That did not send. Please try again, or WhatsApp us on +356 7971 1799.');
+      openWhatsApp(leadWhatsAppUrl(typed));
     }
     setIsSubmitting(false);
   };
@@ -175,6 +187,9 @@ export default function QuickLeadModal({
                   </select>
                 )}
 
+                {error && details && (
+                  <EnquiryNextSteps details={details} failed className="text-center" />
+                )}
                 {error && (
                   <p className="text-red-400 text-sm text-center">{error}</p>
                 )}
@@ -204,6 +219,7 @@ export default function QuickLeadModal({
               <EnquiryNextSteps
                 name={sent.name}
                 topic={sent.plan && sent.plan !== 'Just a consultation' ? sent.plan : undefined}
+                details={details ?? undefined}
                 lead="Want a faster answer? Pick one:"
                 className="mt-6"
               />

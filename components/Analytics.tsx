@@ -30,6 +30,10 @@ export default function Analytics() {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 window.gtag = gtag;
+                gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+                if (/(?:^|; *)oarc_consent=granted/.test(document.cookie)) {
+                  gtag('consent', 'update', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'});
+                }
                 gtag('js', new Date());
                 gtag('config', '${ga4}', {
                   send_page_view: true,
