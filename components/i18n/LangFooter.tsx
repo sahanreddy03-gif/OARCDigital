@@ -13,6 +13,7 @@ const T = {
     legal: "Le pagine legali sono in inglese",
     privacy: "Privacy",
     cookies: "Cookie",
+    cookieSettings: "Impostazioni cookie",
     terms: "Termini",
     rights: "Tutti i diritti riservati.",
   },
@@ -26,6 +27,7 @@ const T = {
     legal: "Il-paġni legali huma bl-Ingliż",
     privacy: "Privatezza",
     cookies: "Cookies",
+    cookieSettings: "Settings tal-cookies",
     terms: "Termini",
     rights: "Id-drittijiet kollha riżervati.",
   },
@@ -95,7 +97,15 @@ export default function LangFooter({ locale, path }: { locale: Locale; path: str
             {t.legal}:{" "}
             <a href="/legal/privacy-policy" hrefLang="en" style={{ color: "#fff" }}>{t.privacy}</a>,{" "}
             <a href="/legal/cookie-policy" hrefLang="en" style={{ color: "#fff" }}>{t.cookies}</a>,{" "}
-            <a href="/legal/terms-conditions" hrefLang="en" style={{ color: "#fff" }}>{t.terms}</a>.
+            <a href="/legal/terms-conditions" hrefLang="en" style={{ color: "#fff" }}>{t.terms}</a>.{" "}
+            <button
+              type="button"
+              data-cookie-settings
+              data-testid="button-footer-cookie-settings"
+              style={{ color: "#fff", background: "none", border: 0, padding: 0, font: "inherit", textDecoration: "underline", cursor: "pointer" }}
+            >
+              {t.cookieSettings}
+            </button>
           </p>
           <p style={{ ...mute, margin: 0, fontSize: 14 }}>© 2026 OARC Digital. {t.rights}</p>
         </div>
