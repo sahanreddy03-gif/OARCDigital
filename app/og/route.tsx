@@ -5,10 +5,10 @@ export const runtime = "edge";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
-const BG = "#052e16";
-const ACCENT = "#f97316";
-const FG = "#ecfdf5";
-const SUB = "#a7f3d0";
+const BG = "#0a0a0a";
+const ACCENT = "#ffffff";
+const FG = "#ffffff";
+const SUB = "#a3a3a3";
 
 // Shorten to at most `max` characters (ellipsis included), cutting at the last
 // whole word so cards never end mid-word ("…how to beat comp…"). Falls back to
@@ -46,23 +46,12 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: `radial-gradient(ellipse at 100% 0%, #14532d 0%, ${BG} 55%, #021509 100%)`,
+          background: BG,
           color: FG,
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            right: 0,
-            width: 480,
-            height: 480,
-            background: `radial-gradient(circle, ${ACCENT}33 0%, transparent 70%)`,
-            display: "flex",
-          }}
-        />
         <div
           style={{
             display: "flex",
@@ -124,23 +113,8 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 10,
-                background: ACCENT,
-                color: "#0a0a0a",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 900,
-                fontSize: 22,
-              }}
-            >
-              O
-            </div>
-            <div style={{ fontWeight: 700, color: FG }}>oarcdigital.com</div>
+            <div style={{ fontWeight: 800, color: FG, letterSpacing: 3 }}>OARC DIGITAL</div>
+            <div style={{ display: "flex" }}>oarcdigital.com</div>
           </div>
           <div style={{ display: "flex" }}>Birkirkara · Malta</div>
         </div>
