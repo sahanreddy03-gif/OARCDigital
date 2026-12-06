@@ -28,21 +28,21 @@ const COPY = {
   en: {
     label: "Cookie choice",
     text: "We use cookies for ads measurement.",
-    policy: "Cookie policy",
+    policy: "Policy",
     accept: "Accept",
     reject: "Reject",
   },
   it: {
     label: "Scelta dei cookie",
     text: "Usiamo i cookie per misurare gli annunci.",
-    policy: "Cookie policy",
+    policy: "Info",
     accept: "Accetta",
     reject: "Rifiuta",
   },
   mt: {
     label: "L-għażla tal-cookies",
     text: "Nużaw il-cookies biex inkejlu r-reklami.",
-    policy: "Il-policy tal-cookies",
+    policy: "Policy",
     accept: "Aċċetta",
     reject: "Irrifjuta",
   },
@@ -168,10 +168,10 @@ export default function ConsentManager() {
         if (b.width >= vw * 0.75) barTop = Math.min(barTop, b.top);
         else floaters.push(b);
       });
-      const bottom = 12 + (vh - barTop);
+      const bottom = 8 + (vh - barTop);
       let left = desktop ? 20 : 12;
       let right = desktop ? left + 340 : vw - 12;
-      const band = barTop - 12 - 130; // roughly where the card will be
+      const band = barTop - 8 - 90; // roughly where the card will be
       for (const b of floaters) {
         if (b.bottom < band || b.top > barTop || b.right <= left || b.left >= right) continue;
         if (b.left + b.width / 2 < vw / 2) {
@@ -222,7 +222,7 @@ export default function ConsentManager() {
   if (!open) return null;
 
   const btn =
-    "h-8 flex-1 rounded-full border border-zinc-300 bg-white px-3 text-[13px] font-medium text-zinc-900 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900";
+    "h-7 flex-1 rounded-full border border-zinc-300 bg-white px-3 text-[12.5px] font-medium text-zinc-900 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-900";
 
   // Small, quiet card: bottom-left, no overlay, no animation. `place` keeps it clear of
   // bottom bars/buttons so it never covers WhatsApp, Call, prices or headlines.
@@ -234,20 +234,20 @@ export default function ConsentManager() {
       aria-label={t.label}
       data-testid="cookie-banner"
       lang={locale}
-      className="fixed left-3 right-3 z-[10000] rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-zinc-700 shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:left-5 sm:right-auto sm:w-[340px]"
+      className="fixed left-3 right-3 z-[10000] rounded-xl border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:left-5 sm:right-auto sm:w-[340px]"
       style={
         place
           ? { bottom: `calc(env(safe-area-inset-bottom, 0px) + ${place.bottom}px)`, left: place.left, right: place.right, width: "auto" }
-          : { bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }
+          : { bottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)" }
       }
     >
-      <p className="m-0 text-[13px] leading-snug">
+      <p className="m-0 text-[12.5px] leading-snug">
         {t.text}{" "}
         <a href="/legal/cookie-policy" hrefLang="en" className="whitespace-nowrap text-zinc-900 underline underline-offset-2">
           {t.policy}
         </a>
       </p>
-      <div className="mt-2 flex gap-2">
+      <div className="mt-1.5 flex gap-2">
         <button type="button" className={btn} onClick={() => choose("denied")} data-testid="button-cookie-reject">
           {t.reject}
         </button>
