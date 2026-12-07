@@ -174,8 +174,10 @@
 .page .out { margin-top:auto; padding-top:24px; border-top:2px solid var(--hi); }
 .page .out .lab { color:var(--hi); }
 .page .mosaic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:clamp(36px,4vw,56px); }
-.page .mosaic picture { display:block; overflow:hidden; aspect-ratio:16/10; border-radius:20px; background:var(--paper); }
-.page .mosaic picture:nth-child(1) { grid-column:1/-1; }
+/* one wide picture, then four posters: each one whole, so no words are cut off */
+.page .mosaic picture { display:block; overflow:hidden; aspect-ratio:4/5; border-radius:20px; background:var(--paper); }
+.page .mosaic picture:nth-child(1) { grid-column:1/-1; aspect-ratio:16/10; }
+.page .mosaic picture:nth-child(1) img { object-position:100% 50%; }
 .page .mosaic img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .9s var(--ease); }
 .page .mosaic picture:hover img { transform:scale(1.06); }
 .page .spokes { display:grid; gap:14px; }
@@ -202,10 +204,8 @@
 .page .links a:hover { text-decoration-color:var(--ink); }
 @media (min-width:600px) { .page .spokes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:768px) {
-  .page .mosaic { grid-template-columns:repeat(12,minmax(0,1fr)); }
-  .page .mosaic picture { grid-column:span 4; }
-  .page .mosaic picture:nth-child(1) { grid-column:span 8; }
-  .page .mosaic picture:nth-child(2) { aspect-ratio:auto; }
+  .page .mosaic { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .page .mosaic picture:nth-child(1) { aspect-ratio:3/1; }
   .page .panel { flex-direction:row; align-items:center; justify-content:space-between; }
   .page .enter { align-self:center; }
 }

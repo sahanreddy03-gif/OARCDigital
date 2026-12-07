@@ -158,7 +158,7 @@
 /* the names of the tools read as a sentence: commas between them, the last two stay together */
 .chips { display:block; text-wrap:pretty; }
 .chips span:not(:last-child)::after { content:", "; }
-.chips span:nth-last-child(2)::after { content:", a0"; }
+.chips span:nth-last-child(2)::after { content:",\00a0"; }
 @media (max-width:639px) {
   .page .hero h1 { text-wrap:balance; }
   .filter .wrap { padding-right:0; }

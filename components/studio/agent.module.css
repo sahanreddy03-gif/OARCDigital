@@ -77,7 +77,8 @@
 .card h3 { font-size:clamp(1.7rem,2.6vw,2.6rem); letter-spacing:-.035em; line-height:1.05; margin-bottom:clamp(16px,2vw,28px); }
 .card dl div { display:grid; grid-template-columns:7.4em 1fr; gap:14px; border-top:1px solid rgba(255,255,255,.22); padding:14px 0; font-size:17px; line-height:1.35; }
 .card dt { color:var(--a); }
-.swapWrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,16px); margin-top:clamp(64px,8vw,120px); }
+.look .swapWrap { margin-top:clamp(64px,8vw,120px); }
+.swapWrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,16px); }
 .swap { border-radius:20px; background:#e9ebe3; padding:clamp(22px,3vw,48px); }
 .swap h3 { font-size:clamp(1.7rem,2.6vw,2.6rem); letter-spacing:-.035em; line-height:1.05; margin-bottom:clamp(16px,2vw,28px); }
 .swap ul { list-style:none; margin:0; padding:0; }
@@ -98,7 +99,8 @@
 .tools h3 { font-size:18px; font-weight:600; margin-bottom:14px; }
 .tools div { display:flex; flex-wrap:wrap; gap:8px; }
 .tools span { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:99px; background:#fff; border:1px solid rgba(10,33,31,.14); font-size:16px; font-weight:500; }
-.boss { margin-top:clamp(56px,7vw,110px); }
+/* .look in front, so .wrap (margin:0 auto) in studio.module.css cannot take the gap away */
+.look .boss { margin-top:clamp(56px,7vw,110px); }
 
 .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); }
 .steps div { background:var(--box); border-radius:16px; padding:clamp(22px,2.4vw,40px); }
