@@ -1,0 +1,14 @@
+/* Site footer reading fix: size and contrast only. */
+.link { color:rgba(255,255,255,.88); font-size:1rem; line-height:1.4; transition:color .2s; }
+.link:hover { color:#fff; }
+.strong { color:#4ade80; font-size:1rem; line-height:1.4; font-weight:600; transition:color .2s; }
+.strong:hover { color:#fff; }
+.text { color:rgba(255,255,255,.88); font-size:1rem; line-height:1.55; }
+.lead { color:rgba(255,255,255,.88); }
+.note { color:rgba(255,255,255,.8); font-size:.9375rem; line-height:1.4; }
+.head { color:#fff; font-size:1.0625rem; line-height:1.4; }
+.icon { width:18px; height:18px; color:#fff; }
+.sub { font-size:.625rem; letter-spacing:.35em; color:#c4ff4d; }
+@media (min-width:768px) and (max-width:1279px) { .base { flex-wrap:wrap; } }
+@media (min-width:768px) { .socials, .logo { flex:none; } }
+@media (min-width:1024px) and (max-width:1279px) { .link, .strong { font-size:.9375rem; } }

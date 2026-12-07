@@ -6,6 +6,7 @@ import { servicesCatalog } from '@/config/servicesConfig';
 import { NAP } from "@/lib/seo/nap";
 import FooterH360Link from '@/components/FooterH360Link';
 import { bookingUrl } from "@/lib/utm";
+import s from "./Footer.module.css";
 const greenLogo = "/oarc-logo-mark.webp";
 
 const WHATSAPP_NUMBER = NAP.whatsappNumber;
@@ -54,7 +55,7 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
                 <br />
                 <em className="text-[#F9FF84]">more customers.</em>
               </h2>
-              <p className="mt-6 max-w-lg text-lg text-zinc-400 leading-relaxed">
+              <p className={`mt-6 max-w-lg text-lg leading-relaxed ${s.lead}`}>
                 Book a consultation call or send us a WhatsApp. You talk to the people who will do the work, in {NAP.addressLocality}, Malta.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -68,15 +69,15 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
             </div>
             <dl className="grid gap-5 text-sm">
               <div>
-                <dt className="text-zinc-500">Call</dt>
+                <dt className={s.note}>Call</dt>
                 <dd><a href={`tel:${NAP.phoneE164}`} className="text-lg text-[#F5F3EE] hover:underline">{NAP.phoneDisplay}</a></dd>
               </div>
               <div>
-                <dt className="text-zinc-500">Email</dt>
+                <dt className={s.note}>Email</dt>
                 <dd><a href={`mailto:${NAP.email}`} className="text-lg text-[#F5F3EE] hover:underline">{NAP.email}</a></dd>
               </div>
               <div>
-                <dt className="text-zinc-500">Visit</dt>
+                <dt className={s.note}>Visit</dt>
                 <dd className="text-lg text-[#F5F3EE]">{NAP.streetAddressShort}, {NAP.addressLocality}</dd>
               </div>
             </dl>
@@ -87,13 +88,13 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-16 border-b border-white/5">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12" data-testid="footer-services">
           <div>
-            <h4 className="text-white text-base font-bold mb-6 tracking-tight">{servicesCatalog.creativeDesign.title}</h4>
+            <h4 className={`font-bold mb-6 tracking-tight ${s.head}`}>{servicesCatalog.creativeDesign.title}</h4>
             <ul className="space-y-3.5">
               {creativeDesignPreview.map((service) => (
                 <li key={service.slug}>
                   <Link 
                     href={`/services/${service.route || service.slug}`} 
-                    className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" 
+                    className={`group inline-flex items-center gap-1 ${s.link}`} 
                     data-testid={`link-footer-${service.slug}`}
                   >
                     <span>{service.title}</span>
@@ -105,13 +106,13 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="text-white text-base font-bold mb-6 tracking-tight">{servicesCatalog.aiAgents.title}</h4>
+            <h4 className={`font-bold mb-6 tracking-tight ${s.head}`}>{servicesCatalog.aiAgents.title}</h4>
             <ul className="space-y-3.5">
               {aiAgentsPreview.map((service) => (
                 <li key={service.slug}>
                   <Link 
                     href={`/services/${service.route || service.slug}`} 
-                    className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" 
+                    className={`group inline-flex items-center gap-1 ${s.link}`} 
                     data-testid={`link-footer-${service.slug}`}
                   >
                     <span>{service.title}</span>
@@ -123,13 +124,13 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="text-white text-base font-bold mb-6 tracking-tight">{servicesCatalog.growthAutomation.title}</h4>
+            <h4 className={`font-bold mb-6 tracking-tight ${s.head}`}>{servicesCatalog.growthAutomation.title}</h4>
             <ul className="space-y-3.5">
               {growthAutomationPreview.map((service) => (
                 <li key={service.slug}>
                   <Link 
                     href={`/services/${service.route || service.slug}`} 
-                    className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" 
+                    className={`group inline-flex items-center gap-1 ${s.link}`} 
                     data-testid={`link-footer-${service.slug}`}
                   >
                     <span>{service.title}</span>
@@ -141,13 +142,13 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="text-white text-base font-bold mb-6 tracking-tight">{servicesCatalog.development.title}</h4>
+            <h4 className={`font-bold mb-6 tracking-tight ${s.head}`}>{servicesCatalog.development.title}</h4>
             <ul className="space-y-3.5">
               {developmentPreview.map((service) => (
                 <li key={service.slug}>
                   <Link 
                     href={`/services/${service.route || service.slug}`} 
-                    className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" 
+                    className={`group inline-flex items-center gap-1 ${s.link}`} 
                     data-testid={`link-footer-${service.slug}`}
                   >
                     <span>{service.title}</span>
@@ -159,16 +160,16 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="text-white text-base font-bold mb-6 tracking-tight">Main</h4>
+            <h4 className={`font-bold mb-6 tracking-tight ${s.head}`}>Main</h4>
             <ul className="space-y-3.5">
               <li>
-                <Link href="/" className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-home">
+                <Link href="/" className={`group inline-flex items-center gap-1 ${s.link}`} data-testid="link-footer-home">
                   <span>Home</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-services">
+                <Link href="/services" className={`group inline-flex items-center gap-1 ${s.link}`} data-testid="link-footer-services">
                   <span>Our Services</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
@@ -177,19 +178,19 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
                 <FooterH360Link />
               </li>
               <li>
-                <Link href="/why-us" className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-why-us">
+                <Link href="/why-us" className={`group inline-flex items-center gap-1 ${s.link}`} data-testid="link-footer-why-us">
                   <span>Why Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-about">
+                <Link href="/about" className={`group inline-flex items-center gap-1 ${s.link}`} data-testid="link-footer-about">
                   <span>About</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link href="/our-work" className="group inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-our-work">
+                <Link href="/our-work" className={`group inline-flex items-center gap-1 ${s.link}`} data-testid="link-footer-our-work">
                   <span>Our Work</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
@@ -204,23 +205,23 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
           NAP-cleanup so Google sees ONE address + ONE phone for the entity. */}
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-10 border-b border-white/5">
         <div className="max-w-md">
-          <h5 className="text-zinc-500 text-xs uppercase tracking-wider mb-2 font-medium">Malta — Headquarters</h5>
-          <address className="text-zinc-400 text-sm not-italic leading-relaxed">
+          <h5 className={`uppercase tracking-wider mb-2 font-medium ${s.note}`}>Malta — Headquarters</h5>
+          <address className={`not-italic ${s.text}`}>
             Level 1, The Brewhouse,<br />
             Zone 2, Central Business District,<br />
             Mdina Road, {NAP.addressLocality} {NAP.postalCode}, Malta
           </address>
-          <a href={`tel:${NAP.phoneE164}`} className="text-zinc-500 hover:text-zinc-300 text-xs mt-2 inline-block transition-colors" data-testid="link-phone-malta">
+          <a href={`tel:${NAP.phoneE164}`} className={`mt-2 inline-block ${s.link}`} data-testid="link-phone-malta">
             {NAP.phoneDisplay}
           </a>
         </div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-6 border-b border-white/5">
-        <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-500">
+        <p className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${s.text}`}>
           <span>Find us on</span>
           {listings.map((l) => (
-            <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white transition-colors">
+            <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className={s.link}>
               {l.name}
             </a>
           ))}
@@ -230,31 +231,31 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-8 border-b border-white/5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex flex-wrap items-center gap-4 md:gap-6">
-            <Link href="/legal/privacy-policy" className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="link-footer-privacy">
+            <Link href="/legal/privacy-policy" className={s.link} data-testid="link-footer-privacy">
               Privacy Policy
             </Link>
-            <Link href="/legal/cookie-policy" className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="link-footer-cookies">
+            <Link href="/legal/cookie-policy" className={s.link} data-testid="link-footer-cookies">
               Cookie Policy
             </Link>
-            <button type="button" data-cookie-settings className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="button-footer-cookie-settings">
+            <button type="button" data-cookie-settings className={s.link} data-testid="button-footer-cookie-settings">
               Cookie settings
             </button>
-            <Link href="/legal/terms-conditions" className="text-zinc-400 hover:text-white transition-colors text-sm" data-testid="link-footer-terms">
+            <Link href="/legal/terms-conditions" className={s.link} data-testid="link-footer-terms">
               Terms & Conditions
             </Link>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-zinc-500 text-xs">GDPR Compliant</span>
+            <span className={s.note}>GDPR Compliant</span>
             <span className="w-1 h-1 bg-zinc-600 rounded-full"></span>
-            <span className="text-zinc-500 text-xs">Malta IDPC Registered</span>
+            <span className={s.note}>Malta IDPC Registered</span>
           </div>
         </div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-          <div className="flex items-center gap-3">
+          <div className={`flex items-center gap-3 ${s.logo}`}>
             <img 
               src={greenLogo} 
               alt="OARC Digital logo" 
@@ -271,12 +272,12 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
               data-testid="text-footer-logo-name"
             >
               <span className="text-white text-xl md:text-2xl tracking-[0.2em]">OARC</span>
-              <span className="text-[0.45rem] md:text-[0.5rem] tracking-[0.35em]" style={{ color: 'rgba(196, 255, 77, 0.6)' }}>DIGITAL</span>
+              <span className={s.sub}>DIGITAL</span>
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 ${s.base}`}>
+            <div className={`flex flex-wrap items-center gap-3 ${s.socials}`}>
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -287,7 +288,7 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
                   aria-label={social.name}
                   data-testid={`link-social-${social.name.toLowerCase()}`}
                 >
-                  <social.icon className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+                  <social.icon className={s.icon} />
                 </a>
               ))}
               <a
@@ -301,13 +302,13 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
                 <SiWhatsapp className="w-4 h-4 text-[#25D366] group-hover:text-[#25D366] transition-colors" />
               </a>
             </div>
-            <div className="text-zinc-500 text-sm" suppressHydrationWarning>
+            <div className={s.note} suppressHydrationWarning>
               © {new Date().getFullYear()} OARC Digital. All rights reserved.
             </div>
-            <div className="text-zinc-600 text-xs">
+            <div className={s.note}>
               Registered in Malta, EU
             </div>
-            <Link href={`mailto:${NAP.email}`} className="text-zinc-400 hover:text-white transition-colors text-sm font-normal" data-testid="link-footer-email">
+            <Link href={`mailto:${NAP.email}`} className={s.link} data-testid="link-footer-email">
               {NAP.email}
             </Link>
           </div>

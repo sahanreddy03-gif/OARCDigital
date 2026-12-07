@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLenis } from 'lenis/react';
 import { ArrowUpRight } from 'lucide-react';
 import { scrollToPageTop } from '@/lib/scrollToPageTop';
+import s from './Footer.module.css';
 
 export default function FooterH360Link() {
   const lenis = useLenis();
@@ -13,7 +14,7 @@ export default function FooterH360Link() {
       href="/h360"
       scroll
       onClick={() => scrollToPageTop(lenis)}
-      className="group inline-flex items-center gap-1 text-[#4ade80] hover:text-white transition-colors text-sm font-semibold"
+      className={`group inline-flex items-center gap-1 ${s.strong}`}
       data-testid="link-footer-h360"
     >
       <span>H360 — Restaurants</span>
