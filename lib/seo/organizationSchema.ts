@@ -35,12 +35,9 @@ const ORG_REF = { "@id": `${BASE}/#organization` } as const;
 // page where the founder is publicly named — every other surface keeps founder
 // visibility low per his stated preference). Owner rule 2026-12-07: the founder
 // is named "Mr Red" everywhere, in the schema and in visible prose. No given
-// name or family name anywhere on the site.
-const FOUNDER_LINKEDIN_DEFAULT = "https://www.linkedin.com/in/sahanoarcdigital";
-const FOUNDER_SAMEAS: string[] = [
-  process.env.NEXT_PUBLIC_FOUNDER_LINKEDIN ?? FOUNDER_LINKEDIN_DEFAULT,
-  process.env.NEXT_PUBLIC_FOUNDER_TWITTER,
-].filter((v): v is string => Boolean(v && v.trim()));
+// name or family name anywhere on the site, and no link to a personal
+// profile: the Person entity carries no sameAs. LinkedIn is the company page
+// only (see ORG_SAMEAS).
 
 /**
  * Canonical Organization sameAs — every emission site-wide stays in lockstep
@@ -106,7 +103,6 @@ export function buildPerson() {
     jobTitle: "Founder",
     worksFor: ORG_REF,
     url: `${BASE}/about`,
-    sameAs: FOUNDER_SAMEAS,
     knowsAbout: [
       "Artificial Intelligence",
       "Digital Marketing",

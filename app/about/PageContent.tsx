@@ -113,10 +113,10 @@ export default function PageContent() {
           </p>
           <p className={s.linkedin}>
             <Link
-              href="https://www.linkedin.com/in/sahanoarcdigital"
+              href="https://www.linkedin.com/company/oarc-digital"
               target="_blank"
               rel="noopener noreferrer"
-              data-testid="link-founder-linkedin"
+              data-testid="link-company-linkedin"
             >
               LinkedIn →
             </Link>
