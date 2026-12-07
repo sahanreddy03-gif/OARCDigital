@@ -43,7 +43,7 @@ export default function HomepageOurWork() {
     <section
       id="homepage-work"
       aria-labelledby="homepage-work-title"
-      className="bg-[#0A211F] px-4 py-16 text-[#F7F9F2] md:px-10 md:py-24"
+      className="bg-[#0E0E0E] px-4 py-16 text-[#F7F9F2] md:px-10 md:py-24"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -82,7 +82,7 @@ export default function HomepageOurWork() {
               key={item.href}
               href={item.href}
               hrefLang="en"
-              className={`group relative overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:aspect-auto md:h-full md:basis-0 md:hover:!grow-[1.7] bg-[#15332F] ${
+              className={`group relative overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:aspect-auto md:h-full md:basis-0 md:hover:!grow-[1.7] bg-[#1F1F1F] ${
                 index === 0 ? "col-span-2 aspect-[16/10] md:grow-[1.7] md:group-hover/work:grow" : "aspect-[4/5] md:grow"
               }`}
             >
@@ -103,7 +103,7 @@ export default function HomepageOurWork() {
 
         <div className="mt-3.5 grid gap-3.5 md:grid-cols-2">
           {homepageQuotes.map((item) => (
-            <figure key={item.quote} className="rounded-2xl bg-[#15332F] p-6 md:p-7">
+            <figure key={item.quote} className="rounded-2xl bg-[#1F1F1F] p-6 md:p-7">
               <blockquote className="text-[22px] leading-[1.2] md:text-2xl" style={serif}>
                 “{item.quote}”
               </blockquote>

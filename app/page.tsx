@@ -129,11 +129,12 @@ export default function Page() {
         <AICreativeSection />
 
 
+        {/* AI Services Pillars - Dark Premium Zone */}
+        <HomepageAIStaff />
+
         {/* Our Difference */}
         <Section5 />
 
-        {/* AI Services Pillars - Dark Premium Zone */}
-        <HomepageAIStaff />
 
 
         {/* One authoritative work record */}

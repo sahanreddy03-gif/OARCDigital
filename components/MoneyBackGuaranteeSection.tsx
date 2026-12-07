@@ -129,7 +129,7 @@ export default function MoneyBackGuaranteeSection() {
     <section 
       ref={sectionRef}
       className="relative py-20 md:py-28 lg:py-32 overflow-hidden"
-      style={{ backgroundColor: "#0A211F" }}
+      style={{ backgroundColor: "#0E0E0E" }}
       data-testid="section-money-back-guarantee"
     >
       {/* Subtle gradient accents */}
@@ -137,8 +137,8 @@ export default function MoneyBackGuaranteeSection() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse at 30% 0%, rgba(192, 226, 255, 0.10) 0%, transparent 50%),
-            radial-gradient(ellipse at 70% 100%, rgba(255, 175, 237, 0.10) 0%, transparent 50%)
+            radial-gradient(ellipse at 30% 0%, rgba(249, 255, 132, 0.10) 0%, transparent 50%),
+            radial-gradient(ellipse at 70% 100%, rgba(249, 255, 132, 0.10) 0%, transparent 50%)
           `
         }}
       />
@@ -155,7 +155,7 @@ export default function MoneyBackGuaranteeSection() {
             <div 
               className="absolute inset-0 blur-3xl transition-all duration-500"
               style={{ 
-                backgroundColor: "#C0E2FF",
+                backgroundColor: "#F9FF84",
                 opacity: isHovered ? 0.3 : 0.14,
                 transform: isHovered ? "scale(2)" : "scale(1.5)"
               }}
@@ -163,10 +163,10 @@ export default function MoneyBackGuaranteeSection() {
             <div 
               className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl flex items-center justify-center transition-all duration-500 cursor-pointer"
               style={{ 
-                background: "#C0E2FF",
+                background: "#F9FF84",
                 boxShadow: isHovered 
-                  ? "0 30px 60px -15px rgba(192, 226, 255, 0.3)" 
-                  : "0 20px 40px -15px rgba(192, 226, 255, 0.2)",
+                  ? "0 30px 60px -15px rgba(249, 255, 132, 0.3)" 
+                  : "0 20px 40px -15px rgba(249, 255, 132, 0.2)",
                 transform: isHovered ? "rotate(-6deg) scale(1.1)" : "rotate(0) scale(1)"
               }}
               onMouseEnter={() => setIsHovered(true)}
@@ -193,7 +193,7 @@ export default function MoneyBackGuaranteeSection() {
             <span 
               className="relative inline-block"
               style={{ 
-                background: "linear-gradient(#FFAFED, #FFAFED)",
+                background: "linear-gradient(#F9FF84, #F9FF84)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text"
@@ -210,7 +210,7 @@ export default function MoneyBackGuaranteeSection() {
                   ref={svgPathRef}
                   d="M0 8 Q50 0, 100 6 T200 4" 
                   fill="none" 
-                  stroke="#C0E2FF" 
+                  stroke="#F9FF84" 
                   strokeWidth="4"
                   strokeLinecap="round"
                   style={{ 
@@ -256,9 +256,9 @@ export default function MoneyBackGuaranteeSection() {
               >
                 <div 
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]"
-                  style={{ backgroundColor: "rgba(255, 175, 237, 0.16)" }}
+                  style={{ backgroundColor: "rgba(249, 255, 132, 0.16)" }}
                 >
-                  <CheckCircle2 className="w-4 h-4" style={{ color: "#FFAFED" }} />
+                  <CheckCircle2 className="w-4 h-4" style={{ color: "#F9FF84" }} />
                 </div>
                 <span 
                   className="text-sm font-medium transition-colors duration-300"
@@ -278,10 +278,10 @@ export default function MoneyBackGuaranteeSection() {
             <a href={bookingUrl("home-guarantee")} target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg" 
-                className="bg-[#F7F9F2] hover:bg-white text-[#0A211F] font-bold rounded-full px-10 py-7 text-base shadow-xl shadow-black/15 transition-all duration-300 hover:scale-105 hover:shadow-2xl group"
+                className="bg-[#F7F9F2] hover:bg-white text-[#0E0E0E] font-bold rounded-full px-10 py-7 text-base shadow-xl shadow-black/15 transition-all duration-300 hover:scale-105 hover:shadow-2xl group"
                 data-testid="button-schedule-guarantee"
               >
-                <Sparkles className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:rotate-12" style={{ color: "#0A211F" }} />
+                <Sparkles className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:rotate-12" style={{ color: "#0E0E0E" }} />
                 Schedule a Call
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
