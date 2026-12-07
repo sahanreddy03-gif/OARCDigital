@@ -49,7 +49,7 @@ the defence from if the SEO infra is ever lost.
 | 5 | https://www.linkedin.com/company/oarc-digital    | ✅     | Company page. In ORG_SAMEAS.                              |
 | 6 | https://www.instagram.com/oarcdigital/           | ✅     | In ORG_SAMEAS.                                            |
 | 7 | https://oarcdigital.com/services                 | ✅     | Master services page.                                     |
-| 8 | https://www.linkedin.com/in/sahanoarcdigital     | ✅     | Founder profile. In ORG_SAMEAS + Person.sameAs.           |
+| 8 | (founder personal profile: removed 2026-12-07)   | —      | Owner rule: company LinkedIn page only, no personal link. |
 | 9 | https://oarcdigital.com/contact                  | ✅     | LocalBusiness schema with NAP.                            |
 |10 | https://www.yellow.com.mt/oarc-digital_…         | ✅     | Malta directory. In ORG_SAMEAS.                           |
 
@@ -88,7 +88,6 @@ SEO".
 | https://www.instagram.com/oarcdigital/                  | ✅   | ✅          | ✅              | ✅                       | ✅            |
 | https://www.facebook.com/profile.php?id=61584491206896  | ✅   | ✅          | ✅              | ✅                       | ✅            |
 | https://x.com/oarcdigital                               | ✅   | ✅          | ✅              | ✅                       | ✅            |
-| https://www.linkedin.com/in/sahanoarcdigital            | ✅   | ✅          | ✅              | ✅                       | ✅            |
 | https://www.linkedin.com/company/oarc-digital           | ✅   | ✅          | ✅              | ✅                       | ✅            |
 | https://www.youtube.com/@oarcdigital                    | ✅   | ✅          | ⚠️ low         | ✅                       | ✅            |
 | https://www.crunchbase.com/organization/oarc-digital    | ✅   | ✅          | n/a (directory) | ✅                       | ✅            |

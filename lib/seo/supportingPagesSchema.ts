@@ -432,7 +432,7 @@ export const SUPPORTING_PAGE_SCHEMAS: Record<string, SupportingPageEntry> = {
       {
         question: "Does OARC Digital have a public LinkedIn or media presence?",
         answer:
-          "Yes — Mr Red is on LinkedIn at /in/sahanoarcdigital and the company page is /company/oarcdigital. Media enquiries via the contact page.",
+          "Yes — the OARC Digital company page is on LinkedIn at /company/oarc-digital. Media enquiries via the contact page.",
       },
     ],
   },
