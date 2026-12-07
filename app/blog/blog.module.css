@@ -54,6 +54,7 @@
 .form input:focus { outline:3px solid var(--yel); outline-offset:2px; }
 .page .form .btn { min-height:58px; background-color:var(--yel); color:var(--ink); }
 .page .form .btn:hover { background-color:#fff; }
+.trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 
 @media (min-width:640px) { .form { flex-direction:row; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:860px) { .featGrid { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); } }

@@ -31,6 +31,7 @@ import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import Link from "next/link";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
 import s from "./blog.module.css";
+import NewsletterForm from "./NewsletterForm";
 
 
 interface BlogPost {
@@ -480,16 +481,7 @@ export default function Page() {
             <p>
               Join 5,000+ marketers getting expert tips on AI, creative, and growth strategies
             </p>
-            <div className={s.form}>
-              <input
-                type="email"
-                placeholder="Your email address"
-                data-testid="input-newsletter-email"
-              />
-              <Button size="lg" variant="secondary" className={s.btn} data-testid="button-subscribe">
-                Subscribe
-              </Button>
-            </div>
+            <NewsletterForm />
           </div>
         </section>
       </main>
