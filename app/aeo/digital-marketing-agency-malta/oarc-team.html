@@ -58,6 +58,15 @@ img,video,svg{display:block;max-width:100%}
 
 /* 1 · the promise and the offer */
 .hero{position:relative;padding:clamp(100px,11.4vh,136px) 0 clamp(36px,3.6vw,52px);text-align:center;background:radial-gradient(70% 55% at 50% 78%,rgba(11,11,11,.045),transparent 70%)}
+/* languages, in the gap between the menu and the first line. Out of the flow: nothing moves when a phone's own language becomes the button */
+.lang{position:absolute;z-index:3;top:16px;left:0;right:0;display:flex;width:max-content;margin:0 auto}
+.lang>*{display:flex;align-items:center;min-width:44px;height:44px;padding:0 13px;font:500 15px/1 var(--ui);color:var(--ink);text-decoration:none;white-space:nowrap}
+.lang>*+*{background:linear-gradient(var(--ink),var(--ink)) 0 50%/1px 14px no-repeat}
+.lang [aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lang b{font-weight:inherit}
+.lang a:hover b{text-decoration:underline;text-underline-offset:6px}
+.lang a:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:999px}
+.lang .ask b{display:flex;align-items:center;height:34px;padding:0 15px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
 .kick{display:block;font:500 15.5px/1 var(--ui);letter-spacing:.01em;color:var(--mute)}
 .big{display:block;margin-top:24px;font:400 clamp(54px,7.2vw,108px)/1.16 var(--se);letter-spacing:-.025em;color:var(--ink)}
 .la,.lb{display:block;white-space:nowrap}
@@ -454,6 +463,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .pl{height:40px;padding:0 15px;font-size:14px}
 }
 @media (max-width:1100px){
+  .lang{top:58px}
   .ptrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:clamp(36px,5vw,56px) calc(var(--gut)*-1) 0;padding:4px var(--gut) 22px;scroll-padding-inline:var(--gut);scrollbar-width:none}
   .ptrack::-webkit-scrollbar{display:none}
   .ptrack>*{flex:0 0 min(84%,460px);scroll-snap-align:start}
@@ -469,7 +479,8 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 }
 @media (max-width:760px){
   .wafab{right:96px;padding:0 12px;font-size:14px}
-  .hero{padding-top:98px}
+  .lang{top:58px}
+  .hero{padding-top:106px}
   .kick{font-size:14px}
   .big{margin-top:18px;font-size:clamp(36px,11.6vw,56px);line-height:1.18}
   .mb{display:inline}
@@ -555,6 +566,19 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .art *,.brun{animation:none!important}
   .cards{scroll-behavior:auto}
 }
+/* short phones (the browser inside Instagram and Facebook): the spaces shrink with the screen, so the plan button stays above the WhatsApp and Call bar. svh: nothing moves when the phone's own bars hide */
+@supports (height:1svh){
+@media (max-width:760px){
+  .hero{--t:clamp(0px,100svh - 560px,90px);padding-top:calc(100px + var(--t)*.067)}
+  .hero .big{margin-top:calc(8px + var(--t)*.111);line-height:calc(1.1em + var(--t)*.038)}
+  .hero .hsub{margin-top:calc(8px + var(--t)*.089);line-height:calc(1.36em + var(--t)*.024)}
+  .hero .stage{margin-top:calc(12px + var(--t)*.178)}
+  .hero .offer{padding-top:calc(16px + var(--t)*.067)}
+  .hero .oprice{margin-top:calc(14px + var(--t)*.089)}
+  .hero .oprice b{font-size:calc(66px + var(--t)*.2)}
+  .hero .ogo{height:calc(54px + var(--t)*.067);margin-top:calc(14px + var(--t)*.111)}
+}
+}
 /* phones: one bar at the bottom, always there: WhatsApp left, call right. The page gets matching bottom padding (PageContent), so it never covers the price or text. */
 .mbar{display:none}
 @media (max-width:760px){
@@ -574,6 +598,17 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 
 <!-- 1 · the promise and the offer -->
 <section class="hero">
+  <nav class="lang" aria-label="Language" data-testid="offer-languages"><span aria-current="true">English</span><a href="/it/aeo/digital-marketing-agency-malta" hreflang="it" lang="it" data-ask="Leggi in italiano" data-testid="link-top-lang-it"><b>Italiano</b></a><a href="/mt/aeo/digital-marketing-agency-malta" hreflang="mt" lang="mt" data-ask="Aqra bil-Malti" data-testid="link-top-lang-mt"><b>Malti</b></a></nav>
+  <script id="langs">/* keep the ad's tags in the address; a phone in Italian or Maltese gets its own language as a button. Never a redirect */
+(function(){
+  var own=[].slice.call(navigator.languages||[navigator.language||""]).map(function(l){return l.slice(0,2).toLowerCase();}).filter(function(l){return l==="en"||l==="it"||l==="mt";})[0];
+  [].forEach.call(document.querySelectorAll(".lang a"),function(a){
+    a.search=location.search;
+    var ask=a.getAttribute("data-ask");
+    if(ask&&a.hreflang===own){ a.className="ask"; a.firstChild.textContent=ask; }
+  });
+})();
+</script>
   <div class="wrap">
     <h1><span class="kick">Digital marketing agency in Malta</span> <span class="sr">Your new marketing and sales partner: one agency with strategists, creatives and specialists in 8 departments, working like your in-house team. €500 a month.</span> <span class="big" aria-hidden="true"><span class="la">Your new <i class="hlw">marketing</i></span> <span class="lb">&amp; <i class="hlw">sales</i> partner.</span></span></h1>
     <p class="hsub">Strategists, creatives and specialists. <b><span class="nw">8 departments.</span> <span class="nw">One agency,</span></b> working like your in-house team.</p>
@@ -593,7 +628,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <div class="offer">
         <p class="otop"><span class="otag"><i aria-hidden="true"></i>One-time offer</span><span class="olim">Never again</span></p>
         <p class="oprice"><s><span class="sr">Was </span>€2,500</s><b>€500</b><span>a month</span></p>
-        <button class="btn btn-y ogo" type="button" data-start data-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-y ogo" type="button" data-start data-plan data-get-my-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </div>
@@ -807,7 +842,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <li>One system for customers and bookings</li>
     <li>A one-page report: what came in, what it cost, what’s next</li>
   </ul>
-  <button class="btn btn-k ln" type="button" data-start data-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="btn btn-k ln" type="button" data-start data-plan data-get-my-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div></section>
 
 <!-- 7 · one price, one growth partner -->
@@ -822,7 +857,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <p class="otop"><span class="otag"><i aria-hidden="true"></i>One-time offer</span><span class="olim">Never again</span></p>
       <p class="pprice"><s><span class="sr">Was </span>€2,500</s><span class="pbig">€500</span><span class="pmo">a month</span></p>
       <p class="pno">Yes, really. No card. No contract. Cancel any month.</p>
-      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener">WhatsApp us</a></div>
+      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan data-get-my-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener">WhatsApp us</a></div>
       <p class="psmall">Everything we make stays yours. Your ad budget goes straight to Meta and Google, so you see every euro.</p>
     </div>
     <article class="mcard ai ln">
@@ -982,7 +1017,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <form class="oplan" id="oplan2" novalidate>
         <label class="sr" for="o-site2">Your website, Instagram or company name</label>
         <input id="o-site2" autocomplete="url" enterkeyhint="go" placeholder="Your website or company name">
-        <button class="btn btn-y" type="submit">Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-y" type="submit" data-get-my-plan>Get my plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <a class="btn btn-o wa2" href="https://wa.me/35679711799?text=Hi%20OARC%2C%20I%27m%20on%20your%20%E2%82%AC500%20offer%20page.%20Can%20you%20send%20me%20the%20details%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp us</a>
     </div>
@@ -1051,6 +1086,9 @@ var saveData=!!(navigator.connection&&navigator.connection.saveData);
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 var onScroll=function(fn){ var busy=false; var run=function(){ busy=false; fn(); }; window.addEventListener("scroll",function(){ if(!busy){ busy=true; requestAnimationFrame(run); } },{passive:true}); window.addEventListener("resize",fn); fn(); };
+
+/* the languages at the top: again, in case this is a newer copy of the page than the one they were set on */
+var langs=$("#langs"); if(langs){ try{ Function(langs.textContent)(); }catch(e){} }
 
 /* sections play in once */
 var secs=$$("[data-reveal]");

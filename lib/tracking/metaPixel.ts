@@ -1,10 +1,11 @@
 // Meta Pixel ("OARC Digital – Pixel"). Loaded ONLY after the visitor clicks Accept
 // (see components/consent/ConsentManager.tsx). Never add a second pixel ID here.
 //
-// Every event carries a random eventID so that, once the Conversions API (server events)
-// is added, Meta can match the browser and server copy of the same event and count it once.
+// Every event carries an eventID. A Lead uses the one its server copy was sent with
+// (lib/meta-capi.ts), so Meta matches the two and counts them once.
 
 export const META_PIXEL_ID = "1572612910849083";
+export const LEAD_ID_COOKIE = "oarc_lead_id";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -65,7 +66,20 @@ export function revokeMetaPixel() {
 
 // trackSingle (not "track"): sends only to our pixel, and fbevents.js otherwise drops a
 // second plain "track PageView" after a client-side route change (measured locally).
-export function trackMeta(event: string, params: Record<string, unknown> = {}) {
+export function trackMeta(event: string, params: Record<string, unknown> = {}, eventID = newEventId()) {
   if (!window.fbq) return;
-  window.fbq("trackSingle", META_PIXEL_ID, event, params, { eventID: newEventId() });
+  window.fbq("trackSingle", META_PIXEL_ID, event, params, { eventID });
+}
+
+/** Our own event names (GetMyPlan): same rules as trackMeta. */
+export function trackMetaCustom(event: string, params: Record<string, unknown> = {}, eventID = newEventId()) {
+  if (!window.fbq) return;
+  window.fbq("trackSingleCustom", META_PIXEL_ID, event, params, { eventID });
+}
+
+/** The id the server gave this Lead, used once. None when the server did not send it. */
+export function takeLeadId(): string | undefined {
+  const id = document.cookie.match(/(?:^|;\s*)oarc_lead_id=([\w-]+)/)?.[1];
+  if (id) document.cookie = `${LEAD_ID_COOKIE}=; Max-Age=0; Path=/`;
+  return id;
 }
