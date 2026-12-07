@@ -148,3 +148,17 @@
 @keyframes rise { from { translate:0 40px; } to { translate:0 0; } }
 @media (prefers-reduced-motion:reduce) { .page *,.page *::before { transition:none; } .strip,.band { overflow-x:auto; } }
 @media (min-width:480px) and (max-width:639px) { .say { min-height:15em; } }
+/* phone reading */
+.page h3 { text-wrap:balance; }
+.say p:first-child { text-wrap:balance; }
+.dots { gap:2px; padding-bottom:14px; }
+.dots button { min-width:44px; height:44px; }
+.link { display:inline-flex; align-items:center; min-height:44px; }
+@media (max-width:767px) { .body,.row p,.letter p,.card h3 + p { font-weight:500; } }
+/* as tall as the longest of the three answers, so no empty hole and no jump */
+@media (min-width:381px) and (max-width:479px) { .say { min-height:18.8em; } }
+@media (min-width:480px) and (max-width:767px) { .say { min-height:12.2em; } }
+.page p { text-wrap:pretty; }
+@media (min-width:480px) and (max-width:767px) { .page .hero h1 { text-wrap:balance; } }
+/* small enough that "agencies still do wrong." stays on one line */
+@media (max-width:479px) { .page .onSky .stick .h2 { font-size:calc(.5rem + 6.2vw); } }

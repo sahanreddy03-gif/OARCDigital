@@ -8,37 +8,37 @@ type Logo = {
 };
 
 const MIXED_LOGOS: Logo[] = [
-  { name: "Kreta", src: "/brand-logos/recreated/kreta.svg" },
+  { name: "Kreta", src: "/brand-logos/recreated/kreta.svg", opticalScale: 1.5 },
   { name: "BrewDog", src: "/brand-logos/normalized/brewdog.png", opticalScale: 1.08 },
   { name: "32Red", src: "/brand-logos/normalized/32red.png", opticalScale: 1.06 },
   { name: "The Alchemist" },
   { name: "Palino", src: "/brand-logos/normalized/palino.png", opticalScale: 1.02 },
-  { name: "Cafe del Mar", src: "/brand-logos/recreated/cafe-del-mar.svg" },
+  { name: "Cafe del Mar", src: "/brand-logos/recreated/cafe-del-mar.svg", opticalScale: 1.5 },
   { name: "Betsson", src: "/brand-logos/normalized/betsson.png" },
   { name: "Dirty Martini", src: "/brand-logos/normalized/dirtymartini.png", opticalScale: 1.06 },
   { name: "Louisiana Mama" },
   { name: "Dishoom", src: "/brand-logos/normalized/dishoom.png" },
-  { name: "BetVictor", src: "/brand-logos/recreated/betvictor.svg" },
+  { name: "BetVictor", src: "/brand-logos/recreated/betvictor.svg", opticalScale: 1.5 },
   { name: "Festival Republic" },
   { name: "JA Resorts" },
   { name: "Kilimanjaro Live" },
   { name: "LEON" },
   { name: "eCabs" },
-  { name: "Premier Inn", src: "/brand-logos/recreated/premier-inn.svg" },
+  { name: "Premier Inn", src: "/brand-logos/recreated/premier-inn.svg", opticalScale: 1.5 },
   { name: "Malmaison", src: "/brand-logos/normalized/malmaison.png", opticalScale: 1.05 },
   { name: "LeoVegas" },
   { name: "Slug & Lettuce" },
   { name: "Nero", src: "/brand-logos/normalized/nero.png", opticalScale: 1.04 },
   { name: "TONI&GUY" },
-  { name: "The Hoxton", src: "/brand-logos/recreated/the-hoxton.svg" },
+  { name: "The Hoxton", src: "/brand-logos/recreated/the-hoxton.svg", opticalScale: 1.5 },
   { name: "Skyscanner", src: "/brand-logos/normalized/skyscanner.png" },
   { name: "Turtle Bay", src: "/brand-logos/normalized/turtlebay.png", opticalScale: 1.02 },
   { name: "SumUp" },
   { name: "Wahaca", src: "/brand-logos/normalized/wahaca.png", opticalScale: 1.02 },
-  { name: "tabby", src: "/brand-logos/recreated/tabby.svg" },
+  { name: "tabby", src: "/brand-logos/recreated/tabby.svg", opticalScale: 1.5 },
   { name: "Zizzi" },
   { name: "talabat", src: "/brand-logos/normalized/talabat.png" },
-  { name: "Unibet", src: "/brand-logos/recreated/unibet.svg" },
+  { name: "Unibet", src: "/brand-logos/recreated/unibet.svg", opticalScale: 1.5 },
   { name: "Wise", src: "/brand-logos/normalized/wise.png", opticalScale: 1.06 },
 ];
 
@@ -154,7 +154,6 @@ export default function TrustedBrandsSection() {
               display:flex;
               width:max-content;
               align-items:center;
-              gap:clamp(22px,3vw,46px);
               will-change:transform;
             }
             .brand-wall-track-forward{
@@ -168,6 +167,8 @@ export default function TrustedBrandsSection() {
               flex:0 0 clamp(190px,16vw,248px);
               width:clamp(190px,16vw,248px);
               height:clamp(66px,6vw,82px);
+              /* a margin, not a track gap: both halves are then equal and the loop never jumps */
+              margin-right:clamp(22px,3vw,46px);
               align-items:center;
               justify-content:center;
               padding:0 clamp(16px,1.5vw,22px);
@@ -212,13 +213,11 @@ export default function TrustedBrandsSection() {
               .brand-wall-viewport{
                 padding:10px 0;
               }
-              .brand-wall-track{
-                gap:16px;
-              }
               .brand-wall-logo{
                 flex-basis:174px;
                 width:174px;
                 height:60px;
+                margin-right:16px;
                 padding:0 14px;
               }
               .brand-wall-mark{

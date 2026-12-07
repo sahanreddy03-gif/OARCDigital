@@ -254,7 +254,7 @@ export default function SeoServicesContent() {
             {SCHEMA.offers.map((offer) => (
               <div key={offer.name} className="rounded-xl border p-6 bg-card flex flex-col" data-testid={`offer-${offer.name.toLowerCase().replace(/\s+/g, "-")}`}>
                 <h3 className="font-bold text-lg mb-1">{offer.name}</h3>
-                <p className="text-3xl font-bold text-orange-600 mb-1">€{offer.priceFrom}</p>
+                <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">per {offer.unitText?.toLowerCase() ?? "month"}</p>
                 <p className="text-sm text-muted-foreground flex-1">{offer.description}</p>
               </div>
@@ -443,10 +443,10 @@ export default function SeoServicesContent() {
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">SEO Pricing — Month-to-Month, No Lock-In</h2>
           <p className="text-foreground leading-relaxed mb-4">
-            OARC SEO retainers start at €1,800/month for the Foundation tier (technical audit, on-page optimisation, 2 articles/month, monthly report). The Growth tier at €3,200/month adds 4 articles/month, link-building up to 8 links/month, and a bi-weekly check-in. The Authority tier at €5,500/month is the full-stack deployment: 8 articles/month, full AEO layer, digital PR link-building, and a dedicated account lead who works exclusively on your domain.
+            OARC SEO retainers are custom-priced. They start with the Foundation tier (technical audit, on-page optimisation, 2 articles/month, monthly report). The Growth tier adds 4 articles/month, link-building up to 8 links/month, and a bi-weekly check-in. The Authority tier is the full-stack deployment: 8 articles/month, full AEO layer, digital PR link-building, and a dedicated account lead who works exclusively on your domain.
           </p>
           <p className="text-foreground leading-relaxed">
-            All tiers are month-to-month with 30 days notice to exit. There is no annual lock-in and no setup fee. The SEO Audit (€1,200, one-time) is available standalone for businesses that want the diagnostic before committing to a retainer. The audit deliverable can be taken in-house or handed to OARC to implement.
+            All tiers are month-to-month with 30 days notice to exit. There is no annual lock-in and no setup fee. The SEO Audit (one-time, custom-priced) is available standalone for businesses that want the diagnostic before committing to a retainer. The audit deliverable can be taken in-house or handed to OARC to implement.
           </p>
         </section>
 
@@ -463,7 +463,7 @@ export default function SeoServicesContent() {
         <section className="mb-12 p-6 rounded-xl bg-card border">
           <h2 className="text-xl font-bold mb-3">SEO Audit — the standalone starting point</h2>
           <p className="text-sm text-muted-foreground mb-3">
-            For Malta businesses that are not ready to commit to a retainer, the standalone SEO Audit (€1,200) maps every technical issue on the domain, produces a priority-ranked fix list, and benchmarks the organic keyword footprint against the two strongest Malta competitors in the category. The audit deliverable is a written document of 25–40 pages — not a generic checklist produced by a crawler. Every recommendation carries an effort estimate (days) and an expected impact rating (High / Medium / Low) so the client can triage without SEO expertise.
+            For Malta businesses that are not ready to commit to a retainer, the standalone SEO Audit maps every technical issue on the domain, produces a priority-ranked fix list, and benchmarks the organic keyword footprint against the two strongest Malta competitors in the category. The audit deliverable is a written document of 25–40 pages — not a generic checklist produced by a crawler. Every recommendation carries an effort estimate (days) and an expected impact rating (High / Medium / Low) so the client can triage without SEO expertise.
           </p>
           <p className="text-sm text-muted-foreground">
             The audit is completed within 7 working days of kickoff. A 45-minute debrief call is included to walk through the findings. There is no obligation to proceed with an OARC retainer — the audit findings are yours to implement with any team.

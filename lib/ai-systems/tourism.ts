@@ -27,7 +27,7 @@ export const tourism: AiSystemContent = {
     h1Highlight: "your tourism business.",
     sub: "AI agents trained on your business answer every guest, fill empty seats and build group quotes in minutes. When the wind turns, your skipper makes the call. The system tells every guest and rebooks them.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -354,7 +354,7 @@ export const tourism: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your tools and set the whole thing up. Nothing new for your team to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your business runs and where the bookings and hours go." },
+      { when: "Today", title: "A consultation call", body: "About how your business runs and where the bookings and hours go." },
       { when: "72 hours", title: "Your first system is live", body: "Every enquiry on WhatsApp, Instagram and your website answered, day and night." },
       { when: "Week 2", title: "Your trips connected", body: "Trips, prices, seats, crew and guest lists in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your trips, and the next job goes live." },
@@ -368,7 +368,7 @@ export const tourism: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that eats the most hours and we automate just that.", example: "Example: answer every WhatsApp and Instagram enquiry at night." },
       { title: "Plug into what you use", body: "Keep your booking system, WhatsApp and spreadsheets. We connect to them.", example: "Example: every guest from a booking site gets your meeting point and forms on WhatsApp." },
       { title: "The full system", body: "Everything on this page, built around your trips and your team, customised and looked after by us.", example: "Example: enquiries, bookings, weather days, groups and forms in one place." },
-      { title: "Not sure yet?", body: "Most operators aren’t. We look at your week and show you where the bookings and hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most operators aren’t. We look at your week and show you where the bookings and hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -377,7 +377,7 @@ export const tourism: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the guests answered, the seats filled and the hours it gives back on your own business first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own trips before you decide." },
@@ -446,7 +446,7 @@ export const tourism: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

@@ -27,7 +27,7 @@ export const hotels: AiSystemContent = {
     h1Highlight: "your hotel.",
     sub: "AI agents trained on your hotel answer every guest, day and night, and book them direct. The system drafts group quotes, gets arrivals ready and looks after your reviews. Rates, refunds and exceptions stay with your manager.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -355,7 +355,7 @@ export const hotels: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your systems and set the whole thing up. Nothing new for your team to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your hotel works and where bookings and hours slip away." },
+      { when: "Today", title: "A consultation call", body: "About how your hotel works and where bookings and hours slip away." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every enquiry on WhatsApp, email and your website answered, day and night." },
       { when: "Week 2", title: "Your systems connected", body: "Rooms, rates, bookings and guest messages in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your hotel, and the next job goes live." },
@@ -369,7 +369,7 @@ export const hotels: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs you most and we automate just that.", example: "Example: answer every WhatsApp and website enquiry at night." },
       { title: "Plug into what you use", body: "Keep your PMS, channel manager and booking engine. We connect to them.", example: "Example: direct bookings land in your PMS with the deposit noted." },
       { title: "The full system", body: "Everything on this page, built around your hotel, customised and looked after by us.", example: "Example: enquiries, groups, arrivals, reviews and the back office in one place." },
-      { title: "Not sure yet?", body: "Most hotels aren’t. We look at your week and show you where bookings and hours slip away.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most hotels aren’t. We look at your week and show you where bookings and hours slip away.", example: "Free consultation call." },
     ],
   },
 
@@ -378,7 +378,7 @@ export const hotels: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the guests answered, the bookings made direct and the hours it gives back in your own hotel first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own guests before you decide." },
@@ -447,7 +447,7 @@ export const hotels: AiSystemContent = {
     titleEm: "And the commission.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

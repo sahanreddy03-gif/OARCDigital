@@ -1,6 +1,7 @@
 import { NAP } from "@/lib/seo/nap";
 import { TWINS, localeHref, type Locale } from "@/lib/i18n/twins";
 import LanguageSwitch from "./LanguageSwitch";
+import f from "../Footer.module.css";
 
 const T = {
   it: {
@@ -35,7 +36,7 @@ const T = {
 
 const link = { color: "#fff", textDecoration: "none" } as const;
 const mute = { color: "rgba(255,255,255,.62)" } as const;
-const head = { ...mute, font: '600 12px/1.3 "Instrument Sans", system-ui, sans-serif', letterSpacing: ".08em", textTransform: "uppercase", margin: "0 0 14px" } as const;
+const head = { ...mute, font: '600 14px/1.3 "Instrument Sans", system-ui, sans-serif', letterSpacing: ".08em", textTransform: "uppercase", margin: "0 0 14px" } as const;
 
 /**
  * The footer of every translated page. It replaces the English site footer there, so the
@@ -48,7 +49,8 @@ export default function LangFooter({ locale, path }: { locale: Locale; path: str
     <footer
       lang={locale}
       data-testid="footer-lang"
-      style={{ background: "#0A0A0A", color: "#fff", padding: "64px 24px 40px", font: '400 16px/1.6 "Instrument Sans", "Inter Tight", system-ui, sans-serif' }}
+      className={f.room}
+      style={{ background: "#0A0A0A", color: "#fff", paddingTop: 64, paddingLeft: 24, paddingRight: 24, font: '400 16px/1.6 "Instrument Sans", "Inter Tight", system-ui, sans-serif' }}
     >
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "40px 64px", justifyContent: "space-between" }}>

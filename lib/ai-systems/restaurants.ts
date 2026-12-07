@@ -27,7 +27,7 @@ export const restaurants: AiSystemContent = {
     h1Highlight: "your restaurant.",
     sub: "AI agents trained on your restaurant answer every call and message, book every table and bring past guests back. The system takes direct orders, answers reviews and tracks your licence and VAT dates. Your team stays on the floor with the guests.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -354,7 +354,7 @@ export const restaurants: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your phone, messages and booking diary, and set the whole thing up. Nothing new for your staff to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your restaurant works and where tables and hours slip away." },
+      { when: "Today", title: "A consultation call", body: "About how your restaurant works and where tables and hours slip away." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every call and message answered and every table booked into your diary." },
       { when: "Week 2", title: "Your guest list connected", body: "Past bookings, regulars, notes and your menu in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your restaurant, and the next job goes live." },
@@ -368,7 +368,7 @@ export const restaurants: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs you most and we automate just that.", example: "Example: answer every call during service." },
       { title: "Plug into what you use", body: "Keep your booking system, your till and your WhatsApp number. We connect to them.", example: "Example: phone bookings land straight in your diary." },
       { title: "The full system", body: "Everything on this page, built around your restaurant, customised and looked after by us.", example: "Example: calls, bookings, guests, reviews and paperwork in one place." },
-      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the tables and hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the tables and hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -377,7 +377,7 @@ export const restaurants: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the calls answered, the tables filled and the guests coming back in your own restaurant first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own bookings before you decide." },
@@ -446,7 +446,7 @@ export const restaurants: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

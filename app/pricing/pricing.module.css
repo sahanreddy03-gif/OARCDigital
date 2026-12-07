@@ -163,3 +163,14 @@
 @keyframes rise { from { translate:0 46px; } to { translate:0 0; } }
 @media (prefers-reduced-motion:reduce) { .page *,.page *::after { transition:none; } }
 @media (min-width:640px) { .page .float { right:100px; } }
+/* phone reading */
+.page .quote h3,.page .more h2 { text-wrap:balance; }
+.feat p,.desc,.reason p { text-wrap:pretty; }
+/* On phones the round WhatsApp button of the whole site is already there, and this one sat hidden behind the chat button. */
+@media (max-width:639px) { .page .float { display:none; } .desc,.reason p,.head p,.card p,.feat p { font-weight:500; } }
+.page .quote p { text-wrap:balance; }
+.page .form .field { text-overflow:ellipsis; }
+.page .card p,.page li { text-wrap:pretty; }
+.page .sub { text-wrap:balance; }
+/* keeps "Explore specific services" on one line */
+@media (max-width:479px) { .page .more h2 { font-size:calc(.5rem + 6vw); } }

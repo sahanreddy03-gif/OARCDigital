@@ -257,7 +257,7 @@ export default function SocialMediaCostMalta() {
           {/* CTA */}
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Get a Quote for Your Business</h2>
-            <p className="text-white/90 mb-6">Free 30-minute strategy call. We'll show you exactly what we'd do and what it would cost — no pressure, no generic packages.</p>
+            <p className="text-white/90 mb-6">Free consultation call. We'll show you exactly what we'd do and what it would cost — no pressure, no generic packages.</p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href="https://wa.me/35679711799" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="secondary" className="font-bold">

@@ -154,7 +154,15 @@
 .sand .quotes > section { background:var(--ac); }
 .sand .quotes figure { background:var(--paper); }
 .page .prose { display:grid; gap:30px; }
-.page .text { display:grid; gap:1.35em; font-size:clamp(1.125rem,1.35vw,1.2rem); line-height:1.6; }
+/* the long read: one strong sentence, then short paragraphs, with a line between points */
+.page .text { display:grid; color:var(--ink); font-size:clamp(1.125rem,1.4vw,1.25rem); line-height:1.6; }
+.page .text > div { padding:clamp(32px,3.4vw,48px) 0; border-top:2px solid var(--ink); }
+.page .text > div:first-child { padding-top:clamp(24px,2vw,28px); }
+.page .text > div:last-child { padding-bottom:0; }
+.page .text p { max-width:36em; text-wrap:pretty; }
+.page .text p + p { margin-top:1.15em; }
+.page .text .point { font-size:clamp(1.5rem,2.3vw,2rem); line-height:1.18; letter-spacing:-.024em; font-weight:600; text-wrap:balance; }
+.page .text strong { font-weight:600; }
 .page .road { display:grid; gap:14px; }
 .page .phase { display:flex; flex-direction:column; gap:26px; height:100%; padding:clamp(26px,2.5vw,36px); border-radius:22px; background:var(--ink2); transition:transform .6s var(--ease); }
 .page .phase:hover { transform:translateY(-7px); }
@@ -206,8 +214,12 @@
   .page .spokes > a { grid-column:span 2; }
   .page .spokes > a:nth-child(n+7) { grid-column:span 3; }
   .page .road { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .page .prose { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:72px; }
-  .page .prose .h2 { position:sticky; top:48px; align-self:start; font-size:clamp(2.6rem,4.4vw,4rem); }
+  .page .prose { gap:56px; }
+  .page .prose .h2 { max-width:13em; }
+  .page .text > div { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); column-gap:72px; align-items:start; }
+  .page .text > div > p { grid-column:2; }
+  .page .text > div > .point { grid-column:1; grid-row:1 / span 9; }
+  .page .text .point + p { margin-top:0; }
 }
 @supports (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {

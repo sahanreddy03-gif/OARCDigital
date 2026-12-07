@@ -60,7 +60,7 @@ export default function AgentsTwin({ locale, t }: { locale: Locale; t: AgentsTex
       {locale === "mt" && <MalteseFonts />}
       <div className={a.nav}><MinimalNav theme="dark" showMobileTrigger /></div>
       <div lang={locale}>
-        <main className={`${s.page} ${s.super}`}>
+        <main className={`${s.page} ${s.super} ${a.read}`}>
           <section className={a.hero}>
             <video autoPlay loop muted playsInline preload="auto" poster={AI_AGENTS_HERO_POSTER} aria-hidden="true"><source src={AI_AGENTS_HERO_VIDEO} type="video/mp4" /></video>
             <div className={a.heroIn}>
@@ -137,7 +137,7 @@ export default function AgentsTwin({ locale, t }: { locale: Locale; t: AgentsTex
             </div>
           </section>
 
-          <section className={`${s.section} ${s.dark}`} data-testid="section-tom">
+          <section className={`${s.section} ${s.dark} ${a.night}`} data-testid="section-tom">
             <div className={s.wrap}>
               <div className={a.tom}>
                 <div>
@@ -218,7 +218,7 @@ export default function AgentsTwin({ locale, t }: { locale: Locale; t: AgentsTex
             </div>
           </section>
 
-          <section className={`${s.section} ${s.dark} ${s.end}`}>
+          <section className={`${s.section} ${s.dark} ${a.night} ${s.end}`}>
             <div className={s.wrap}>
               <h2 className={a.big}>{t.end.h2}</h2>
               <p className={s.lead}>{t.end.lead}</p>

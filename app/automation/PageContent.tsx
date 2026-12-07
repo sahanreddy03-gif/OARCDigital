@@ -244,7 +244,7 @@ export default function PageContent() {
         })}</script>
 </>
 
-      <MinimalNav theme="dark" />
+      <MinimalNav theme="dark" showMobileTrigger />
 
       <main className={`${s.page} ${s.sky}`}>
         

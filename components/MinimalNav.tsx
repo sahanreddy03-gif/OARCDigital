@@ -33,10 +33,11 @@ const menuTestId = (label: string) => `link-menu-${label.toLowerCase().replace(/
 
 export default function MinimalNav({
   theme = "dark",
-  showMobileTrigger = false,
+  showMobileTrigger: mobileTrigger,
   showLogo = true,
 }: {
   theme?: "dark" | "light";
+  /** Phones only: false hides the logo and menu there. On wide screens the menu always shows. */
   showMobileTrigger?: boolean;
   /** Top-left OARC logo linking home. Off only on pages that draw their own logo. */
   showLogo?: boolean;
@@ -82,12 +83,16 @@ export default function MinimalNav({
 
   const close = () => setOpen(false);
   const isLight = theme === "light";
+  const showMobileTrigger = mobileTrigger !== false;
+  /* Light pages that place this nav themselves start their text at the very top: keep a row free on phones. */
+  const needsRoom = isLight && mobileTrigger === undefined;
 
   return (
     <>
+      {needsRoom && <div aria-hidden="true" className={menu.room} />}
+
       {/* ── Logo — top-left, links home, scrolls away with page like the trigger.
-            Same phone rule as the trigger: pages that hide the trigger on phones
-            (e.g. /lp) leave no room at the top, so the logo is hidden there too. ── */}
+            Same phone rule as the trigger: hidden together, shown together. ── */}
       {showLogo && (
         <div
           className={`absolute top-0 left-0 z-50 ${showMobileTrigger ? "block" : "hidden md:block"}`}
@@ -136,22 +141,10 @@ export default function MinimalNav({
           aria-controls="oarc-menu-panel"
           aria-label="Open navigation menu"
           data-testid="button-menu-mark"
-          style={showMobileTrigger ? { width: 94 } : undefined}
-          className={`group relative flex h-10 items-center justify-center rounded-full transition-all duration-300 ${
-            showMobileTrigger ? `w-[68px] gap-1.5 border border-current/30 px-2.5 backdrop-blur-sm ${isLight ? "" : "bg-black/20"}` : "w-10"
-          } ${
-            isLight
-              ? `${showMobileTrigger ? "bg-white/80 text-zinc-900" : "text-zinc-600/50"} hover:text-zinc-900 hover:bg-black/5`
-              : `${showMobileTrigger ? "text-white" : "text-white/35"} hover:text-white hover:bg-white/8`
-          }`}
+          className={`${menu.mark} ${isLight ? menu.markLight : menu.markDark}`}
         >
-          {showMobileTrigger && (
-            <span style={{ font: "600 12px/1 var(--font-inter-tight), Inter, Arial, sans-serif", letterSpacing: ".06em" }}>MENU</span>
-          )}
-          <span aria-hidden className="flex flex-col items-end gap-[6px]">
-            <span className="block h-px w-[18px] bg-current transition-all duration-300 group-hover:w-5" />
-            <span className="block h-px w-[12px] bg-current transition-all duration-300 group-hover:w-5" />
-          </span>
+          <span>MENU</span>
+          <i aria-hidden="true" />
         </button>
       </div>
 

@@ -253,7 +253,7 @@ export default function Footer({ hideGetInTouch = false }: FooterProps) {
         </div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-12">
+      <div className={`relative max-w-7xl mx-auto px-6 md:px-12 pt-12 ${s.room}`}>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className={`flex items-center gap-3 ${s.logo}`}>
             <img 

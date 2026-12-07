@@ -101,7 +101,9 @@ export default function WhyOarc({ text }: { text: WhyOarcText }) {
           <path className={w.line} style={at(12)} pathLength={1} strokeLinecap="round" strokeLinejoin="round" d={`M553 ${HUB.y - 12} 566 ${HUB.y} 553 ${HUB.y + 12}`} />
           <g className={w.dots}>
             {paths.map((d, i) => (
-              <circle key={d} className={w.dot} r="6.5">
+              // Invisible until the browser starts the movement, or it would sit in the corner of the picture.
+              <circle key={d} className={w.dot} r="6.5" opacity="0">
+                <set attributeName="opacity" to="1" begin="0s" />
                 <animateMotion dur="2.8s" begin={`${-i * 0.47}s`} repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .4 1" path={d} />
               </circle>
             ))}

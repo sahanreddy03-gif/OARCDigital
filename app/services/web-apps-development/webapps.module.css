@@ -132,3 +132,15 @@
 }
 @keyframes approve { 0%,10% { transform:translateY(105%); } 18%,88% { transform:none; } 96%,100% { transform:translateY(105%); } }
 @keyframes fill { from { transform:scaleY(0); } to { transform:none; } }
+/* phone reading */
+.stack dd { text-wrap:pretty; }
+@media (max-width:767px) {
+  /* the line stops at the last number */
+  .steps { grid-template-rows:repeat(4,auto); }
+  .line { grid-row:1 / 4; bottom:-52px; }
+}
+@media (max-width:639px) {
+  .marks { grid-template-columns:minmax(0,1fr); gap:0; border-top:1.5px solid var(--line); }
+  .marks > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:16px; align-items:center; padding:16px 0; border-bottom:1.5px solid var(--line); }
+  .marks span { margin:0; font-size:1.0625rem; }
+}

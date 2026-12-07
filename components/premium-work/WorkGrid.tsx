@@ -44,7 +44,7 @@ export default function WorkGrid({ cards, groups }: { cards: WorkCard[]; groups:
                 )}
               </figure>
               <div className={s.copy}>
-                <strong>{card.brand}</strong>
+                <strong>{card.brand.replace(" · ", " · ")}</strong>
                 <h3>{card.headline}</h3>
                 <p>
                   <span>( {card.industry} )</span>

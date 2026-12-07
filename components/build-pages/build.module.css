@@ -88,3 +88,13 @@
   .ctaTwo { grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); }
 }
 @media (prefers-reduced-motion:reduce) { .page *, .page *::before, .page *::after { transition:none !important; animation:none !important; } }
+/* phone reading */
+.page p, .page li { letter-spacing:0; text-wrap:pretty; }
+.faqList h3, .related h2 { text-wrap:balance; }
+.visit a { min-height:44px; align-items:center; }
+@media (max-width:639px) {
+  .faqList p { padding-right:0; }
+  .plus { width:44px; height:44px; }
+  .plus::before, .plus::after { top:21px; left:14px; }
+}
+@media (max-width:479px) { .btns > a, .btns > button { width:100%; } }

@@ -658,7 +658,7 @@ export default function PageContent() {
             <div className="grid grid-cols-2 gap-6 mt-12">
               <div className="pdf-card bg-white/10 backdrop-blur border border-white/20 text-white">
                 <h3 className="text-lg font-bold mb-4 text-[#c4ff4d]">Schedule a Call</h3>
-                <p className="text-sm mb-3">Book a free 30-minute strategy session</p>
+                <p className="text-sm mb-3">Book a free consultation call</p>
                 <div className="text-[#00FF9C] font-bold">calendly.com/oarcdigital</div>
               </div>
 

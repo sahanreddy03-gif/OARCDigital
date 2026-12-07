@@ -30,7 +30,7 @@ const realEstateMt: AiSystemContent = {
     h1Highlight: "l-aġenzija tal-proprjetà tiegħek.",
     sub: "Aġenti tal-intelliġenza artifiċjali (AI) imħarrġin fuq l-aġenzija tiegħek iwieġbu, iċemplu u jsegwu kull lead. Is-sistema ssegwi kull kirja, issib sidien lesti jbigħu jew jikru u tagħmel il-karti. L-aġenti tiegħek juru d-djar u jagħlqu l-ftehimiet.",
     primaryCta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     note: "L-ewwel xahar b'xejn. Imwaqqfa u mmexxija mit-tim ta' OARC f'Malta.",
   },
 
@@ -337,7 +337,7 @@ const realEstateMt: AiSystemContent = {
     h2Em: "72 siegħa.",
     body: "Niġu, ngħaqqdu l-għodod tiegħek u nwaqqfu kollox aħna. L-aġenti tiegħek m'għandhom xejn ġdid x'jitgħallmu.",
     steps: [
-      { when: "Illum", title: "Telefonata ta' 20 minuta", body: "Dwar kif taħdem l-aġenzija tiegħek u fejn titlef ħin u negozju." },
+      { when: "Illum", title: "Telefonata ta' konsultazzjoni", body: "Dwar kif taħdem l-aġenzija tiegħek u fejn titlef ħin u negozju." },
       { when: "72 siegħa", title: "L-ewwel sistema tiegħek tkun qed taħdem", body: "Kull talba fuq il-WhatsApp u l-websajt tiegħek imwieġba, 24/7." },
       { when: "Ġimgħa 2", title: "Id-data kollha tiegħek magħquda", body: "Kirjiet, proprjetajiet, sidien u klijenti f'post wieħed." },
       { when: "Kull ġimgħa", title: "Tikber miegħek", body: "Titgħallem aktar, u tibda l-biċċa xogħol ta' wara." },
@@ -351,7 +351,7 @@ const realEstateMt: AiSystemContent = {
       { title: "Irranġa biċċa xogħol waħda", body: "Agħżel il-ħaġa li l-aktar qed tiswielek u nawtomatizzaw dik biss.", example: "Eżempju: tweġiba għal kull talba fuq WhatsApp billejl." },
       { title: "Qabbadha ma' dak li tuża", body: "Żomm is-CRM, il-portali u l-websajt tiegħek. Aħna nqabbduha magħhom.", example: "Eżempju: leads ġodda mill-portali jidħlu dritt fis-CRM tiegħek, diġà kkwalifikati." },
       { title: "Is-sistema sħiħa", body: "Dak kollu li hawn f'din il-paġna, mibni madwar l-aġenzija tiegħek, adattat għalik u meħud ħsiebu minna.", example: "Eżempju: talbiet, kirjiet, sidien, kera u rapporti f'post wieħed." },
-      { title: "Għadek m'intix ċert?", body: "Il-biċċa l-kbira tal-aġenziji mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed jintilfu l-flus.", example: "B'xejn. Tieħu 20 minuta." },
+      { title: "Għadek m'intix ċert?", body: "Il-biċċa l-kbira tal-aġenziji mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed jintilfu l-flus.", example: "Telefonata ta' konsultazzjoni b'xejn." },
     ],
   },
 
@@ -360,7 +360,7 @@ const realEstateMt: AiSystemContent = {
     title: "L-ewwel xahar tiegħek b'xejn.",
     body: "Inwaqqfuha fi 72 siegħa u nħaddmuha miegħek għal xahar. L-ewwel tara, fl-aġenzija tiegħek stess, il-leads, il-viewings u s-sigħat li tiffranka.",
     cta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     listLabel: "X'tieħu",
     items: [
       { strong: "L-ewwel xahar b'xejn.", rest: "Araha taħdem fuq il-leads tiegħek stess qabel tiddeċiedi." },
@@ -429,7 +429,7 @@ const realEstateMt: AiSystemContent = {
     titleEm: "Ħalli jsib aġent lest.",
     body: "Ħu l-ewwel xahar b'xejn tiegħek. Inwaqqfuha għalik fi 72 siegħa.",
     button: "Ħu x-xahar b'xejn tiegħek",
-    secondary: "Ibbukkja telefonata ta' 20 minuta",
+    secondary: "Ibbukkja telefonata ta' konsultazzjoni",
   },
 
   sources: [

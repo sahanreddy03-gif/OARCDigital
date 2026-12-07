@@ -14,3 +14,16 @@
 .start { margin-top:auto; display:flex; align-items:center; justify-content:space-between; min-height:62px; padding:0 26px; border-radius:999px; background:#f9ff84; color:#0a211f; font-size:1.15rem; font-weight:600; letter-spacing:-.01em; flex:none; transition:background .25s; }
 .start:hover { background:#fff; }
 .start svg { width:22px; height:22px; }
+
+/* The MENU button. Every page gets the same solid pill with its own backing, so it reads on any hero. */
+.mark { display:flex; align-items:center; justify-content:center; gap:9px; height:44px; padding:0 17px; border:1.5px solid; border-radius:999px; font:600 13px/1 var(--font-inter-tight),Inter,Arial,sans-serif; letter-spacing:.06em; backdrop-filter:blur(8px); transition:background-color .3s,color .3s,border-color .3s; }
+.mark i { display:block; width:18px; height:8px; border-top:2px solid; border-bottom:2px solid; border-color:currentColor; }
+.markDark { color:#fff; background-color:rgba(10,33,31,.72); border-color:rgba(255,255,255,.8); }
+.markLight { color:#0a211f; background-color:rgba(255,255,255,.92); border-color:#0a211f; }
+@media (hover:hover) {
+  .markDark:hover { background-color:#0a211f; border-color:#fff; }
+  .markLight:hover { background-color:#fff; }
+}
+.mark:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.room { height:48px; }
+@media (min-width:768px) { .room { display:none; } }

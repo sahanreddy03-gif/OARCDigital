@@ -5,10 +5,10 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Target, TrendingUp, BarChart3, Globe, DollarSign, Zap, Shield, Database, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
-import ScrollReveal from "@/components/ScrollReveal";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import RelatedServices from "@/components/RelatedServices";
 import MaltaContextBlock from "@/components/seo/MaltaContextBlock";
+import css from "./acquisition.module.css";
 
 const heroImage = "/images/services/smiling-business-owner-office.webp";
 
@@ -87,6 +87,7 @@ export default function CustomerAcquisition() {
 
   return (
     <Layout>
+      <div className={css.page}>
       {/* Structured data — ImageObject for hero */}
       <script
         type="application/ld+json"
@@ -105,43 +106,41 @@ export default function CustomerAcquisition() {
       />
 
       {/* HERO */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
+      <section className={`${css.hero} ${css.dark}`}>
+        <div className={css.heroPic}>
           <img
             src={heroImage}
             alt="Confident business professional reviewing customer acquisition data — full-funnel growth strategy for Malta businesses | OARC Digital"
             fetchPriority="high"
             width={1024}
             height={683}
-            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
         </div>
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 mb-6">
-            <TrendingUp className="w-4 h-4 text-[#c4ff4d]" />
-            <span className="text-white/80 text-sm font-medium uppercase tracking-wider">Customer Acquisition Malta</span>
+        <div className={css.heroCopy}>
+          <div className={css.tag}>
+            <TrendingUp aria-hidden="true" />
+            <span>Customer Acquisition Malta</span>
           </div>
           <h1
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
+            className={css.h1}
             data-testid="heading-customer-acquisition"
             data-speakable
           >
             Turn qualified leads into{" "}
-            <span className="italic text-[#c4ff4d]">paying clients — faster.</span>
+            <span className={css.hi}>paying clients — faster.</span>
           </h1>
-          <p className="text-xl text-white/85 mb-8 max-w-3xl mx-auto leading-relaxed" data-speakable>
+          <p className={css.lead} data-speakable>
             End-to-end customer acquisition engineering. We build the attribution model, run the channels, and report one number: cost-per-acquired-customer. Benchmarked weekly against your contribution margin.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className={css.ctas}>
             <Link href="/contact">
-              <Button size="lg" className="bg-[#c4ff4d] text-[#1a2e29] hover:bg-[#c4ff4d]/90 font-bold" data-testid="button-get-started">
+              <Button size="lg" className={`${css.btn} ${css.yellow}`} data-testid="button-get-started">
                 Get Acquisition Audit
-                <ArrowRight className="w-5 h-5 ml-2" />
+                <ArrowRight />
               </Button>
             </Link>
             <Link href="/services/lead-generation">
-              <Button size="lg" variant="outline" className="border-white text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" data-testid="button-view-lead-gen">
+              <Button size="lg" variant="outline" className={`${css.btn} ${css.outline}`} data-testid="button-view-lead-gen">
                 Need Leads First?
               </Button>
             </Link>
@@ -150,18 +149,18 @@ export default function CustomerAcquisition() {
       </section>
 
       {/* STATS */}
-      <section className="py-14 px-4 bg-[#f5f0e6] border-b border-[#1a2e29]/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <section className={css.stats}>
+        <div className={css.in}>
+          <div className={css.statGrid}>
             {[
               { value: "One", label: "KPI we optimise: cost-per-acquired-customer" },
               { value: "3-layer", label: "Attribution model: CAPI + first-party + incrementality" },
               { value: "€8k+", label: "Minimum monthly ad spend for Retainer" },
               { value: "Weekly", label: "CPA reporting against SOW target" },
             ].map((s, i) => (
-              <div key={i} className="p-6 bg-white rounded-xl border border-[#1a2e29]/10" data-testid={`stat-${i}`}>
-                <div className="text-3xl md:text-4xl font-bold text-[#23AACA] mb-2">{s.value}</div>
-                <div className="text-sm text-[#1a2e29]/60 leading-snug">{s.label}</div>
+              <div key={i} className={css.stat} data-testid={`stat-${i}`}>
+                <div className={css.num}>{s.value}</div>
+                <div className={css.label}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -169,29 +168,29 @@ export default function CustomerAcquisition() {
       </section>
 
       {/* WHAT CA MEANS */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-6xl mx-auto">
-          <ScrollReveal>
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              <div>
-                <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">The real definition</div>
-                <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29] mb-6">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div>
+            <div className={css.def}>
+              <div className={css.copy}>
+                <div className={css.tag}>The real definition</div>
+                <h2 className={css.h2}>
                   Customer acquisition, measured in CPA — not impressions
                 </h2>
-                <p className="text-lg text-[#1a2e29]/70 mb-5 leading-relaxed">
+                <p>
                   Most Malta SMEs we audit have the pieces — a Meta account, a Google account, a Mailchimp list, a HubSpot CRM — but the pieces do not talk to each other. CPA is unknowable because attribution is broken. Channel decisions are made on platform-reported numbers (which over-credit themselves) instead of first-party data (which does not).
                 </p>
-                <p className="text-lg text-[#1a2e29]/70 mb-5 leading-relaxed">
-                  Customer acquisition is run by the Performance marketing and Strategy teams at our <Link href="/" className="font-medium underline underline-offset-4 hover:text-orange-600" data-testid="link-home-context">full-service marketing agency in Malta</Link>.
+                <p>
+                  Customer acquisition is run by the Performance marketing and Strategy teams at our <Link href="/" data-testid="link-home-context">full-service marketing agency in Malta</Link>.
                 </p>
-                <p className="text-lg text-[#1a2e29]/70 mb-5 leading-relaxed">
+                <p>
                   The first month of any Acquisition Retainer is dedicated to fixing the attribution layer. Spending more before you can measure is how you waste two quarters and a significant budget.
                 </p>
-                <p className="text-lg text-[#1a2e29]/70 leading-relaxed">
+                <p>
                   Once attribution is honest, we run the channels, test the creative, and optimise the funnel — with a single weekly number: cost-per-acquired-customer versus the target agreed in your SOW.
                 </p>
               </div>
-              <div className="space-y-4">
+              <div className={css.facts}>
                 {[
                   { label: "Our primary KPI", value: "Cost-per-acquired-customer" },
                   { label: "How we measure it", value: "First-party data + server-side APIs + incrementality tests" },
@@ -200,98 +199,94 @@ export default function CustomerAcquisition() {
                   { label: "What we do NOT report as success", value: "Impressions, clicks, MQLs, or platform-claimed conversions alone" },
                   { label: "Creative included", value: "Yes — ad creative, copy, landing page reviews all included" },
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4 p-4 bg-white rounded-xl border border-[#1a2e29]/10">
-                    <CheckCircle2 className="w-5 h-5 text-[#23AACA] mt-0.5 flex-shrink-0" />
+                  <div key={i} className={css.fact}>
+                    <CheckCircle2 aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-[#1a2e29] text-sm">{item.label}</div>
-                      <div className="text-[#1a2e29]/60 text-sm mt-0.5">{item.value}</div>
+                      <div className={css.factLabel}>{item.label}</div>
+                      <div className={css.factValue}>{item.value}</div>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* CHANNELS */}
-      <section className="py-20 px-4 bg-zinc-950">
-        <div className="max-w-7xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-14">
-              <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">Channel strategy</div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+      <section className={`${css.sec} ${css.dark}`}>
+        <div className={css.in}>
+          <div>
+            <div className={`${css.head} ${css.split}`}>
+              <div className={css.tag}>Channel strategy</div>
+              <h2 className={css.h2}>
                 Channel-agnostic. Attribution-first.
               </h2>
-              <p className="text-lg text-white/60 max-w-2xl mx-auto">
+              <p className={css.lead}>
                 We do not chase channels because they are fashionable. Channel mix is determined by your ICP and the data from your Acquisition Audit.
               </p>
             </div>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          </div>
+          <div className={`${css.grid} ${css.four} ${css.rise}`}>
             {channels.map((ch, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="p-6 bg-zinc-900 rounded-xl border border-zinc-800 hover:border-[#23AACA] transition-colors h-full" data-testid={`channel-${i}`}>
-                  <div className="w-12 h-12 bg-[#23AACA]/15 rounded-xl flex items-center justify-center mb-5">
-                    <ch.icon className="w-6 h-6 text-[#23AACA]" />
+              <div key={i}>
+                <div className={css.card} data-testid={`channel-${i}`}>
+                  <div className={css.tile}>
+                    <ch.icon aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-3">{ch.title}</h3>
-                  <p className="text-white/60 text-sm leading-relaxed">{ch.desc}</p>
+                  <h3 className={css.h3}>{ch.title}</h3>
+                  <p>{ch.desc}</p>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ATTRIBUTION */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-5xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-14">
-              <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">Attribution engineering</div>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29] mb-4">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div>
+            <div className={`${css.head} ${css.split}`}>
+              <div className={css.tag}>Attribution engineering</div>
+              <h2 className={css.h2}>
                 The work that makes everything else honest
               </h2>
-              <p className="text-lg text-[#1a2e29]/60 max-w-2xl mx-auto">
+              <p className={css.lead}>
                 Post-iOS 14, post-cookie-deprecation, attribution is hard. We run a three-layer model so every channel decision is based on data you own, not data a platform reported about itself.
               </p>
             </div>
-          </ScrollReveal>
-          <div className="space-y-5">
+          </div>
+          <div className={`${css.grid} ${css.rise}`}>
             {attributionStack.map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="flex gap-6 items-start p-7 bg-white rounded-xl border border-[#1a2e29]/10" data-testid={`attribution-layer-${i}`}>
-                  <div className="w-20 flex-shrink-0">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#23AACA]">{item.layer}</div>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1a2e29] mb-2">{item.title}</h3>
-                    <p className="text-[#1a2e29]/60 leading-relaxed">{item.desc}</p>
-                  </div>
+              <div key={i}>
+                <div className={css.layer} data-testid={`attribution-layer-${i}`}>
+                  <div className={css.layerNo}>{item.layer}</div>
+                  <h3 className={css.h3}>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* PRICING */}
-      <section className="py-20 px-4 bg-zinc-950">
-        <div className="max-w-6xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-14">
-              <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">Transparent pricing</div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+      <section className={`${css.sec} ${css.dark}`}>
+        <div className={css.in}>
+          <div>
+            <div className={css.head}>
+              <div className={css.tag}>Transparent pricing</div>
+              <h2 className={css.h2}>
                 Three ways to engage
               </h2>
             </div>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-3 gap-6">
+          </div>
+          <div className={`${css.grid} ${css.tiers} ${css.rise}`}>
             {[
               {
                 name: "Acquisition Audit",
-                price: "€2,400",
+                price: "Custom quote",
                 target: "Two-week diagnostic",
                 desc: "Every channel, every tracker, every funnel step measured. 90-day execution roadmap delivered. No commitment required.",
                 items: ["Full channel audit", "Attribution gap analysis", "Funnel conversion review", "90-day roadmap with priorities"],
@@ -299,7 +294,7 @@ export default function CustomerAcquisition() {
               },
               {
                 name: "Acquisition Retainer",
-                price: "€4,900/mo",
+                price: "Custom quote",
                 target: "Ongoing multi-channel delivery",
                 desc: "Channel management, creative testing, attribution reporting, and bi-weekly strategy calls. Minimum €8k/month ad spend.",
                 items: ["Multi-channel campaign management", "Weekly CPA dashboard", "Creative testing (new variants weekly)", "Monthly strategy review"],
@@ -308,7 +303,7 @@ export default function CustomerAcquisition() {
               },
               {
                 name: "Growth Engine Build",
-                price: "€18,000",
+                price: "Custom quote",
                 target: "12-week build, then handed over",
                 desc: "Attribution stack, channel architecture, AI qualification agents, reporting dashboards — built and handed to your team.",
                 items: ["Attribution infrastructure build", "Channel architecture setup", "AI qualification agent", "Dashboards + team handover"],
@@ -317,24 +312,24 @@ export default function CustomerAcquisition() {
             ].map((tier, i) => (
               <div
                 key={i}
-                className={`p-8 rounded-xl border transition-all ${tier.featured ? "bg-[#23AACA] border-[#23AACA] shadow-xl" : "bg-zinc-900 border-zinc-800"}`}
+                className={tier.featured ? `${css.tier} ${css.tierOn}` : css.tier}
                 data-testid={`pricing-tier-${i}`}
               >
-                <div className={`text-sm font-semibold mb-1 ${tier.featured ? "text-white/70" : "text-[#23AACA]"}`}>{tier.name}</div>
-                <div className={`text-3xl font-bold mb-1 ${tier.featured ? "text-white" : "text-white"}`}>{tier.price}</div>
-                <div className={`text-sm mb-5 ${tier.featured ? "text-white/70" : "text-white/40"}`}>{tier.target}</div>
-                <p className={`text-sm mb-6 leading-relaxed ${tier.featured ? "text-white/80" : "text-white/60"}`}>{tier.desc}</p>
-                <ul className="space-y-3 mb-8">
+                <div className={css.tierName}>{tier.name}</div>
+                <div className={css.price}>{tier.price}</div>
+                <div className={css.target}>{tier.target}</div>
+                <p>{tier.desc}</p>
+                <ul className={css.ticks}>
                   {tier.items.map((item, j) => (
-                    <li key={j} className="flex gap-3 items-start">
-                      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${tier.featured ? "text-white" : "text-[#23AACA]"}`} />
-                      <span className={`text-sm ${tier.featured ? "text-white/90" : "text-white/70"}`}>{item}</span>
+                    <li key={j}>
+                      <CheckCircle2 aria-hidden="true" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
                 <Link href="/contact">
                   <Button
-                    className={`w-full font-bold ${tier.featured ? "bg-white text-[#23AACA] hover:bg-white/90" : "bg-[#23AACA] text-white hover:bg-[#23AACA]/90"}`}
+                    className={`${css.btn} ${tier.featured ? css.solid : css.white}`}
                     data-testid={`button-cta-${i}`}
                   >
                     {tier.cta}
@@ -347,18 +342,18 @@ export default function CustomerAcquisition() {
       </section>
 
       {/* WHO IT IS FOR */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-7xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-14">
-              <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">Who we serve</div>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29] mb-4">
+      <section className={`${css.sec} ${css.tint}`}>
+        <div className={css.in}>
+          <div>
+            <div className={css.head}>
+              <div className={css.tag}>Who we serve</div>
+              <h2 className={css.h2}>
                 Built for ambitious brands spending money{" "}
-                <span className="italic text-orange-500">they cannot fully account for yet</span>
+                <span className={css.hi}>they cannot fully account for yet</span>
               </h2>
             </div>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          </div>
+          <div className={`${css.grid} ${css.three} ${css.rise}`}>
             {[
               { title: "DTC and e-commerce brands", desc: "Meta + Google Shopping + TikTok with full ROAS tracking. From product launches to seasonal peaks — predictable CPA at scale." },
               { title: "B2B SaaS companies", desc: "LinkedIn paid + Google Search + outbound SDR. Optimised for demo bookings and MRR growth, not vanity MQL counts." },
@@ -367,10 +362,12 @@ export default function CustomerAcquisition() {
               { title: "Health and wellness brands", desc: "HIPAA-aware tracking, educational content strategy, local and regional targeting for healthcare businesses expanding across Malta and the EU." },
               { title: "Consumer apps and SaaS", desc: "App install campaigns, in-app event optimisation, cohort-based retention targeting. Scalable user acquisition with LTV-informed bidding." },
             ].map((item, i) => (
-              <div key={i} className="p-6 bg-white rounded-xl border border-[#1a2e29]/10 hover:border-[#23AACA] transition-colors" data-testid={`use-case-${i}`}>
-                <DollarSign className="w-5 h-5 text-[#23AACA] mb-4" />
-                <h3 className="text-lg font-bold text-[#1a2e29] mb-3">{item.title}</h3>
-                <p className="text-[#1a2e29]/60 text-sm leading-relaxed">{item.desc}</p>
+              <div key={i} className={css.card} data-testid={`use-case-${i}`}>
+                <div className={css.tile}>
+                  <DollarSign aria-hidden="true" />
+                </div>
+                <h3 className={css.h3}>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -378,24 +375,24 @@ export default function CustomerAcquisition() {
       </section>
 
       {/* INTERNAL LINK — ADJACENT SERVICES */}
-      <section className="py-16 px-4 bg-[#1a2e29]">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-white mb-4">Where customer acquisition fits in your growth stack</h2>
-            <p className="text-white/60">Customer acquisition is the conversion layer. It works best when paired with the right upstream and downstream services.</p>
+      <section className={`${css.sec} ${css.dark}`}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+            <h2 className={css.h2}>Where customer acquisition fits in your growth stack</h2>
+            <p className={css.lead}>Customer acquisition is the conversion layer. It works best when paired with the right upstream and downstream services.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className={`${css.grid} ${css.tiers} ${css.rise}`}>
             {[
               { title: "Need qualified meetings first?", desc: "Lead generation delivers qualified meetings into your closer's calendar — the upstream input to customer acquisition.", href: "/services/lead-generation", cta: "See Lead Generation" },
               { title: "Want to automate post-acquisition?", desc: "Revenue automation turns acquired customers into recurring revenue through lifecycle automation and AI-driven upsell sequences.", href: "/services/revenue-automation", cta: "See Revenue Automation" },
               { title: "Need a broader growth system?", desc: "Our Solutions pillar shows how acquisition, automation, and creative work together as a single growth engine.", href: "/solutions", cta: "See Solutions" },
             ].map((link, i) => (
-              <Link key={i} href={link.href}>
-                <div className="p-6 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all cursor-pointer" data-testid={`adjacent-service-${i}`}>
-                  <h3 className="text-white font-bold mb-2">{link.title}</h3>
-                  <p className="text-white/50 text-sm mb-4 leading-relaxed">{link.desc}</p>
-                  <div className="flex items-center gap-2 text-[#c4ff4d] text-sm font-semibold">
-                    {link.cta} <ArrowRight className="w-4 h-4" />
+              <Link key={i} href={link.href} className={css.next}>
+                <div className={css.card} data-testid={`adjacent-service-${i}`}>
+                  <h3 className={css.h3}>{link.title}</h3>
+                  <p>{link.desc}</p>
+                  <div className={css.go}>
+                    {link.cta} <ArrowRight aria-hidden="true" />
                   </div>
                 </div>
               </Link>
@@ -405,20 +402,20 @@ export default function CustomerAcquisition() {
       </section>
 
       {/* HOW CUSTOMER ACQUISITION FAILS */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-5xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-12">
-              <div className="text-sm uppercase tracking-wider text-orange-500 mb-3">The most common mistakes</div>
-              <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29] mb-4">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div>
+            <div className={`${css.head} ${css.split}`}>
+              <div className={css.tag}>The most common mistakes</div>
+              <h2 className={css.h2}>
                 Why customer acquisition programmes fail
               </h2>
-              <p className="text-lg text-[#1a2e29]/60 max-w-2xl mx-auto">
+              <p className={css.lead}>
                 Most Malta SMEs we audit are spending money on the right channels — but making one of these five structural errors that make their CPA unknowable and their channel decisions guesswork.
               </p>
             </div>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          </div>
+          <div className={`${css.grid} ${css.three} ${css.rise}`}>
             {[
               {
                 num: "01",
@@ -451,13 +448,13 @@ export default function CustomerAcquisition() {
                 desc: "Optimising CPA without modelling LTV leads to acquiring customers who churn. The right acquisition target is not the lowest CPA — it is the lowest CPA for a cohort with acceptable 12-month LTV.",
               },
             ].map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.05}>
-                <div className="p-6 bg-white rounded-xl border border-[#1a2e29]/10 h-full" data-testid={`failure-mode-${i}`}>
-                  <div className="text-2xl font-bold text-orange-500/30 mb-3">{item.num}</div>
-                  <h3 className="text-base font-bold text-[#1a2e29] mb-2">{item.title}</h3>
-                  <p className="text-sm text-[#1a2e29]/60 leading-relaxed">{item.desc}</p>
+              <div key={i}>
+                <div className={css.card} data-testid={`failure-mode-${i}`}>
+                  <div className={css.tile}>{item.num}</div>
+                  <h3 className={css.h3}>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
@@ -467,36 +464,45 @@ export default function CustomerAcquisition() {
       <MaltaContextBlock slug="customer-acquisition" />
 
       {/* FAQ */}
+      <div className={css.faq}>
       <FAQSection
         faqs={customerAcquisitionFAQs}
         title="Customer acquisition questions, answered directly"
         subtitle="What Malta and EU businesses need to know before engaging a performance marketing partner"
         schemaId="faq-customer-acquisition"
       />
+      </div>
 
       {/* FINAL CTA */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29] mb-6">
+      <section className={css.end}>
+        <div className={css.in}>
+          <div className={`${css.panel} ${css.dark}`}>
+          <h2 className={css.h2}>
             Start with the audit.{" "}
-            <span className="text-[#23AACA] italic">Know your CPA in two weeks.</span>
+            <span className={css.hi}>Know your CPA in two weeks.</span>
           </h2>
-          <p className="text-lg text-[#1a2e29]/60 mb-6">
+          <div>
+          <p>
             The Acquisition Audit maps every channel, every tracker, and every funnel step — and delivers a 90-day roadmap with clear priorities and spend recommendations. No commitment required beyond the audit itself.
           </p>
-          <p className="text-base text-[#1a2e29]/50 mb-8 max-w-xl mx-auto">
+          <p>
             Used by Malta-based SaaS companies, professional services firms, and DTC brands to understand where their acquisition money is actually going before scaling spend.
           </p>
           <Link href="/contact">
-            <Button size="lg" className="bg-[#1a2e29] text-white hover:bg-[#1a2e29]/90 font-bold text-lg px-10" data-testid="button-final-cta">
+            <Button size="lg" className={`${css.btn} ${css.yellow}`} data-testid="button-final-cta">
               Book Acquisition Audit
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <ArrowRight />
             </Button>
           </Link>
+          </div>
+          </div>
         </div>
       </section>
 
-      <RelatedServices slug="/services/customer-acquisition" />
+      <div className={css.related}>
+        <RelatedServices slug="/services/customer-acquisition" />
+      </div>
+      </div>
     </Layout>
   );
 }

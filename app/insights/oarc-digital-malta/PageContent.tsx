@@ -676,7 +676,7 @@ export default function PageContent() {
               a suggestion of who to call instead.
             </p>
             <Link className="oi-btn oi-btn-accent oi-btn-block" href="/contact">
-              Book a 20-minute call →
+              Book a consultation call →
             </Link>
           </aside>
         </div>
@@ -725,7 +725,7 @@ export default function PageContent() {
             Tell us the number. <em>We&apos;ll tell you if we can move it.</em>
           </h2>
           <p className="oi-body oi-body-ink">
-            One call, twenty minutes, no deck. You leave with a read on what is actually broken and whether we are the
+            One consultation call, no deck. You leave with a read on what is actually broken and whether we are the
             right people to fix it. If we are not, we say so and point you at someone who is.
           </p>
           <div className="oi-hero-cta">

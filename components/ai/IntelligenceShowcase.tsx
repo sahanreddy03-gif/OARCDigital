@@ -360,7 +360,7 @@ export default function IntelligenceShowcase() {
             className="text-white/30 text-xs tracking-wide"
             style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
           >
-            30 min · we map your first employee · no obligation
+            Consultation call · we map your first employee · no obligation
           </span>
         </div>
       </div>

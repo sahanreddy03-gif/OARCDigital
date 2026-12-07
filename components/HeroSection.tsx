@@ -201,7 +201,7 @@ function SnowfallEffect() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-20 motion-reduce:hidden hidden md:block"
+      className="absolute inset-0 pointer-events-none z-0 motion-reduce:hidden hidden md:block"
       style={{ opacity: 0.9 }}
     />
   );
@@ -246,7 +246,7 @@ const CompactMobileGlassCard = ({
     >
       <span
         className={`${instrumentSerif.className} italic leading-none text-white`}
-        style={{ fontSize: "clamp(1.05rem, 4.8vw, 1.3rem)", letterSpacing: "-0.025em" }}
+        style={{ fontSize: "clamp(1.2rem, 5.4vw, 1.75rem)", letterSpacing: "-0.01em" }}
       >
         {label}
       </span>
@@ -473,10 +473,10 @@ export default function HeroSection() {
               </span>
               <span
                 className={`${instrumentSerif.className} mt-1 block whitespace-nowrap italic tracking-[-0.045em] leading-[1.08]`}
-                style={{ fontSize: "clamp(1.05rem, 4.65vw, 1.2rem)" }}
+                style={{ fontSize: "clamp(0.875rem, 4.4vw, 1.5rem)", letterSpacing: "-0.012em", wordSpacing: "0.1em" }}
               >
                 One AI-native team for{" "}
-                <span className={`${interTight.className} text-[#F9FF84] font-semibold not-italic`}>
+                <span className={`${interTight.className} text-[#F9FF84] font-semibold not-italic`} style={{ letterSpacing: "-0.03em", wordSpacing: "0.08em" }}>
                   creative, growth &amp; automation
                 </span>
               </span>
@@ -512,14 +512,14 @@ export default function HeroSection() {
 
           <p
             className="shrink-0 mt-2 px-3 text-center leading-none whitespace-nowrap tracking-[-0.018em]"
-            style={{ fontSize: "clamp(0.76rem, 3.35vw, 1.08rem)" }}
+            style={{ fontSize: "clamp(1rem, 4.7vw, 1.45rem)" }}
             data-testid="text-hero-inhouse-line"
             data-speakable
           >
             <span className={`${interTight.className} text-[#F9FF84] font-semibold not-italic`}>
               In-house
             </span>{" "}
-            <span className={`${instrumentSerif.className} italic text-white`}>
+            <span className={`${instrumentSerif.className} italic text-white`} style={{ wordSpacing: "0.1em" }}>
               Studio, Sales &amp; Tech
             </span>{" "}
             <span className={`${interTight.className} text-white font-semibold`}>
@@ -593,7 +593,7 @@ export default function HeroSection() {
 
                   <p
                     className="max-w-2xl leading-snug mb-4 font-normal tracking-[0.08em] text-[clamp(0.9rem,1.5vw,1.2rem)]"
-                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
+                    style={{ color: "#fff", fontWeight: 600 }}
                     data-testid="text-value-proposition"
                     data-speakable
                   >
@@ -603,11 +603,11 @@ export default function HeroSection() {
                     className="max-w-2xl leading-tight mb-7 lg:mb-9 text-[clamp(1.2rem,2.2vw,1.8rem)]"
                     data-testid="text-result-line"
                   >
-                    <span className="text-white/70 font-light">=</span>{" "}
+                    <span className="text-white">=</span>{" "}
                     <span className="text-white font-bold italic">Less Waste</span>
-                    <span className="text-white/50 font-light"> + </span>
+                    <span className="text-white"> + </span>
                     <span className="text-white font-semibold">More Reach</span>
-                    <span className="text-white/50 font-light"> + </span>
+                    <span className="text-white"> + </span>
                     <span className="text-white font-bold tracking-wide">More Sales</span>
                   </p>
 

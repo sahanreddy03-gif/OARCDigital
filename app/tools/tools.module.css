@@ -152,3 +152,21 @@
 @media (prefers-reduced-motion:reduce) { .flow, .cortex, .feat, .tool { transition:none; } .flow:hover, .cortex:hover, .feat:hover { transform:none; } }
 @keyframes drift { from { transform:scale(1); } to { transform:scale(1.08); } }
 @keyframes fill { from { transform:scaleX(0); } to { transform:none; } }
+/* phone reading */
+.page p, .page li, .chips, .page .catTag { letter-spacing:0; }
+.page p { text-wrap:pretty; }
+/* the names of the tools read as a sentence: commas between them, the last two stay together */
+.chips { display:block; text-wrap:pretty; }
+.chips span:not(:last-child)::after { content:", "; }
+.chips span:nth-last-child(2)::after { content:", a0"; }
+@media (max-width:639px) {
+  .page .hero h1 { text-wrap:balance; }
+  .filter .wrap { padding-right:0; }
+  .filter .wrap > div { padding-right:18px; }
+  .tiers { gap:24px; }
+  /* the link icon sits in the corner, so the words get the whole width and none are cut */
+  .tool { position:relative; align-items:flex-start; padding:20px 0; }
+  .tool p { display:block; overflow:visible; line-height:1.45; }
+  .tool .out { position:absolute; top:24px; right:2px; }
+  .tool .nameRow { padding-right:36px; }
+}

@@ -2,23 +2,23 @@
 .why { --ink:#0a211f; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); color:var(--ink); background:#c0e2ff; font-family:var(--font-inter-tight),Inter,Arial,sans-serif; }
 
 .text { padding:clamp(56px,5.4vw,88px) clamp(24px,4.6vw,76px) clamp(52px,5vw,80px) max(24px,calc((100vw - 1320px)/2)); display:flex; flex-direction:column; justify-content:center; }
-.text h2 { font-family:inherit; font-size:clamp(2.7rem,4.6vw,4.5rem); line-height:1; letter-spacing:-.045em; font-weight:400; }
-.text h2 em { font-family:var(--font-instrument-serif),Georgia,serif; font-style:italic; letter-spacing:-.02em; }
-.intro { margin-top:18px; max-width:34em; font-size:clamp(1.02rem,1.15vw,1.14rem); line-height:1.45; text-wrap:pretty; }
+.text h2 { font-family:inherit; font-size:clamp(2.7rem,4.6vw,4.5rem); line-height:1; letter-spacing:-.025em; font-weight:500; }
+.text h2 em { font-family:var(--font-instrument-serif),Georgia,serif; font-style:italic; font-weight:400; letter-spacing:-.02em; }
+.intro { margin-top:18px; max-width:34em; font-size:clamp(1.0625rem,1.2vw,1.18rem); line-height:1.45; text-wrap:pretty; }
 
 .rows { margin-top:clamp(24px,2.4vw,36px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(20px,2.4vw,40px); }
 .rows li { position:relative; padding:18px 0 20px; }
-.rows li::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:rgba(10,33,31,.34); transform-origin:left; }
-.rows h3 { display:flex; align-items:center; gap:12px; font-family:inherit; font-size:clamp(1.18rem,1.5vw,1.45rem); line-height:1.15; letter-spacing:-.025em; font-weight:500; }
+.rows li::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:rgba(10,33,31,.5); transform-origin:left; }
+.rows h3 { display:flex; align-items:center; gap:12px; font-family:inherit; font-size:clamp(1.18rem,1.5vw,1.45rem); line-height:1.15; letter-spacing:-.012em; font-weight:600; }
 .rows svg { flex:none; width:34px; height:16px; overflow:visible; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
 .rows li:hover svg { transform:translateX(7px); }
-.rows p { margin-top:7px; font-size:.97rem; line-height:1.42; color:rgba(10,33,31,.78); text-wrap:pretty; }
+.rows p { margin-top:7px; font-size:1.0625rem; line-height:1.42; color:var(--ink); text-wrap:pretty; }
 
-.foot { margin-top:clamp(18px,2vw,28px); display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; font-size:.95rem; }
+.foot { margin-top:clamp(18px,2vw,28px); display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; font-size:1.0625rem; }
 .btn { display:inline-flex; align-items:center; min-height:50px; padding:0 26px; border-radius:999px; background:var(--ink); color:#fff; font-weight:600; transition:background .25s; }
 .btn:hover { background:#1f4340; }
-.foot a:not(.btn) { text-decoration:underline; text-decoration-color:rgba(10,33,31,.35); text-underline-offset:5px; }
-.foot a:not(.btn):hover { text-decoration-color:var(--ink); }
+.foot a:not(.btn) { color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--ink); text-underline-offset:5px; }
+.foot a:not(.btn):hover { text-decoration-thickness:2px; }
 
 /* the moving picture */
 .art { background:#ffafed; display:grid; place-items:center; overflow:hidden; min-height:100%; }
@@ -34,8 +34,7 @@
 .art .you text { font-size:27px; font-weight:600; text-anchor:middle; }
 @keyframes ring { from { transform:scale(1); opacity:.6; } 70%,to { transform:scale(1.34); opacity:0; } }
 
-/* everything arrives once, when the section comes on screen */
-.why[data-wait] :is(.text h2,.intro,.rows li,.foot) { opacity:0; transform:translateY(26px); }
+/* the lines and the picture arrive once, when the section comes on screen; the words are always there */
 .why[data-wait] .rows li::before { transform:scaleX(0); }
 .why[data-wait] .rows path { stroke-dashoffset:1; }
 .why[data-wait] .pill { opacity:0; transform:translateX(-90px); }
@@ -43,12 +42,8 @@
 .why[data-wait] :is(.disc,.you) { transform:scale(0); }
 .why[data-wait] .dots { opacity:0; }
 
-.text h2,.intro,.foot { transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1); }
-.intro { transition-delay:.1s; }
-.rows li { transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1); transition-delay:calc(.25s + var(--i)*.13s); }
 .rows li::before { transition:transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:calc(.3s + var(--i)*.13s); }
 .rows path { stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset .6s ease-out; transition-delay:calc(.5s + var(--i)*.13s); }
-.foot { transition-delay:.85s; }
 .pill { transition:opacity .5s,transform .8s cubic-bezier(.2,.9,.2,1); transition-delay:calc(.15s + var(--i)*.1s); }
 .line { stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset .75s cubic-bezier(.5,0,.2,1); transition-delay:calc(.75s + var(--i)*.1s); }
 .disc,.you { transform-box:fill-box; transform-origin:center; transition:transform .65s cubic-bezier(.3,1.5,.5,1); transition-delay:1.35s; }
@@ -65,6 +60,9 @@
   .rows li { padding:15px 0 16px; }
   .rows h3 { font-size:1.28rem; }
   .btn { width:100%; justify-content:center; }
+  /* the picture is half size on a phone: bigger words in the same pills */
+  .art text { font-size:32px; }
+  .art .you text { font-size:34px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .why * { transition:none !important; animation:none !important; }

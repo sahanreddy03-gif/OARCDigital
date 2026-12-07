@@ -99,7 +99,7 @@ export default function Page() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link className="rounded-full bg-orange-600 px-6 py-3 font-semibold text-white" href="/contact">
-            Book a 20-minute call
+            Book a consultation call
           </Link>
           <Link className="rounded-full border px-6 py-3 font-semibold" href="/services/video-production">
             Video production in Malta

@@ -248,7 +248,7 @@ const pricingData = {
     },
     { 
       name: "GROWTH", 
-      desc: "Full AI workforce replacing 3-5 staff for sales, support & operations.", 
+      desc: "Full AI workforce for sales, support & operations, working beside your team.", 
       sub: "Most Popular",
       guarantee: "Beat your current cost per lead or free",
       bonuses: [

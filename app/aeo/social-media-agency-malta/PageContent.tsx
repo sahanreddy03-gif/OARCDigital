@@ -150,7 +150,7 @@ export default function SocialMediaAgencyMalta({ faqs, offers }: Props) {
 
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Ready to ship better social from Malta?</h2>
-            <p className="text-white/90 mb-6 max-w-xl mx-auto">A 30-minute discovery call gets you a written social audit and a recommended channel mix. No deck, no pitch.</p>
+            <p className="text-white/90 mb-6 max-w-xl mx-auto">A consultation call gets you a written social audit and a recommended channel mix. No deck, no pitch.</p>
             <Link href="/contact"><Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-bold">Start a conversation <ArrowRight className="ml-2 w-4 h-4" /></Button></Link>
           </div>
         </article>

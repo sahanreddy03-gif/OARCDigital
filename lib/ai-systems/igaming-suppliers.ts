@@ -27,7 +27,7 @@ export const igamingSuppliers: AiSystemContent = {
     h1Highlight: "your B2B gaming company.",
     sub: "AI agents trained on your company answer operators, sort integration tickets and follow up trade-show leads. The system fills RFPs and questionnaires and watches every certificate and contract date. It only says what your team has approved.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -352,7 +352,7 @@ export const igamingSuppliers: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your inbox, ticket desk and documents, and set the whole thing up. Nothing new for your team to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your company works and where deals and hours leak." },
+      { when: "Today", title: "A consultation call", body: "About how your company works and where deals and hours leak." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every operator enquiry and integration ticket answered from your own docs, day and night." },
       { when: "Week 2", title: "Your files connected", body: "RFP answers, certificates, contracts and invoices in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your products, and the next job goes live." },
@@ -366,7 +366,7 @@ export const igamingSuppliers: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that eats the most hours and we automate just that.", example: "Example: answer every integration ticket at night." },
       { title: "Plug into what you use", body: "Keep your CRM, ticket desk and back office. We connect to them.", example: "Example: each month’s game data becomes operator invoices in your accounts software." },
       { title: "The full system", body: "Everything on this page, built around your company, customised and looked after by us.", example: "Example: RFPs, tickets, certificates, contracts and invoices in one place." },
-      { title: "Not sure yet?", body: "Most suppliers aren’t. We look at your week and show you where the hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most suppliers aren’t. We look at your week and show you where the hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -375,7 +375,7 @@ export const igamingSuppliers: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the tickets sorted, the RFPs drafted and the dates caught on your own company first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own operators and tickets before you decide." },
@@ -445,7 +445,7 @@ export const igamingSuppliers: AiSystemContent = {
     titleEm: "Be the first to answer.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

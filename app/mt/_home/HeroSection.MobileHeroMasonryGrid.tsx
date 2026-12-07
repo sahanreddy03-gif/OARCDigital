@@ -6,7 +6,7 @@
  * Three-column vertically-scrolling image grid — Superside-style.
  * Rules:
  *  • Zero rotation on every card — flat rectangles only
- *  • Full-bleed images; tiny service label at bottom-left
+ *  • Full-bleed images; service label at bottom-left, 14px or more
  *  • RAF-driven, GPU transform only (translateY)
  *  • Columns scroll UP, each at a different pace (parallax rhythm)
  *  • Seamless loop: 6 items doubled → 12 per column
@@ -62,7 +62,7 @@ const COL_2: Item[] = [
   { src: "/hero-cards/invention/hospitality-360.jpg",         label: "Hospitality 360" },
 ];
 
-// Scroll speeds in px per RAF frame (60 fps → px/s = speed × 60)
+// Scroll speeds in px per 1/60 s (px/s = speed × 60), the same on 60 Hz and 120 Hz phones
 // Different speeds create a natural parallax between columns.
 const SPEEDS = [1.0, 0.85, 0.92] as const;
 const GAP_PX = 4; // gap between cards within a column
@@ -91,12 +91,12 @@ function Card({ src, label }: Item) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 45%, transparent 100%)",
+            "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.66) 30%, rgba(0,0,0,0.08) 62%, transparent 100%)",
         }}
       />
       <span
-        className="absolute bottom-2 left-2 text-white font-bold leading-tight tracking-widest uppercase"
-        style={{ fontSize: 9.5, letterSpacing: "0.12em", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
+        className="absolute bottom-2 left-2 text-white font-bold leading-tight"
+        style={{ right: 8, overflowWrap: "anywhere", fontSize: "clamp(14px, 3.6vw, 17px)", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
       >
         {label}
       </span>
@@ -118,22 +118,26 @@ export default function MobileHeroMasonryGrid() {
   useEffect(() => {
     const refs = [col0Ref.current, col1Ref.current, col2Ref.current];
     if (refs.some(r => !r)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const pos    = [0, 0, 0];
     const halfH  = [0, 0, 0];
     let started  = false;
+    let last     = 0;
 
     const readHeights = () => {
       refs.forEach((el, i) => {
-        if (el) halfH[i] = el.scrollHeight / 2;
+        if (el) halfH[i] = (el.scrollHeight + GAP_PX) / 2;
       });
       return halfH.every(h => h > 0);
     };
 
-    const frame = () => {
+    const frame = (now: number) => {
+      const step = last ? Math.min(now - last, 50) * 0.06 : 0;
+      last = now;
       refs.forEach((el, i) => {
         if (!el || halfH[i] <= 0) return;
-        pos[i] = (pos[i] + SPEEDS[i]) % halfH[i];
+        pos[i] = (pos[i] + SPEEDS[i] * step) % halfH[i];
         // Translate upward — content scrolls UP, new cards appear from bottom
         el.style.transform = `translateY(-${pos[i]}px)`;
       });
@@ -144,7 +148,7 @@ export default function MobileHeroMasonryGrid() {
       if (started) return;
       if (!readHeights()) return;
       started = true;
-      frame();
+      rafRef.current = requestAnimationFrame(frame);
     };
 
     requestAnimationFrame(start);

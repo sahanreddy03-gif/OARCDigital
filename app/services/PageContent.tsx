@@ -12,7 +12,7 @@ import RelatedServices from '@/components/RelatedServices';
 import s from './services.module.css';
 const heroImg = "/images/optimized/team-group-photo.webp";
 const creativeImg = "/attached_assets/837b9d2d4233bb346c214826035215a37160c085-3840x1432_1763049729526.avif";
-const automationImg = "/attached_assets/pexels-mikael-blomkvist-6476783_(1)_1765732245944.jpg";
+const automationImg = "/images/services/business-team-celebrating.webp";
 const aiImg = "/attached_assets/stock_images/artificial_intellige_3ed7faa2.jpg";
 const developmentImg = "/attached_assets/pexels-googledeepmind-18069696_1765744113899.jpg";
 
@@ -67,7 +67,8 @@ function AnimatedCounterInline({ value, suffix = '' }: { value: number; suffix?:
   return <span>{value}{suffix}</span>;
 }
 
-export default function PageContent() {
+/** children = the client quotes: shown after everything else, above the footer. */
+export default function PageContent({ children }: { children?: React.ReactNode }) {
   const categories = getAllCategories();
   const validCategoryIds = categories.map(c => c.id);
   
@@ -364,6 +365,7 @@ export default function PageContent() {
                 <img 
                   src={categoryImages[activeCategory] || creativeImg}
                   alt={activeCategoryData.title}
+                  className={activeCategory === 'growthAutomation' ? s.faces : undefined}
                 />
                 <div className={s.featureCopy}>
                   <div>
@@ -491,6 +493,7 @@ export default function PageContent() {
       <div className={s.related}>
         <RelatedServices slug="/services" />
       </div>
+      {children}
     </Layout>
   );
 }

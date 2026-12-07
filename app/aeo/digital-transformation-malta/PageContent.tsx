@@ -42,7 +42,7 @@ export default function DigitalTransformationMalta({ faqs, offers }: Props) {
               <span className="text-white">Digital Transformation Malta</span>
             </div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-              <span className="text-orange-400 text-xs font-semibold uppercase tracking-wider">90-Day Pilot from €1,500</span>
+              <span className="text-orange-400 text-xs font-semibold uppercase tracking-wider">90-Day Pilot, Custom Price</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">Digital transformation Malta — cut busywork with AI and workflows</h1>
             <p className="text-xl text-zinc-300 leading-relaxed mb-8">
@@ -149,7 +149,7 @@ export default function DigitalTransformationMalta({ faqs, offers }: Props) {
               {offers.map((offer) => (
                 <div key={offer.name} className="rounded-xl border p-6 bg-card flex flex-col">
                   <h3 className="font-bold text-lg mb-1">{offer.name}</h3>
-                  <p className="text-3xl font-bold text-orange-600 mb-1">€{offer.priceFrom.toLocaleString()}</p>
+                  <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">{offer.unitText === 'ONE TIME' ? 'fixed scope' : 'per month'}</p>
                   <p className="text-sm text-muted-foreground flex-1">{offer.description}</p>
                 </div>
@@ -199,7 +199,7 @@ export default function DigitalTransformationMalta({ faqs, offers }: Props) {
 
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Pick One Workflow. Ship in 30 Days.</h2>
-            <p className="text-white/90 mb-6 max-w-xl mx-auto">A 30-minute call to identify the highest-ROI workflow in your Malta business — and a fixed-scope 90-day pilot to ship its replacement live.</p>
+            <p className="text-white/90 mb-6 max-w-xl mx-auto">A consultation call to identify the highest-ROI workflow in your Malta business — and a fixed-scope 90-day pilot to ship its replacement live.</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link href="/contact">
                 <Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-bold">

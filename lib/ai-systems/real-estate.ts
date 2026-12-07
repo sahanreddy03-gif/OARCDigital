@@ -27,7 +27,7 @@ export const realEstate: AiSystemContent = {
     h1Highlight: "your real estate agency.",
     sub: "AI agents trained on your agency answer, call and follow up every lead. The system tracks every lease, finds owners ready to list and does the paperwork. Your agents show homes and close deals.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -334,7 +334,7 @@ export const realEstate: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your tools and set the whole thing up. Nothing new for your agents to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your agency works and where it loses time and deals." },
+      { when: "Today", title: "A consultation call", body: "About how your agency works and where it loses time and deals." },
       { when: "72 hours", title: "Your first system is live", body: "Every enquiry on your WhatsApp and website answered, 24/7." },
       { when: "Week 2", title: "All your data connected", body: "Leases, listings, owners and clients in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns more, and the next job goes live." },
@@ -348,7 +348,7 @@ export const realEstate: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs you most and we automate just that.", example: "Example: answer every WhatsApp enquiry at night." },
       { title: "Plug into what you use", body: "Keep your CRM, your portals and your website. We connect to them.", example: "Example: new portal leads go straight into your CRM, already qualified." },
       { title: "The full system", body: "Everything on this page, built around your agency, customised and looked after by us.", example: "Example: enquiries, leases, owners, rent and reports in one place." },
-      { title: "Not sure yet?", body: "Most agencies aren’t. We look at your week and show you where the money leaks.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most agencies aren’t. We look at your week and show you where the money leaks.", example: "Free consultation call." },
     ],
   },
 
@@ -357,7 +357,7 @@ export const realEstate: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the leads, the viewings and the hours it saves on your own agency first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own leads before you decide." },
@@ -426,7 +426,7 @@ export const realEstate: AiSystemContent = {
     titleEm: "Have an agent ready.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

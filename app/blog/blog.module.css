@@ -65,3 +65,6 @@
 }
 @media (prefers-reduced-motion:reduce) { .card, .shot img, .card h3 span { transition:none; } .card:hover, .card:hover .shot img, .featGrid:hover .shot img { transform:none; } }
 @keyframes settle { from { scale:1.14; } to { scale:1; } }
+/* phone reading */
+.page p, .page .meta { letter-spacing:0; }
+.card p { text-wrap:pretty; }

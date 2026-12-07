@@ -29,7 +29,7 @@ const hotels: AiSystemContent = {
     h1Highlight: "il-lukanda tiegħek.",
     sub: "Aġenti tal-intelliġenza artifiċjali (AI), imħarrġin fuq il-lukanda tiegħek f'Malta, iwieġbu lil kull mistieden, lejl u nhar, u jibbukkjawh direttament miegħek. Is-sistema tabbozza l-kwotazzjonijiet tal-gruppi, tlesti kollox għall-wasliet u tieħu ħsieb ir-reċensjonijiet tiegħek. Ir-rati, ir-rifużjonijiet u l-eċċezzjonijiet jibqgħu f'idejn il-maniġer tiegħek.",
     primaryCta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     note: "L-ewwel xahar b'xejn. Imwaqqfa u mmexxija mit-tim ta' OARC f'Malta.",
   },
 
@@ -357,7 +357,7 @@ const hotels: AiSystemContent = {
     h2Em: "72 siegħa.",
     body: "Niġu aħna, inqabbdu s-sistemi tiegħek u nwaqqfu kollox. Xejn ġdid x'jitgħallem it-tim tiegħek.",
     steps: [
-      { when: "Illum", title: "Telefonata ta' 20 minuta", body: "Dwar kif taħdem il-lukanda tiegħek u fejn qed jintilfu l-prenotazzjonijiet u s-sigħat." },
+      { when: "Illum", title: "Telefonata ta' konsultazzjoni", body: "Dwar kif taħdem il-lukanda tiegħek u fejn qed jintilfu l-prenotazzjonijiet u s-sigħat." },
       { when: "72 siegħa", title: "L-ewwel sistema tiegħek tkun live", body: "Ġeneralment: kull talba fuq WhatsApp, email u l-websajt tiegħek imwieġba, lejl u nhar." },
       { when: "Ġimgħa 2", title: "Is-sistemi tiegħek imqabbda", body: "Kmamar, rati, prenotazzjonijiet u messaġġi tal-mistednin f'post wieħed." },
       { when: "Kull ġimgħa", title: "Tikber miegħek", body: "Titgħallem dwar il-lukanda tiegħek, u x-xogħol li jmiss jibda jaħdem." },
@@ -371,7 +371,7 @@ const hotels: AiSystemContent = {
       { title: "Solvi xogħol wieħed", body: "Agħżel il-ħaġa li qed tiswik l-aktar u nawtomatizzaw dik biss.", example: "Eżempju: twieġeb kull talba fuq WhatsApp u l-websajt bil-lejl." },
       { title: "Aqbad ma' dak li tuża", body: "Żomm il-PMS, iċ-channel manager u l-booking engine tiegħek. Aħna naqbdu magħhom.", example: "Eżempju: il-prenotazzjonijiet diretti jidħlu fil-PMS tiegħek bid-depożitu mniżżel." },
       { title: "Is-sistema sħiħa", body: "Dak kollu li hawn f'din il-paġna, mibni madwar il-lukanda tiegħek, imfassal għalik, u nieħdu ħsiebu aħna.", example: "Eżempju: talbiet, gruppi, wasliet, reċensjonijiet u x-xogħol tal-uffiċċju f'post wieħed." },
-      { title: "Għadek m'intix ċert?", body: "Ħafna lukandi mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed jintilfu l-prenotazzjonijiet u s-sigħat.", example: "B'xejn. Tieħu 20 minuta." },
+      { title: "Għadek m'intix ċert?", body: "Ħafna lukandi mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed jintilfu l-prenotazzjonijiet u s-sigħat.", example: "Telefonata ta' konsultazzjoni b'xejn." },
     ],
   },
 
@@ -380,7 +380,7 @@ const hotels: AiSystemContent = {
     title: "L-ewwel xahar tiegħek b'xejn.",
     body: "Inwaqqfuha fi 72 siegħa u nmexxuha miegħek għal xahar. L-ewwel tara, fil-lukanda tiegħek stess, il-mistednin imwieġba, il-prenotazzjonijiet diretti u s-sigħat li tagħtik lura.",
     cta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     listLabel: "X'tieħu",
     items: [
       { strong: "L-ewwel xahar b'xejn.", rest: "Araha taħdem mal-mistednin tiegħek stess qabel tiddeċiedi." },
@@ -449,7 +449,7 @@ const hotels: AiSystemContent = {
     titleEm: "U l-kummissjoni.",
     body: "Ħu l-ewwel xahar b'xejn tiegħek. Inwaqqfuha għalik fi 72 siegħa.",
     button: "Ħu x-xahar b'xejn tiegħek",
-    secondary: "Ibbukkja telefonata ta' 20 minuta",
+    secondary: "Ibbukkja telefonata ta' konsultazzjoni",
   },
 
   sources: [

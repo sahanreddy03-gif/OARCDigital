@@ -115,10 +115,10 @@ export default function NewWorkIndex() {
 
       <section className={s.close} id="our-work-contact">
         <h2>Want results like these?</h2>
-        <p>Tell us what you want to grow. A 20-minute call is enough to start.</p>
+        <p>Tell us what you want to grow. A consultation call is enough to start.</p>
         <div className={s.buttons}>
           <a href={bookingUrl("/our-work")} target="_blank" rel="noopener noreferrer">
-            Book a 20-minute call <ArrowUpRight size={16} aria-hidden="true" />
+            Book a consultation call <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a
             className={s.alt}

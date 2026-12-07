@@ -167,3 +167,43 @@
   .tags a { min-height:46px; padding:0 17px; font-size:16px; }
 }
 @media(prefers-reduced-motion:reduce) { .strip div { animation:none; } }
+
+/* Easy to read (.read is on the main of /ai-agents, /it/ai-agents and /mt/ai-agents):
+   full-strength words, firm titles, nothing small. */
+.read.read { --soft:#0a211f; }
+.read .night { --soft:#fff; }
+/* .read twice, to win over .super .h2 in studio.module.css */
+.read.read h2,.read.read h3,.read.read summary { font-weight:600; }
+.read h2 { letter-spacing:-.03em; }
+.read .big { font-size:clamp(2.3rem,5.2vw,5rem); line-height:1.02; }
+.read .tom .big,.read .big.mid { font-size:clamp(2.2rem,4.2vw,4rem); }
+.read .nums b,.read .shift b { font-weight:600; }
+.read .nums span,.read .also,.read .pill { font-size:17px; }
+.read .who p { font-size:17px; color:#0a211f; }
+/* long Italian and Maltese lines stay in front of the picture */
+.read .who h3,.read .who p { position:relative; z-index:1; }
+.read .who.own p,.read .shift p + p { color:#fff; }
+.read .shift p { font-size:17px; }
+.read .shift p:first-of-type { font-weight:600; }
+.read .tom li,.read .lines span,.read .split dt { font-weight:600; }
+.read .call,.read .strip span { font-size:16px; }
+.read .call b,.read .panelText .proof { font-size:17px; font-weight:600; }
+.read .pickList button { font-weight:600; }
+.read .phone { font-size:17px; }
+.read .phoneTop span,.read .done span { font-size:16px; color:#0a211f; }
+.read .in small,.read .out small { font-size:15px; opacity:1; }
+.read .boss p { color:#0a211f; }
+.read .tags a { font-weight:600; }
+.read > div:last-child { font-size:16px; color:#0a211f; }
+.read .born h2 span,.read .born h3 span { font-weight:600; }
+.read .born [class*="font-light"] { font-weight:400; }
+.read .born a { flex:none; white-space:nowrap; }
+.read .born [class*="text-white/"] { color:#fff !important; }
+.read .born [class*="text-[9px]"],.read .born [class*="text-[10px]"],.read .born [class*="text-[11px]"] { font-size:15px !important; letter-spacing:0 !important; }
+.read .born [class*="text-[13px]"],.read .born [class*="text-sm"],.read .born [class*="text-xs"]:not([class*="text-[10px]"]) { font-size:17px !important; line-height:1.45; }
+@media(max-width:560px) {
+  .read .who p { font-size:16px; }
+  .read .heroBtns .pill { font-size:16px; padding:0 10px; }
+  .read .born [role=tab] { padding-left:8px; padding-right:4px; }
+  .read .born [role=tab] span { font-size:14px !important; }
+}

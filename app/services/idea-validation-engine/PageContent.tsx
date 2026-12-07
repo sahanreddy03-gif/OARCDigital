@@ -460,7 +460,7 @@ export default function PageContent() {
         <section className="mb-12 p-6 rounded-xl border bg-card">
           <h2 className="text-xl font-bold mb-3">How to book a Validation Sprint</h2>
           <p className="text-sm text-muted-foreground mb-3">
-            Book a 30-minute scoping call via the contact page or by phone. On the call we cover: the product hypothesis in one sentence, the target ICP, any prior market research you have done, and whether the sprint threshold should be calibrated for the Malta market specifically or a broader EU market. Following the scoping call, we send a one-page sprint brief and a payment link. The sprint clock starts on the day the brief is approved and payment is received.
+            Book a consultation call via the contact page or by phone. On the call we cover: the product hypothesis in one sentence, the target ICP, any prior market research you have done, and whether the sprint threshold should be calibrated for the Malta market specifically or a broader EU market. Following the scoping call, we send a one-page sprint brief and a payment link. The sprint clock starts on the day the brief is approved and payment is received.
           </p>
           <p className="text-sm text-muted-foreground mb-3">
             The €1,500 ad budget included in the Sprint price is held in an OARC account and spent exclusively on your validation traffic. You receive a full ad spend report alongside the go/no-go document — so you can see exactly what was tested, where the traffic came from, and what the cost per qualified discovery call was.

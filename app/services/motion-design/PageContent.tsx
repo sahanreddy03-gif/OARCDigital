@@ -10,6 +10,7 @@ import { creativeServicesSEO } from "@/data/seoMetadata";
 import { createServiceSchema } from "@/utils/structuredData";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import RelatedServices from "@/components/RelatedServices";
+import s from "./motion.module.css";
 const heroImage = "/images/services/motion-design-banner.webp";
 const motionImg1 = "/attached_assets/stock_images/motion_graphics_anim_30522a7b.jpg";
 const motionImg2 = "/attached_assets/stock_images/motion_graphics_anim_efb22394.jpg";
@@ -33,73 +34,81 @@ export default function MotionDesign() {
 
   return (
     <Layout>
+      <div className={s.page}>
       {/* Hero Section with Real Image */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src={heroImage}
-            alt="Motion graphics and animation"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/50"></div>
-        </div>
-        <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            Motion design Malta — animation that moves people to act
+      <section className={s.hero}>
+        <div className={s.heroIn}>
+          <h1 className={s.h1}>
+            Motion design Malta — animation that <em>moves people to act</em>
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
-            Motion graphics that command attention and drive engagement. From logo reveals to complex explainer videos—we make your brand impossible to ignore in a scroll-obsessed world.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-            <Link href="/contact">
-              <Button size="lg" className="bg-[#c4ff4d] text-[#1a2e29] hover:bg-[#c4ff4d]/90" data-testid="button-get-started">
-                Animate Your Brand
-              </Button>
-            </Link>
+          <div className={s.intro}>
+            <p className={s.lede}>
+              Motion graphics that command attention and drive engagement. From logo reveals to complex explainer videos—we make your brand impossible to ignore in a scroll-obsessed world.
+            </p>
+            <div className={s.btns}>
+              <Link href="/contact">
+                <Button size="lg" className={s.btn} data-testid="button-get-started">
+                  Animate Your Brand
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className={s.stage}>
+            <div className={s.frame}>
+              <img 
+                src={heroImage}
+                alt="Motion graphics and animation"
+              />
+            </div>
+            <div className={s.timeline} aria-hidden="true"><i /><i /><i /><b /></div>
           </div>
         </div>
       </section>
 
       {/* Trusted By */}
-      <section className="py-12 px-4 bg-[#f5f0e6] border-b border-[#1a2e29]/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center text-sm uppercase tracking-wider text-[#1a2e29]/60 mb-8">
+      <section className={s.strip}>
+        <div className={s.in}>
+          <div className={s.stripLabel}>
             Creating motion for ambitious brands
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-60">
+          <div className={s.names}>
             {['SaaS Platforms', 'Streaming Services', 'Mobile Apps', 'B2B Tech Companies', 'Digital Agencies', 'Fintech Startups'].map((type, i) => (
-              <div key={i} className="text-lg md:text-xl font-bold text-[#1a2e29]">{type}</div>
+              <div key={i}>{type}</div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Performance Metrics - REDUCED SIZE */}
-      <section className="py-16 px-4 bg-[#a8b892]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-wider text-[#1a2e29] mb-3">PROVEN ENGAGEMENT</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[#1a2e29]">
-              Static is dead. <span className="italic text-white">Motion wins.</span>
-            </h2>
-            <p className="text-lg text-[#1a2e29]/80 max-w-2xl mx-auto">
-              Motion graphics capture attention, explain complex ideas simply, and boost engagement across every channel.
-            </p>
-            <p className="mt-4 text-lg text-[#1a2e29]/80 max-w-2xl mx-auto">
-              Motion work is made by the Creative and Film teams at our <Link href="/" className="font-medium underline underline-offset-4 hover:text-orange-600" data-testid="link-home-context">marketing agency in Malta</Link>.
-            </p>
+      <section className={s.sec}>
+        <div className={s.in}>
+          <div className={s.head}>
+            <div>
+              <div className={s.kick}>PROVEN ENGAGEMENT</div>
+              <h2 className={s.h2}>
+                Static is dead. <span className={`${s.em} ${s.mark}`}>Motion wins.</span>
+              </h2>
+            </div>
+            <div>
+              <p>
+                Motion graphics capture attention, explain complex ideas simply, and boost engagement across every channel.
+              </p>
+              <p>
+                Motion work is made by the Creative and Film teams at our <Link href="/" className={s.inline} data-testid="link-home-context">marketing agency in Malta</Link>.
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-6 mt-10">
+          <div className={s.stats}>
             {[
               { value: "4,100+", label: "Motion projects delivered" },
               { value: "3.2x", label: "Engagement lift vs static" },
               { value: "7 days", label: "30s animation turnaround" },
               { value: "94%", label: "Year-over-year retention" },
             ].map((stat, i) => (
-              <div key={i} className="text-center p-8 bg-white rounded-xl border border-[#1a2e29]/10 hover:shadow-lg transition-all duration-300 hover:-translate-y-1" data-testid={`metric-${i}`}>
-                <div className="text-5xl md:text-6xl font-bold text-[#23AACA] mb-3">{stat.value}</div>
-                <div className="text-base text-[#1a2e29]/60 font-semibold">{stat.label}</div>
+              <div key={i} className={s.stat} data-testid={`metric-${i}`}>
+                <div className={s.num}>{stat.value}</div>
+                <div className={s.statLabel}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -107,48 +116,48 @@ export default function MotionDesign() {
       </section>
 
       {/* Case Study Section */}
-      <section className="py-20 px-4 bg-zinc-950">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-4">CLIENT SPOTLIGHT</div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-12 text-white">
-            How animated explainers boosted <span className="italic text-[#c4ff4d]">a SaaS platform's conversions</span>
+      <section className={`${s.sec} ${s.dark}`}>
+        <div className={s.in}>
+          <div className={s.kick}>CLIENT SPOTLIGHT</div>
+          <h2 className={s.h2}>
+            How animated explainers boosted <span className={s.em}>a SaaS platform's conversions</span>
           </h2>
           
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className={s.case}>
             <div>
-              <h3 className="text-2xl font-bold mb-4 text-white">The Challenge</h3>
-              <p className="text-lg text-white/70 mb-6">
+              <h3>The Challenge</h3>
+              <p>
                 A B2B project management platform had a complex feature set that confused prospects. Their homepage bounce rate was 68%, and demo request rates were stagnant. They needed to simplify their value proposition and make their platform feel approachable.
               </p>
               
-              <h3 className="text-2xl font-bold mb-4 text-white">Our Approach</h3>
-              <ul className="space-y-3 mb-6">
+              <h3>Our Approach</h3>
+              <ul className={s.ticks}>
                 {[
                   'Created 90s animated explainer for homepage hero',
                   'Designed feature-specific micro-animations (15-30s each)',
                   'Developed social media cut-downs for LinkedIn/Twitter',
                   'Built kinetic typography ads for retargeting campaigns'
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#23AACA] flex-shrink-0 mt-0.5" />
-                    <span className="text-white/70">{item}</span>
+                  <li key={i}>
+                    <CheckCircle2 />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-zinc-900 rounded-xl p-8 border border-zinc-800">
-              <h3 className="text-xl font-bold mb-6 text-white">Results After 60 Days</h3>
-              <div className="space-y-6">
+            <div className={s.results}>
+              <h3>Results After 60 Days</h3>
+              <div>
                 {[
                   { metric: '-43%', label: 'Homepage bounce rate reduction' },
                   { metric: '+218%', label: 'Demo request conversion lift' },
                   { metric: '+156%', label: 'Social media engagement increase' },
                   { metric: '5.7x', label: 'ROI on motion design investment' }
                 ].map((result, i) => (
-                  <div key={i} className="flex justify-between items-center pb-4 border-b border-zinc-800 last:border-0">
-                    <span className="text-white/70">{result.label}</span>
-                    <span className="text-2xl font-bold text-[#c4ff4d]">{result.metric}</span>
+                  <div key={i} className={s.res}>
+                    <span>{result.label}</span>
+                    <span>{result.metric}</span>
                   </div>
                 ))}
               </div>
@@ -158,15 +167,15 @@ export default function MotionDesign() {
       </section>
 
       {/* Motion Services */}
-      <section className="py-20 bg-[#f5f0e6] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 mb-12">
-          <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-4">MOTION DESIGN SERVICES</div>
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1a2e29]">
-            Every style. <span className="italic text-orange-500">Every platform.</span>
+      <section className={s.sec}>
+        <div className={`${s.in} ${s.railHead}`}>
+          <div className={s.kick}>MOTION DESIGN SERVICES</div>
+          <h2 className={s.h2}>
+            Every style. <span className={`${s.em} ${s.mark}`}>Every platform.</span>
           </h2>
         </div>
 
-        <div className="relative">
+        <div className={s.rail}>
           <ScrollableCards>
             {[
               { 
@@ -206,19 +215,18 @@ export default function MotionDesign() {
                 icon: Film 
               },
             ].map((service, i) => (
-              <div key={i} className="flex-none w-[360px] md:w-[420px] group" data-testid={`card-service-${i}`}>
-                <div className="bg-white rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-[#1a2e29]/10 h-full">
-                  <div className="relative h-[280px] overflow-hidden">
-                    <img src={[motionImg1, motionImg2, motionImg3][i % 3]} alt={service.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+              <div key={i} className={s.card} data-testid={`card-service-${i}`}>
+                <div className={s.cardIn}>
+                  <div className={s.cardPic}>
+                    <img src={[motionImg1, motionImg2, motionImg3][i % 3]} alt={service.name} />
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-3 text-[#1a2e29]">{service.name}</h3>
-                    <p className="text-sm text-[#1a2e29]/60 mb-4">{service.desc}</p>
-                    <div className="space-y-2">
+                  <div className={s.cardText}>
+                    <h3>{service.name}</h3>
+                    <p>{service.desc}</p>
+                    <div>
                       {service.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-sm text-[#1a2e29]">
-                          <CheckCircle2 className="h-4 w-4 text-[#23AACA]" />
+                        <div key={idx} className={s.tick}>
+                          <CheckCircle2 />
                           <span>{feature}</span>
                         </div>
                       ))}
@@ -232,134 +240,134 @@ export default function MotionDesign() {
       </section>
 
       {/* Who This Service Is For */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center">
+      <section className={`${s.sec} ${s.tint}`}>
+        <div className={s.in}>
+          <h2 className={`${s.h2} ${s.railHead}`}>
             Who This Service Is For
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-saas-startups">
-              <h3 className="text-2xl font-bold mb-4">SaaS & Tech Startups</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+          <div className={s.jobs}>
+            <div className={s.job} data-testid="use-case-saas-startups">
+              <h3>SaaS & Tech Startups</h3>
+              <p>
                 Explain complex products simply with animated explainers that boost conversion rates and reduce support queries.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Product explainer videos for landing pages</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>Product explainer videos for landing pages</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Feature highlight animations for updates</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Feature highlight animations for updates</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Onboarding tutorial animations</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Onboarding tutorial animations</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-social-brands">
-              <h3 className="text-2xl font-bold mb-4">Social Media Brands</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+            <div className={s.job} data-testid="use-case-social-brands">
+              <h3>Social Media Brands</h3>
+              <p>
                 Stand out in crowded feeds with eye-catching motion graphics that stop scrolls and drive engagement.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Instagram Reels and TikTok animations</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>Instagram Reels and TikTok animations</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Animated quotes and text graphics</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Animated quotes and text graphics</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">GIFs and stickers for Stories</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>GIFs and stickers for Stories</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-content-creators">
-              <h3 className="text-2xl font-bold mb-4">Content Creators & YouTubers</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+            <div className={s.job} data-testid="use-case-content-creators">
+              <h3>Content Creators & YouTubers</h3>
+              <p>
                 Professional motion graphics elevate your content quality and build recognizable brand identity across all videos.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Channel intro and outro sequences</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>Channel intro and outro sequences</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Animated lower thirds and titles</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Animated lower thirds and titles</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Subscribe and like button animations</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Subscribe and like button animations</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-agencies">
-              <h3 className="text-2xl font-bold mb-4">Agencies & Design Studios</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+            <div className={s.job} data-testid="use-case-agencies">
+              <h3>Agencies & Design Studios</h3>
+              <p>
                 Add motion design capabilities to your service offering without hiring full-time animators or learning complex software.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">White-label motion design services</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>White-label motion design services</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Fast turnaround for client projects</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Fast turnaround for client projects</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Scalable production capacity</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Scalable production capacity</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-elearning">
-              <h3 className="text-2xl font-bold mb-4">E-learning & Education</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+            <div className={s.job} data-testid="use-case-elearning">
+              <h3>E-learning & Education</h3>
+              <p>
                 Make complex subjects engaging and memorable with animated educational content that boosts comprehension and retention.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Animated lesson explainers</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>Animated lesson explainers</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Data visualization and infographic animations</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Data visualization and infographic animations</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Interactive learning modules</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Interactive learning modules</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 bg-white border border-border rounded-xl hover-elevate" data-testid="use-case-corporate">
-              <h3 className="text-2xl font-bold mb-4">Corporate & Enterprise</h3>
-              <p className="text-lg text-muted-foreground mb-4">
+            <div className={s.job} data-testid="use-case-corporate">
+              <h3>Corporate & Enterprise</h3>
+              <p>
                 Professional motion graphics for internal communications, training, and investor presentations that command attention.
               </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Executive presentation animations</span>
+              <ul>
+                <li>
+                  <CheckCircle2 />
+                  <span>Executive presentation animations</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Training and onboarding videos</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Training and onboarding videos</span>
                 </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] mr-2 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Brand guideline video assets</span>
+                <li>
+                  <CheckCircle2 />
+                  <span>Brand guideline video assets</span>
                 </li>
               </ul>
             </div>
@@ -368,44 +376,44 @@ export default function MotionDesign() {
       </section>
 
       {/* Related Services */}
-      <section className="py-16 px-4 bg-zinc-950">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center text-white">
+      <section className={`${s.sec} ${s.dark}`}>
+        <div className={s.in}>
+          <h2 className={`${s.h2} ${s.railHead}`}>
             Services That Work Great Together
           </h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className={s.pals}>
             <Link href="/services/illustration">
-              <div className="p-6 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-[#23AACA] cursor-pointer transition-all" data-testid="related-service-illustration">
-                <h3 className="text-xl font-bold mb-3 text-white">Illustration Services</h3>
-                <p className="text-white/70 mb-4">
+              <div className={s.pal} data-testid="related-service-illustration">
+                <h3>Illustration Services</h3>
+                <p>
                   Combine custom illustrations with motion design for truly unique animated content that stands out.
                 </p>
-                <div className="flex items-center text-[#23AACA] font-semibold">
-                  Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                <div>
+                  Learn More <ArrowRight />
                 </div>
               </div>
             </Link>
 
             <Link href="/services/social-media-creative-management">
-              <div className="p-6 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-[#23AACA] cursor-pointer transition-all" data-testid="related-service-social-creative">
-                <h3 className="text-xl font-bold mb-3 text-white">Social Media Creative</h3>
-                <p className="text-white/70 mb-4">
+              <div className={s.pal} data-testid="related-service-social-creative">
+                <h3>Social Media Creative</h3>
+                <p>
                   Pair motion graphics with strategic social content for maximum engagement and platform growth.
                 </p>
-                <div className="flex items-center text-[#23AACA] font-semibold">
-                  Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                <div>
+                  Learn More <ArrowRight />
                 </div>
               </div>
             </Link>
 
             <Link href="/services/branding">
-              <div className="p-6 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-[#23AACA] cursor-pointer transition-all" data-testid="related-service-branding">
-                <h3 className="text-xl font-bold mb-3 text-white">Branding Services</h3>
-                <p className="text-white/70 mb-4">
+              <div className={s.pal} data-testid="related-service-branding">
+                <h3>Branding Services</h3>
+                <p>
                   Bring your brand identity to life with animated logos and motion-first brand guidelines.
                 </p>
-                <div className="flex items-center text-[#23AACA] font-semibold">
-                  Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                <div>
+                  Learn More <ArrowRight />
                 </div>
               </div>
             </Link>
@@ -413,35 +421,40 @@ export default function MotionDesign() {
         </div>
       </section>
 
+      <div className={s.faq}>
       <FAQSection 
         faqs={motionDesignFAQs} 
         title="Frequently Asked Questions" 
         subtitle="Everything you need to know about motion design" 
         schemaId="faq-motion-design" 
       />
+      </div>
 
       {/* Final CTA */}
-      <section className="py-20 px-4 bg-[#23AACA] text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to add motion to your brand?
+      <section className={s.end}>
+        <div className={s.in}>
+          <h2>
+            Ready to add <em>motion</em> to your brand?
           </h2>
-          <p className="text-lg md:text-xl text-white/90 mb-8">
+          <p>
             Let's create motion graphics that captivate audiences, explain ideas, and elevate your content.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" className="bg-[#c4ff4d] text-[#1a2e29] hover:bg-[#c4ff4d]/90" data-testid="button-cta-primary">
+          <div className={s.btns}>
+            <Button size="lg" className={`${s.btn} ${s.inkBtn} no-default-hover-elevate`} data-testid="button-cta-primary">
               Get Started
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight />
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" data-testid="button-cta-secondary">
+            <Button size="lg" variant="outline" className={`${s.btn} ${s.lineBtn} no-default-hover-elevate`} data-testid="button-cta-secondary">
               See Pricing
             </Button>
           </div>
         </div>
       </section>
 
+      <div className={s.related}>
       <RelatedServices slug="/services/motion-design" />
+      </div>
+      </div>
     </Layout>
   );
 }

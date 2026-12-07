@@ -13,7 +13,7 @@ const TIMEOUT_MS = 8000;
 
 // Both services reject the whole message when the reply address is not a real email,
 // and `contact` is often a phone number or "phone · email".
-function emailIn(value: string | undefined): string | undefined {
+export function emailIn(value: string | undefined): string | undefined {
   return value?.match(/[^\s@·,;<>()]+@[^\s@·,;<>()]+\.[a-z]{2,}/i)?.[0];
 }
 

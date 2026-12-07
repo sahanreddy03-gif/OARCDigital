@@ -275,7 +275,7 @@ export const text: AgentsText = {
     ],
     close: ["La tua persona migliore, moltiplicata.", "Al lavoro prima che tu finisca questa frase."],
     btn: "Prenota una consulenza",
-    note: "30 min · disegniamo il tuo primo dipendente · senza impegno",
+    note: "Chiamata di consulenza · disegniamo il tuo primo dipendente · senza impegno",
     message: "Ciao OARC Digital, vorrei prenotare una consulenza sui dipendenti AI",
   },
   channels: {

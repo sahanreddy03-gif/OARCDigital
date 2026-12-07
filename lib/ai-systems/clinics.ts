@@ -27,7 +27,7 @@ export const clinics: AiSystemContent = {
     h1Highlight: "your clinic.",
     sub: "AI agents trained on your clinic answer every patient, fill cancelled slots and book check-ups. The system collects the forms, files every result and checks in after treatment. Every clinical decision stays with your doctors and nurses.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -350,7 +350,7 @@ export const clinics: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your tools and set the whole thing up. Nothing new for your doctors or reception to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your clinic works and where patients slip through." },
+      { when: "Today", title: "A consultation call", body: "About how your clinic works and where patients slip through." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every patient message on WhatsApp and your website answered, day and night." },
       { when: "Week 2", title: "Your diary and files connected", body: "Patients, doctors, recalls and letters in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your clinic, and the next job goes live." },
@@ -364,7 +364,7 @@ export const clinics: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs your clinic most and we automate just that.", example: "Example: answer every WhatsApp message after closing time." },
       { title: "Plug into what you use", body: "Keep your booking system, practice software and phone line. We connect to them.", example: "Example: visits booked at night land straight in your diary." },
       { title: "The full system", body: "Everything on this page, built around your clinic, customised and looked after by us.", example: "Example: messages, diary, recalls, forms, letters and aftercare in one place." },
-      { title: "Not sure yet?", body: "That’s normal. We look at your week and show you where patients and hours slip away.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "That’s normal. We look at your week and show you where patients and hours slip away.", example: "Free consultation call." },
     ],
   },
 
@@ -373,7 +373,7 @@ export const clinics: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the messages answered, the slots refilled and the check-ups booked on your own clinic first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work with your own patients before you decide." },
@@ -442,7 +442,7 @@ export const clinics: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

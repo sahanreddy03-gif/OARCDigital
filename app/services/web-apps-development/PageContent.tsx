@@ -336,7 +336,7 @@ export default function WebAppsDevelopmentContent() {
                   Have a web app idea <em>sitting in a doc?</em>
                 </h2>
                 <p className={b.lead}>
-                  Bring it to a 30-minute discovery call. We will tell you honestly whether to build it, buy it or duct-tape it together. If it is worth building, you will hear what it would cost and how long it takes.
+                  Bring it to a consultation call. We will tell you honestly whether to build it, buy it or duct-tape it together. If it is worth building, you will hear what it would cost and how long it takes.
                 </p>
                 <div className={b.btns}>
                   <Link href="/contact" className={`${b.btn} ${b.btnYellow}`} data-testid="button-cta-contact">

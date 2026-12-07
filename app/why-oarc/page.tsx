@@ -93,7 +93,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "How do I see proof before signing anything?",
     answer:
-      "Read the case studies for measured outcomes, then book a 30-minute audit call. We will pull live data on your current Google, Meta, and LinkedIn presence and show you exactly where the gap is — no slide deck needed.",
+      "Read the case studies for measured outcomes, then book a consultation call. We will pull live data on your current Google, Meta, and LinkedIn presence and show you exactly where the gap is — no slide deck needed.",
   },
 ];
 
@@ -449,7 +449,7 @@ export default function Page() {
         <section className={`${s.band} ${s.end}`}>
           <div className={s.wrap}>
             <h2>Ready to see the comparison on your own numbers?</h2>
-            <p className={s.lead}>Book a 30-minute audit and we will pull live data on your current presence — no slide deck, no pitch.</p>
+            <p className={s.lead}>Book a consultation call and we will pull live data on your current presence — no slide deck, no pitch.</p>
             <div className={s.btns}>
               <Link href="/contact">
                 <Button size="lg" variant="secondary" className={s.btn} data-testid="button-cta-contact">

@@ -49,7 +49,7 @@ const RAW: Record<string, DeptSeo> = {
       { question: "I already have someone posting for me. Why isn't that enough?", answer: "Posts are 1 step out of 6. If people like the post but can't find your price, or nobody answers their message, the sale is still lost." },
       { question: "How do you measure growth without vanity metrics?", answer: "Enquiries, booked calls, booked tables and qualified pipeline, agreed up front. We do not sell likes as success." },
       { question: "How fast will I see more customers?", answer: "The first fixes go in first: fast replies and your Google profile. Ads and content take longer to build. We agree the target with you before we start, so you know exactly what we are aiming for." },
-      { question: "What is inside the free Growth Check?", answer: "6 checks, one for each step of the journey, on a 20-minute call. You leave with a 1-page scorecard, the weakest step and 3 fixes you can do yourself. It is yours even if you never hire us." },
+      { question: "What is inside the free Growth Check?", answer: "6 checks, one for each step of the journey, on a consultation call. You leave with a 1-page scorecard, the weakest step and 3 fixes you can do yourself. It is yours even if you never hire us." },
       { question: "How do I get more customers for my business in Malta?", answer: "Fix the step you are missing. Show up first on Google and Maps, reach people who look like your best buyers, give them a reason to care, make your price, reviews and recent work easy to find, answer every message in minutes, and ask happy customers to come back and bring a friend." },
       { question: "Why do you show prices when my competitors hide theirs?", answer: "Because buyers check the price first. If yours is the only one they can see, you are the easy choice." },
       { question: "Most of my customers aren't searching for me. Now what?", answer: "That is the Reach team's job. We build audiences from the people who already paid you and put you in front of people who look just like them." },
@@ -579,7 +579,7 @@ function withShared(d: DeptSeo): DeptSeo {
       },
       {
         question: `What is ${check}?`,
-        answer: `A free 20-minute call. ${d.offer.line} You leave with a 1-page scorecard, the biggest problem and 3 fixes you can do yourself. It is yours even if you never hire us.`,
+        answer: `A free consultation call. ${d.offer.line} You leave with a 1-page scorecard, the biggest problem and 3 fixes you can do yourself. It is yours even if you never hire us.`,
       },
       {
         question: "Is there a contract or a lock-in?",

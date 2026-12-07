@@ -45,12 +45,12 @@ const FAQS: readonly LocaleFaq[] = [
   {
     question: "Kemm iddum OARC biex twieġeb it-talbiet?",
     answer:
-      "It-talbiet li jaslu fil-ħin tal-uffiċċju (minn 09:00 sa 18:00, mit-Tnejn sal-Ġimgħa, ħin ta' Malta) jitwieġbu fi żmien sagħtejn tax-xogħol. Il-messaġġi li jaslu barra minn dan il-ħin jitwieġbu filgħodu fil-jum tax-xogħol ta' wara. It-telefonata ta' analiżi ta' 30 minuta normalment tiġi skedata fi żmien 48 siegħa mill-ewwel messaġġ.",
+      "It-talbiet li jaslu fil-ħin tal-uffiċċju (minn 09:00 sa 18:00, mit-Tnejn sal-Ġimgħa, ħin ta' Malta) jitwieġbu fi żmien sagħtejn tax-xogħol. Il-messaġġi li jaslu barra minn dan il-ħin jitwieġbu filgħodu fil-jum tax-xogħol ta' wara. It-telefonata ta' konsultazzjoni normalment tiġi skedata fi żmien 48 siegħa mill-ewwel messaġġ.",
   },
   {
     question: "L-ewwel telefonata hija b'xejn?",
     answer:
-      "Iva. L-ewwel konverżazzjoni hija analiżi b'xejn ta' 30 minuta. Fiha nsibu l-akbar opportunità fil-mod kif bħalissa qed iġġib il-klijenti, ngħidulek jekk OARC hix tassew is-sieħeb it-tajjeb għalik, u nispjegawlek kemm jiswa li naħdmu flimkien. M'għandek l-ebda obbligu li tkompli.",
+      "Iva. L-ewwel konverżazzjoni hija telefonata ta' konsultazzjoni b'xejn. Fiha nsibu l-akbar opportunità fil-mod kif bħalissa qed iġġib il-klijenti, ngħidulek jekk OARC hix tassew is-sieħeb it-tajjeb għalik, u nispjegawlek kemm jiswa li naħdmu flimkien. M'għandek l-ebda obbligu li tkompli.",
   },
   {
     question: "X'għandi nħejji għall-ewwel telefonata?",

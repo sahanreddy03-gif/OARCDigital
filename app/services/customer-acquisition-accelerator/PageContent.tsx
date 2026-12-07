@@ -66,20 +66,20 @@ const included = [
 const pricingTiers = [
   {
     name: "Acceleration Sprint",
-    price: "€14,500",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "90-day engagement: channel audit, attribution rebuild, creative iteration, LP test programme, lifecycle automation upgrade, and playbook handover.",
   },
   {
     name: "Acceleration + AI",
-    price: "€22,500",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "Sprint + AI SDR (for outbound qualification) and AI Nurture (for lifecycle email). Adds incremental qualified-meeting volume on top of the CPA improvement.",
   },
   {
     name: "Post-Sprint Retainer",
-    price: "€3,900",
-    unit: "/ month",
+    price: "Custom quote",
+    unit: "",
     desc: "Rolling experimentation board, monthly executive review, quarterly strategic re-evaluation. For clients who want to keep the test cadence running.",
   },
 ];

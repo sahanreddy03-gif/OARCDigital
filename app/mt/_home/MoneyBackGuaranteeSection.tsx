@@ -4,19 +4,14 @@ import { useRef, useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Shield, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import { bookingUrl } from "@/lib/utm";
-import { registerGSAP, gsap, ScrollTrigger, EASE, DUR, STAG } from "@/lib/motion/gsap-system";
+import { registerGSAP, gsap, EASE, DUR } from "@/lib/motion/gsap-system";
 
 export default function MoneyBackGuaranteeSection() {
   const [isHovered, setIsHovered] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const shieldTileRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const svgPathRef = useRef<SVGPathElement>(null);
-  const paraRef = useRef<HTMLParagraphElement>(null);
-  const cardsGridRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const termsRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     registerGSAP();
@@ -24,30 +19,15 @@ export default function MoneyBackGuaranteeSection() {
     const ctx = gsap.context(() => {
       const trigger = sectionRef.current!;
 
-      // Shield icon tile bounces in (scale 0 → 1)
+      // Only the shield and the underline move: the words are always there, even if scripts are slow.
       gsap.fromTo(
         shieldTileRef.current,
-        { opacity: 0, scale: 0 },
+        { scale: 0.7 },
         {
-          opacity: 1,
           scale: 1,
           duration: DUR.normal,
           ease: EASE.back,
           delay: 0.1,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
-
-      // h2 slides up
-      gsap.fromTo(
-        headingRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.hard,
-          delay: 0.25,
           scrollTrigger: { trigger, start: "top 85%" },
         }
       );
@@ -66,53 +46,6 @@ export default function MoneyBackGuaranteeSection() {
           }
         );
       }
-
-      // Paragraph fadeUp
-      gsap.fromTo(
-        paraRef.current,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.soft,
-          delay: 0.35,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
-
-      // Guarantee point cards stagger
-      if (cardsGridRef.current) {
-        const cards = Array.from(cardsGridRef.current.children);
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.normal,
-            ease: EASE.out,
-            stagger: STAG.loose,
-            delay: 0.45,
-            scrollTrigger: { trigger, start: "top 85%" },
-          }
-        );
-      }
-
-      // CTA fades last
-      gsap.fromTo(
-        [ctaRef.current, termsRef.current],
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.soft,
-          stagger: STAG.normal,
-          delay: 0.8,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
     }, sectionRef.current!);
 
     return () => ctx.revert();
@@ -140,7 +73,6 @@ export default function MoneyBackGuaranteeSection() {
           <div
             ref={shieldTileRef}
             className="relative mb-8"
-            style={{ opacity: 0 }}
           >
             <div
               className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl flex items-center justify-center transition-all duration-500 cursor-pointer"
@@ -157,14 +89,12 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* Heading with animated underline */}
           <h2
-            ref={headingRef}
             className="font-bold mb-6"
             style={{
               fontSize: 'clamp(2.4rem, 6vw, 4.4rem)',
               letterSpacing: '-0.03em',
               lineHeight: 1.1,
               color: "#F7F9F2",
-              opacity: 0,
             }}
             data-testid="heading-guarantee"
           >
@@ -189,22 +119,20 @@ export default function MoneyBackGuaranteeSection() {
                   strokeLinecap="round"
                   style={{
                     strokeDasharray: 250,
-                    strokeDashoffset: 250,
+                    strokeDashoffset: 0,
                   }}
                 />
               </svg>
             </span>
             <span>{" f'90 jum"}</span>
             <br />
-            <span className="text-[0.65em] font-medium" style={{ color: "#FFFFFF" }}>jew flusek lura</span>
+            <span className="text-[0.65em] font-semibold" style={{ color: "#FFFFFF" }}>jew flusek lura</span>
           </h2>
 
           <p
-            ref={paraRef}
             className="max-w-xl mb-10 text-lg md:text-xl leading-relaxed"
             style={{
               color: "#FFFFFF",
-              opacity: 0,
             }}
             data-testid="text-guarantee-description"
           >
@@ -213,7 +141,6 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* Guarantee Points Grid */}
           <div
-            ref={cardsGridRef}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 w-full max-w-2xl"
           >
             {guaranteePoints.map((point, index) => (
@@ -221,7 +148,6 @@ export default function MoneyBackGuaranteeSection() {
                 key={index}
                 className="group flex items-center gap-3 px-5 py-4 rounded-2xl transition-all duration-500 cursor-default"
                 style={{
-                  opacity: 0,
                   backgroundColor: "#17352F",
                   border: "none",
                   boxShadow: "none"
@@ -235,7 +161,7 @@ export default function MoneyBackGuaranteeSection() {
                   <CheckCircle2 className="w-5 h-5" style={{ color: "#F9FF84" }} />
                 </div>
                 <span
-                  className="text-left text-lg font-medium transition-colors duration-300"
+                  className="text-left text-lg font-semibold transition-colors duration-300"
                   style={{ color: "#FFFFFF" }}
                 >
                   {point}
@@ -246,8 +172,6 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* CTA Button */}
           <div
-            ref={ctaRef}
-            style={{ opacity: 0 }}
           >
             <a href={bookingUrl("home-guarantee")} target="_blank" rel="noopener noreferrer">
               <Button
@@ -263,11 +187,9 @@ export default function MoneyBackGuaranteeSection() {
           </div>
 
           <p
-            ref={termsRef}
-            className="mt-6 text-sm"
+            className="mt-6 text-base"
             style={{
-              color: "rgba(255, 255, 255, 0.9)",
-              opacity: 0,
+              color: "#FFFFFF",
             }}
           >
             {"Japplikaw it-termini. Il-garanzija tgħodd għal klijenti ġodda b'impenn ta' mill-inqas 3 xhur."}

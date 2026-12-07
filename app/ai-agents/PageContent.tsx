@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiWhatsapp } from "react-icons/si";
 import MinimalNav from "@/components/MinimalNav";
 import Footer from "@/components/Footer";
+import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import IntelligenceShowcase from "@/components/ai/IntelligenceShowcase";
 import AiAgentsSchema from "@/components/studio/AiAgentsSchema";
 import IndustryPicker, { type Industry } from "@/components/studio/IndustryPicker";
@@ -125,7 +126,7 @@ export default function PageContent() {
     <>
       <AiAgentsSchema />
       <div className={a.nav}><MinimalNav theme="dark" showMobileTrigger /></div>
-      <main className={`${s.page} ${s.super}`}>
+      <main className={`${s.page} ${s.super} ${a.read}`}>
         <section className={a.hero}>
           <video autoPlay loop muted playsInline preload="auto" poster={AI_AGENTS_HERO_POSTER} aria-hidden="true"><source src={AI_AGENTS_HERO_VIDEO} type="video/mp4" /></video>
           <div className={a.heroIn}>
@@ -202,7 +203,7 @@ export default function PageContent() {
           </div>
         </section>
 
-        <section className={`${s.section} ${s.dark}`} data-testid="section-tom">
+        <section className={`${s.section} ${s.dark} ${a.night}`} data-testid="section-tom">
           <div className={s.wrap}>
             <div className={a.tom}>
               <div>
@@ -292,7 +293,7 @@ export default function PageContent() {
           </div>
         </section>
 
-        <section className={`${s.section} ${s.dark} ${s.end}`}>
+        <section className={`${s.section} ${s.dark} ${a.night} ${s.end}`}>
           <div className={s.wrap}>
             <h2 className={a.big}>Your first month is free.</h2>
             <p className={s.lead}>Limited-time offer. Send us your business name. We set up your first AI employee in 72 hours.</p>
@@ -311,6 +312,7 @@ export default function PageContent() {
           </div>
         </div>
       </main>
+      <LanguageSwitch current="en" path="/ai-agents" />
       <Footer hideGetInTouch />
     </>
   );

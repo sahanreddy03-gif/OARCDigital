@@ -66,23 +66,23 @@ const layers = [
 const pricing = [
   {
     name: "RevOps Audit",
-    price: "€2,900",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "3-week audit: every revenue tool, every CRM stage, every lifecycle automation. Output: a prioritised remediation roadmap with effort and ROI estimates for each item.",
     cta: "Start with the audit",
   },
   {
     name: "Revenue Engine",
-    price: "€5,900",
-    unit: "/ month",
+    price: "Custom quote",
+    unit: "",
     desc: "Monthly delivery — AI agents, CRM hygiene, lifecycle automation, dashboard, weekly RevOps standup. Observable lift before the end of month one.",
     cta: "Most popular",
     featured: true,
   },
   {
     name: "RevOps Build",
-    price: "€22,000",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "12-week build of a permanent revenue engine — CRM redesign, automation, AI agents, dashboards — handed over to your team with full documentation.",
     cta: "Book a scoping call",
   },
@@ -125,7 +125,7 @@ const revenueAutoFAQs: FAQItem[] = [
   },
   {
     question: "What is the minimum engagement?",
-    answer: "The RevOps Audit is a standalone project at €2,900. There is no minimum retainer commitment — clients who start with the audit and approve the Revenue Engine retainer can cancel with 30 days notice at any point.",
+    answer: "The RevOps Audit is a standalone, custom-priced project. There is no minimum retainer commitment — clients who start with the audit and approve the Revenue Engine retainer can cancel with 30 days notice at any point.",
   },
 ];
 

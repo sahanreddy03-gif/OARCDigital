@@ -178,3 +178,30 @@
 @keyframes rise { from { translate:0 34px; } to { translate:0 0; } }
 @keyframes draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
 @media (prefers-reduced-motion:reduce) { .v:is(.v,#tom) * { transition:none !important; } }
+/* phone reading */
+.v:is(.v,#tom) :global(.tom-kicker) { text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-list) li { display:flex; gap:14px; text-wrap:pretty; }
+.v:is(.v,#tom) :global(.tom-list) li::before { flex:none; margin-right:0; }
+.v:is(.v,#tom) :global(.tom-log) div { text-wrap:pretty; }
+.v:is(.v,#tom) :global(.tom-copy), .v:is(.v,#tom) :global(.tom-card) p, .v:is(.v,#tom) :global(.tom-support) { text-wrap:pretty; }
+/* questions: a clean block summary with a plus on the right, so long ones do not wrap under the triangle */
+.v:is(.v,#tom) :global(.tom-faq) summary { position:relative; display:block; padding-right:68px; list-style:none; cursor:pointer; text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-faq) summary::-webkit-details-marker { display:none; }
+.v:is(.v,#tom) :global(.tom-faq) summary::before, .v:is(.v,#tom) :global(.tom-faq) summary::after { content:""; position:absolute; right:24px; top:50%; width:18px; height:2px; margin-top:-1px; background:var(--night); transition:transform .4s var(--ease); }
+.v:is(.v,#tom) :global(.tom-faq) summary::after { transform:rotate(90deg); }
+.v:is(.v,#tom) :global(.tom-faq) details[open] > summary::after { transform:none; }
+@media (max-width:620px) {
+  .v:is(.v,#tom) :global(.tom-proof-card__status) { font-size:.9375rem; letter-spacing:-.01em; white-space:nowrap; }
+  .v:is(.v,#tom) :global(.tom-proof-card) strong { padding-top:22px; }
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) and (max-width:900px) {
+    .v:is(.v,#tom) :global(.tom-workflow) li:not(:last-child)::after { animation-range:entry 20% cover 28%; }
+    .v:is(.v,#tom) :global(.tom-graph) svg { animation-range:entry 10% cover 34%; }
+  }
+}
+.v:is(.v,#tom) :global(.tom-example__quote), .v:is(.v,#tom) :global(.tom-industry-link) { text-wrap:balance; }
+@media (max-width:639px) {
+  .v:is(.v,#tom) :global(.tom-day) :global(.tom-chain) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .v:is(.v,#tom) :global(.tom-day) :global(.tom-chain) :global(.tom-button) { justify-content:center; padding:12px 8px; }
+}

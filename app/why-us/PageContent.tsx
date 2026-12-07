@@ -573,7 +573,7 @@ export default function PageContent() {
           </h2>
           <div className={s.acts}>
             <Link href="/contact" className={s.btn} data-testid="button-cta">
-              <span>Book the thirty-minute call</span>
+              <span>Book the consultation call</span>
               <i>
                 <ArrowUpRight />
               </i>

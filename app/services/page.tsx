@@ -40,10 +40,11 @@ export default function Page() {
           description="Browse OARC services: creative, AI employees, SEO, automation, H360 hospitality, and more—one Birkirkara team for revenue outcomes."
           faqs={SUPPORTING_PAGE_SCHEMAS["/services"].faqs}
         />
-      <PageContent />
-      <div className={s.quotes}>
-        <ApprovedQuotes quotes={servicesHubQuotes} />
-      </div>
+      <PageContent>
+        <div className={s.quotes}>
+          <ApprovedQuotes quotes={servicesHubQuotes} />
+        </div>
+      </PageContent>
     </>
   );
 }

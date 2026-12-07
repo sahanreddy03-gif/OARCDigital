@@ -68,3 +68,8 @@
 @keyframes fill { from { transform:scaleX(0); } to { transform:none; } }
 @keyframes rise { from { translate:0 46px; } to { translate:0 0; } }
 @media (prefers-reduced-motion:reduce) { .card,.card::before,.card div,.reach a,.linkedin a { transition:none; } }
+/* phone reading */
+@media (max-width:899px) { .reach { gap:8px; } }
+.reach a { display:inline-flex; align-items:center; min-height:46px; }
+@media (max-width:767px) { .small,.list li,.card p,.visit address { font-weight:500; } }
+.small,.list li,.list p,.card p { text-wrap:pretty; }

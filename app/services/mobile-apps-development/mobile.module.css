@@ -139,3 +139,7 @@
 @keyframes fillY { from { transform:scaleY(0); } to { transform:none; } }
 @keyframes swayL { from { transform:translateX(var(--x)) rotate(-7deg); } to { transform:translate(var(--x),-14px) rotate(-8deg); } }
 @keyframes swayR { from { transform:translateX(var(--x)) rotate(7deg); } to { transform:translate(var(--x),-14px) rotate(8deg); } }
+/* phone reading */
+.stores.stores { text-wrap:balance; }
+/* five numbers in two columns: the last one takes the whole line, so no empty corner */
+@media (max-width:767px) { .nums li:last-child { grid-column:1 / -1; display:flex; align-items:baseline; gap:12px; } .nums li:last-child span { margin:0; } }

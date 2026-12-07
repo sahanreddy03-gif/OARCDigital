@@ -29,7 +29,7 @@ const supermarkets: AiSystemContent = {
     h1Highlight: "is-supermarkit tiegħek.",
     sub: "Aġenti tal-intelliġenza artifiċjali (AI), imħarrġin fuq il-ħwienet tiegħek, iwieġbu lil kull klijent, jieħdu ħsieb kull ordni online u jitkellmu mal-fornituri tiegħek. Is-sistema tara l-prezzijiet tal-kompetituri kull filgħodu, tordna qabel ma jitbattlu l-ixkafef, tiċċekkja kull fattura u tmexxi l-offerti, ir-reklami u s-social media tiegħek. Id-deċiżjonijiet li jgħoddu jibqgħu f'idejn il-buyers tiegħek.",
     primaryCta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     note: "L-ewwel xahar b'xejn. Il-marketing inkluż għal żmien limitat. Imwaqqfa u mmexxija mit-tim ta' OARC f'Malta.",
   },
 
@@ -355,7 +355,7 @@ const supermarkets: AiSystemContent = {
     h2Em: "72 siegħa.",
     body: "Niġu aħna, inqabbdu l-linji tat-telefon, il-messaġġi, il-kaxxa u d-data tal-istokk tiegħek, u nwaqqfu l-ewwel parti. Xejn ġdid x'jitgħallmu l-ħaddiema tiegħek.",
     steps: [
-      { when: "Illum", title: "Telefonata ta' 20 minuta", body: "Dwar il-ħwienet tiegħek, il-fornituri tiegħek u fejn qed jintilfu l-ħin u l-flus." },
+      { when: "Illum", title: "Telefonata ta' konsultazzjoni", body: "Dwar il-ħwienet tiegħek, il-fornituri tiegħek u fejn qed jintilfu l-ħin u l-flus." },
       { when: "72 siegħa", title: "L-ewwel sistema tiegħek tkun live", body: "Ġeneralment: kull klijent jieħu tweġiba, u l-prezzijiet tal-kompetituri jiġu ċċekkjati kull filgħodu." },
       { when: "Ġimgħa 2", title: "Il-fornituri u l-istokk imqabbda", body: "L-ordnijiet, il-fatturi, il-listi tal-prezzijiet u l-istokk ta' kull ħanut f'post wieħed." },
       { when: "Kull ġimgħa", title: "Tikber miegħek", body: "Titgħallem dwar il-ħwienet tiegħek, u x-xogħol li jmiss jibda jaħdem." },
@@ -369,7 +369,7 @@ const supermarkets: AiSystemContent = {
       { title: "Solvi xogħol wieħed", body: "Agħżel il-ħaġa li qed tiswik l-aktar u nawtomatizzaw dik biss.", example: "Eżempju: iċċekkja kull fattura tal-fornitur mal-kunsinna." },
       { title: "Aqbad ma' dak li tuża", body: "Żomm il-kaxxa, is-sistema tal-istokk, il-kontabilità u l-ħanut online tiegħek. Aħna naqbdu magħhom.", example: "Eżempju: il-prezzijiet tal-kompetituri jidhru ħdejn tiegħek kull filgħodu." },
       { title: "Is-sistema sħiħa", body: "Dak kollu li hawn f'din il-paġna, mibni madwar il-ħwienet tiegħek, imfassal għalik, u nieħdu ħsiebu aħna.", example: "Eżempju: fornituri, stokk, prezzijiet, klijenti u marketing f'post wieħed." },
-      { title: "Għadek m'intix ċert?", body: "Ħafna sidien mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed imorru l-flus u s-sigħat.", example: "B'xejn. Tieħu 20 minuta." },
+      { title: "Għadek m'intix ċert?", body: "Ħafna sidien mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn qed imorru l-flus u s-sigħat.", example: "Telefonata ta' konsultazzjoni b'xejn." },
     ],
   },
 
@@ -378,7 +378,7 @@ const supermarkets: AiSystemContent = {
     title: "L-ewwel xahar tiegħek b'xejn. Il-marketing inkluż.",
     body: "Inwaqqfuha fi 72 siegħa u nmexxuha miegħek għal xahar. Għal żmien limitat, inmexxu magħha wkoll is-social media u r-reklami tal-prodotti tiegħek, mingħajr ebda spiża żejda. L-ewwel tara r-riżultati fil-ħwienet tiegħek stess.",
     cta: "Ħu x-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     listLabel: "X'tieħu",
     items: [
       { strong: "L-ewwel xahar b'xejn.", rest: "Araha taħdem mal-ħwienet, il-fornituri u l-klijenti tiegħek stess qabel tiddeċiedi." },
@@ -446,7 +446,7 @@ const supermarkets: AiSystemContent = {
     titleEm: "Minn din il-ġimgħa.",
     body: "Ħu l-ewwel xahar b'xejn tiegħek, bil-marketing inkluż għal żmien limitat. Inwaqqfuha għalik fi 72 siegħa.",
     button: "Ħu x-xahar b'xejn tiegħek",
-    secondary: "Ibbukkja telefonata ta' 20 minuta",
+    secondary: "Ibbukkja telefonata ta' konsultazzjoni",
   },
 
   sources: [

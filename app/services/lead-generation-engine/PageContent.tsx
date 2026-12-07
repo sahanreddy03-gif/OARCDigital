@@ -62,20 +62,20 @@ const differentiators = [
 const pricingTiers = [
   {
     name: "Engine Pilot",
-    price: "€2,900",
-    unit: "/ month",
+    price: "Custom quote",
+    unit: "",
     desc: "Single ICP, AI prospecting + qualification + booking. Target: 25 qualified meetings/month after warm-up.",
   },
   {
     name: "Engine Pro",
-    price: "€5,900",
-    unit: "/ month",
+    price: "Custom quote",
+    unit: "",
     desc: "Multi-ICP, multi-channel (email + LinkedIn + web chat). Target: 60+ qualified meetings/month with weekly tuning.",
   },
   {
     name: "Engine Custom Build",
-    price: "€24,000",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "8-week build for bespoke ICP modelling, custom CRM hooks, or integration with your own enrichment stack. Includes 90 days of post-launch tuning.",
   },
 ];
@@ -102,10 +102,10 @@ export default function PageContent() {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">An AI-native engine — not a re-skinned SDR agency</h2>
           <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-            An SDR books 8–15 qualified meetings per month at a fully-loaded cost of €4,000–€6,000. The OARC Lead Generation Engine targets 25–60 qualified meetings per month at €2,900–€5,900 per month. The trade-off is not &quot;AI vs human&quot; — humans are still better at nuanced discovery calls. The trade-off is <strong className="text-white">AI for volume, humans for judgement</strong>.
+            An SDR books 8–15 qualified meetings per month at a fully-loaded cost of €4,000–€6,000. The OARC Lead Generation Engine targets 25–60 qualified meetings per month at a custom price. The trade-off is not &quot;AI vs human&quot; — humans are still better at nuanced discovery calls. The trade-off is <strong className="text-white">AI for volume, humans for judgement</strong>.
           </p>
           <p className="text-zinc-400 leading-relaxed">
-            Production deployments typically replace 1.5–2 SDR seats inside 90 days. The saved budget reinvests in one additional account executive who closes the increased meeting volume. Net result: same headcount cost, materially higher pipeline and closed revenue.
+            Production deployments typically do the work of 1.5–2 SDR seats inside 90 days. The saved budget reinvests in one additional account executive who closes the increased meeting volume. Net result: same headcount cost, materially higher pipeline and closed revenue.
           </p>
         </div>
       </div>

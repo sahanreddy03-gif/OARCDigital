@@ -26,6 +26,7 @@ export default function MobileStickyCTA() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       data-testid="link-mobile-whatsapp"
+      data-lifted={page.startsWith("/ai/") || undefined}
       className={`fixed ${aboveBar ? "bottom-28" : "bottom-6"} left-6 z-[9997] flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-emerald-600 shadow-2xl transition-transform hover:scale-105`}
     >
       <SiWhatsapp className="h-7 w-7 text-white" aria-hidden="true" />

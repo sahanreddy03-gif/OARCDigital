@@ -125,3 +125,12 @@
 }
 @media (prefers-reduced-motion:reduce) { .side, .model, .go, .faq::before { transition:none; } .side:hover, .model:hover, .go:hover { transform:none; } }
 @keyframes fill { from { transform:scaleX(0); } to { transform:none; } }
+/* phone reading */
+.page p, .page li { letter-spacing:0; }
+.page .faq h3 { text-wrap:balance; }
+@media (max-width:767px) {
+  .home, .links { margin-top:6px; }
+  .page .links { line-height:2.2; }
+  .home a, .links a { padding:10px 0; }
+}
+.page p, .page li { text-wrap:pretty; }

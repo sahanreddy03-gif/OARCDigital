@@ -86,3 +86,7 @@
   .page *, .quotes figure { transition:none !important; }
   .page .tile:hover img, .page .tile:hover em svg, .page .services a:hover svg, .quotes figure:hover { transform:none; }
 }
+/* phone reading */
+.page .close p { text-wrap:pretty; }
+.quotes blockquote { text-wrap:pretty; }
+.quotes figcaption { text-wrap:balance; }

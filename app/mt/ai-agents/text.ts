@@ -275,7 +275,7 @@ export const text: AgentsText = {
     ],
     close: ["L-aqwa persuna tiegħek, immultiplikata.", "Taħdem qabel tispiċċa din is-sentenza."],
     btn: "Ibbukkja konsultazzjoni",
-    note: "30 min · nippjanaw l-ewwel impjegat tiegħek · bla obbligu",
+    note: "Telefonata ta' konsultazzjoni · nippjanaw l-ewwel impjegat tiegħek · bla obbligu",
     message: "Hello OARC Digital, nixtieq nibbukkja konsultazzjoni dwar l-impjegati tal-AI",
   },
   channels: {

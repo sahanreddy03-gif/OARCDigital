@@ -124,7 +124,7 @@ export default function SocialStrategyAudit() {
   const tiers = [
     {
       name: "Strategy Sprint",
-      price: "From €2,400",
+      price: "Custom quote",
       cadence: "Project — 2 weeks",
       bullets: [
         "One channel audited in depth",
@@ -136,7 +136,7 @@ export default function SocialStrategyAudit() {
     },
     {
       name: "Strategy & Audit",
-      price: "From €3,900",
+      price: "Custom quote",
       cadence: "Project — 3 weeks",
       featured: true,
       bullets: [
@@ -150,7 +150,7 @@ export default function SocialStrategyAudit() {
     },
     {
       name: "Audit + Implementation Handover",
-      price: "From €5,800",
+      price: "Custom quote",
       cadence: "Project — 7 weeks",
       bullets: [
         "Everything in Strategy & Audit",
@@ -618,7 +618,7 @@ export default function SocialStrategyAudit() {
             Ready for an honest read on your social?
           </h2>
           <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto">
-            Book a 30-minute discovery call. We'll scope the right tier, agree the channels in scope, and send a fixed-fee proposal within 48 hours.
+            Book a consultation call. We'll scope the right tier, agree the channels in scope, and send a fixed-fee proposal within 48 hours.
           </p>
           <Link href="/contact">
             <button

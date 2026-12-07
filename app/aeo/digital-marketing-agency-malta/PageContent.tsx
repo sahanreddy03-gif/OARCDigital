@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
-import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 
 export default function PageContent({
   css,
@@ -46,19 +45,18 @@ export default function PageContent({
       />
       <style dangerouslySetInnerHTML={{ __html: css }} />
       {/* Phones: room under the page for the fixed WhatsApp + Call bar, so it never covers the price, text or footer,
-          and the site's floating chat buttons sit above the bar instead of on it. */}
+          and no floating chat or call button, so nothing sits on "Get my plan" (the bar has WhatsApp and Call). */}
       <style
         dangerouslySetInnerHTML={{
           __html:
             "@media (max-width:760px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}" +
-            '[data-testid=button-open-chat]{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}' +
-            '[data-testid=link-call-float]{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}}' +
+            '[data-testid=button-open-chat],[data-testid=link-call-float]{display:none!important}}' +
             // While a sheet (details form, team drawer) is open, the floating chat buttons stay out of its way.
             'html:has(.veil:not([hidden])) [data-testid=button-open-chat],html:has(.veil:not([hidden])) [data-testid=link-call-float]{display:none!important}',
         }}
       />
-      <div className={scopeClass} dangerouslySetInnerHTML={{ __html: markup }} />
-      <LanguageSwitch current="en" path="/aeo/digital-marketing-agency-malta" />
+      {/* The language script in the markup changes it before React looks at it. */}
+      <div suppressHydrationWarning className={scopeClass} dangerouslySetInnerHTML={{ __html: markup }} />
     </Layout>
   );
 }

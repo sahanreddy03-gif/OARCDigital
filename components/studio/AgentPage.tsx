@@ -23,7 +23,9 @@ const control = [
 /** One AI employee: /ai-agents/[agentId]. The words live in agentPages.ts. */
 export default function AgentPage({ agent }: { agent: AITeamMember }) {
   const p = AGENT_PAGES[agent.id];
-  const free = `https://wa.me/${NAP.whatsappAgentNumber}?text=${encodeURIComponent(`Hi OARC Digital, I want ${agent.name}, your AI ${agent.role.toLowerCase()}, free for a month. My business is: `)}`;
+  // "AI sales agent", but "AI HR agent".
+  const job = agent.role.split(" ").map((w) => (w === w.toUpperCase() ? w : w.toLowerCase())).join(" ");
+  const free = `https://wa.me/${NAP.whatsappAgentNumber}?text=${encodeURIComponent(`Hi OARC Digital, I want ${agent.name}, your AI ${job}, free for a month. My business is: `)}`;
   const pals = p.pals.map((id) => aiTeamMembers.find((x) => x.id === id)!);
   const rest = aiTeamMembers.filter((x) => x.id !== agent.id);
 
@@ -159,7 +161,7 @@ export default function AgentPage({ agent }: { agent: AITeamMember }) {
   return (
     <>
       <JsonLd id={`faq-schema-${agent.id}`} data={buildFAQ(agent.faqs)} />
-      <div className={darkHero ? undefined : g.nav}><MinimalNav theme={darkHero ? "dark" : "light"} showMobileTrigger /></div>
+      <div className={darkHero ? g.navInk : g.nav}><MinimalNav theme={darkHero ? "dark" : "light"} showMobileTrigger /></div>
       <main className={`${s.page} ${s.super} ${g.look}`} style={{ "--hero": look.hero, "--a": look.a, "--b": look.b } as CSSProperties}>
         <section className={`${g.hero} ${darkHero ? g.heroInk : ""}`}>
           <div className={g.heroText}>
@@ -174,12 +176,26 @@ export default function AgentPage({ agent }: { agent: AITeamMember }) {
           <img className={g.face} src={`/images/ai-team/${p.img}-big.webp`} alt={agent.avatarAlt} width={1100} height={1100} fetchPriority="high" />
         </section>
 
+        <section className={`${g.does} ${look.order[0][1] === "paper" ? g.doesFlush : ""}`} data-testid="agent-detail-capabilities">
+          <div className={`${s.wrap} ${g.two} ${g.top}`}>
+            <div>
+              <h2 className={a.big}>What {agent.name} does</h2>
+              <p className={g.about} data-speakable>{agent.description}</p>
+            </div>
+            <div className={g.caps}>
+              <h3>Core capabilities built into this agent</h3>
+              <ul>{agent.capabilities.map((c) => (<li key={c}>{c}</li>))}</ul>
+            </div>
+          </div>
+        </section>
+
         {look.order.map(([block, tone]) => (<Fragment key={block}>{blocks[block](tone)}</Fragment>))}
 
         <section className={s.section}>
           <div className={`${s.wrap} ${s.faq}`}>
             <div>
               <h2 className={s.h2}>Questions about {agent.name}</h2>
+              <p className={g.ask}>Common questions about deploying {agent.name} as your AI {job} in Malta</p>
               <ul className={g.more}>{p.more.map(([href, name]) => (<li key={href}><Link href={href}>{name} <span aria-hidden="true">→</span></Link></li>))}</ul>
             </div>
             <div>{agent.faqs.map((x) => (<details key={x.question}><summary>{x.question}</summary><p className="faq-answer">{x.answer}</p></details>))}</div>
@@ -205,7 +221,7 @@ export default function AgentPage({ agent }: { agent: AITeamMember }) {
           </div>
         </section>
 
-        <section className={`${s.section} ${s.dark} ${s.end}`}>
+        <section className={`${s.section} ${s.dark} ${s.end} ${g.ink}`}>
           <div className={s.wrap}>
             <h2 className={a.big}>{agent.name} is free for a month.</h2>
             <p className={s.lead}>Limited-time offer. Send us your business name and {agent.name} is set up in 72 hours.</p>
