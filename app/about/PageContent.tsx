@@ -5,10 +5,9 @@
 //   2. A discoverable About surface for prospects who type "[agency] about"
 //      or "[agency] founder" — the page exists so that query has a real
 //      destination instead of a 404.
-// Founder visibility is intentionally low per Mr Reddy's preference: no
+// Founder visibility is intentionally low per the founder's preference: no
 // hero photo of him, no homepage promotion, no quotes carved across other
-// pages. Prose uses "Reddy" or "Mr Reddy"; the schema name is the full
-// "Red" form so the LinkedIn entity resolves.
+// pages. Prose and schema both use "Mr Red" (owner rule 2026-12-07).
 
 import Link from "next/link";
 import Layout from "@/components/layout/Layout";
@@ -107,7 +106,7 @@ export default function PageContent() {
           </h2>
           <div>
           <p className={s.bio}>
-            Mr Reddy founded OARC Digital after a decade running creative,
+            Mr Red founded OARC Digital after a decade running creative,
             engineering, and growth teams across Asia and the EU. The thesis
             was simple: a Malta-based studio that does all three properly
             instead of one or another.

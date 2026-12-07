@@ -1,9 +1,8 @@
 // /about — single page where the founder is publicly named (kept small,
-// footer-style, per Mr Reddy's stated low-visibility preference). This page
+// footer-style, per the founder's stated low-visibility preference). This page
 // exists primarily as the Person schema entity anchor (E-E-A-T signal for
-// Google + AI answer engines). Visible prose uses "Reddy" / "Mr Reddy".
-// Schema entity name is the full "Red" form so it resolves
-// cleanly against the LinkedIn vanity URL `/in/sahanoarcdigital`.
+// Google + AI answer engines). Visible prose and the schema entity both use
+// "Mr Red" (owner rule 2026-12-07).
 
 import type { Metadata } from "next";
 import RouteSchema from "@/components/RouteSchema";

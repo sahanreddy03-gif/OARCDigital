@@ -32,11 +32,10 @@ const BASE = "https://oarcdigital.com";
 const ORG_REF = { "@id": `${BASE}/#organization` } as const;
 
 // Founder identity. The Person entity is anchored at `/about` (the single
-// page where Mr Reddy is publicly named — every other surface keeps founder
-// visibility low per his stated preference). Schema name is the full
-// "Red" form so the Person entity resolves cleanly against the
-// LinkedIn vanity URL `/in/sahanoarcdigital`; visible page prose calls him
-// "Reddy" or "Mr Reddy" only.
+// page where the founder is publicly named — every other surface keeps founder
+// visibility low per his stated preference). Owner rule 2026-12-07: the founder
+// is named "Mr Red" everywhere, in the schema and in visible prose. No given
+// name or family name anywhere on the site.
 const FOUNDER_LINKEDIN_DEFAULT = "https://www.linkedin.com/in/sahanoarcdigital";
 const FOUNDER_SAMEAS: string[] = [
   process.env.NEXT_PUBLIC_FOUNDER_LINKEDIN ?? FOUNDER_LINKEDIN_DEFAULT,
@@ -103,9 +102,7 @@ export function buildPerson() {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${BASE}/#founder`,
-    name: "Red",
-    givenName: "Sahan",
-    familyName: "Reddy",
+    name: "Mr Red",
     jobTitle: "Founder",
     worksFor: ORG_REF,
     url: `${BASE}/about`,

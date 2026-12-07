@@ -43,7 +43,7 @@ const whyUsImageObjectSchema = {
 const FOUNDER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Who founded OARC Digital and when?",
-    answer: "OARC Digital was founded in 2023 by Red, after a decade of running creative, engineering, and growth teams across Asia and the European Union. The studio was set up in Birkirkara, Malta, to put three disciplines that Maltese businesses usually have to source separately — creative, AI engineering, and revenue automation — under one roof.",
+    answer: "OARC Digital was founded in 2023 by Mr Red, after a decade of running creative, engineering, and growth teams across Asia and the European Union. The studio was set up in Birkirkara, Malta, to put three disciplines that Maltese businesses usually have to source separately — creative, AI engineering, and revenue automation — under one roof.",
   },
   {
     question: "Where is OARC Digital based?",
@@ -217,14 +217,14 @@ export default function PageContent() {
     "@type": "AboutPage",
     url: PAGE_URL,
     name: TITLE,
-    description: "The founding story, principles, and mission of OARC Digital — a Birkirkara, Malta marketing agency founded in 2023 by Red.",
+    description: "The founding story, principles, and mission of OARC Digital — a Birkirkara, Malta marketing agency founded in 2023 by Mr Red.",
     about: {
       "@type": "Organization",
       name: "OARC Digital",
       url: "https://oarcdigital.com",
       founder: {
         "@type": "Person",
-        name: "Red",
+        name: "Mr Red",
         jobTitle: "Founder & Creative Director",
         worksFor: { "@type": "Organization", name: "OARC Digital" },
       },
@@ -357,7 +357,7 @@ export default function PageContent() {
                 We Saw a<br />Broken System.
               </h2>
               <p className={s.body}>
-                Before founding this Malta marketing agency, Red spent a decade running creative,
+                Before founding this Malta marketing agency, Mr Red spent a decade running creative,
                 engineering, and growth teams across Asia and the EU. The same problem appeared everywhere:
                 brand in one studio, performance in another, engineering in a third — each vendor blaming the
                 others when a launch slipped, and the client paying for all of it. In 2023, the AI-native
@@ -538,7 +538,7 @@ export default function PageContent() {
             The Malta marketing agency that serves them properly cannot move at the pace of a quarterly review.
             So in 2023, we built one that does not.&rdquo;
           </p>
-          <p className={s.by}>Red — Founder, OARC Digital</p>
+          <p className={s.by}>Mr Red — Founder, OARC Digital</p>
           <p className={s.addr}>
             {NAP.streetAddressShort}, {NAP.addressLocality} {NAP.postalCode} · Founded {new Date(ORG_FOUNDING_DATE).getFullYear()}
           </p>

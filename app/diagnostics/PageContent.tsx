@@ -714,7 +714,7 @@ export default function PageContent() {
             </div>
 
             <div className="mt-8 rounded-2xl border border-white/10 bg-zinc-900/30 p-6">
-              <h3 className="text-lg font-bold text-white mb-3">A note from Sahan, OARC founder</h3>
+              <h3 className="text-lg font-bold text-white mb-3">A note from Mr Red, OARC founder</h3>
               <p className="text-sm text-zinc-300 leading-relaxed">
                 The reason these tools are free is honest: the cost of a half-decent diagnostic in
                 Malta has historically been a five-figure consulting brief and a two-month wait. We
