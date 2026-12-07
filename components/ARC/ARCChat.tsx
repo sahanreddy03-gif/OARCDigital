@@ -65,6 +65,8 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
   const [followups, setFollowups]         = useState<string[]>([]);
   const [hasStarted, setHasStarted]       = useState(false);
   const [proactiveLeadSent, setProactiveLeadSent] = useState(false);
+  // Contact details whose send failed: tried again with the visitor's next message.
+  const unsentContactRef = useRef<string | null>(null);
 
   const initialPromptSentRef = useRef(false);
   const messagesEndRef        = useRef<HTMLDivElement>(null);
@@ -117,9 +119,10 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
     setFollowups([]);
 
     // Proactive contact capture
-    const contact = extractContact(messageText);
-    if (contact && !proactiveLeadSent) {
+    const contact = extractContact(messageText) ?? unsentContactRef.current;
+    if (contact && (!proactiveLeadSent || unsentContactRef.current)) {
       setProactiveLeadSent(true);
+      unsentContactRef.current = null;
       void fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -131,8 +134,11 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
           transcript: newMessages.map(m => `${m.isUser ? 'USER' : 'ARC'}: ${m.content}`).join('\n\n'),
         }),
       })
-        .then((res) => { if (res.ok) announceLead('arc-chat'); })
-        .catch(() => {});
+        .then((res) => {
+          if (res.ok) announceLead('arc-chat');
+          else unsentContactRef.current = contact;
+        })
+        .catch(() => { unsentContactRef.current = contact; });
     }
 
     // Fast path: local instant response

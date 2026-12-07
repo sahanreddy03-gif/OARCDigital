@@ -11,6 +11,8 @@ export type EnquiryFields = Record<string, string>;
 const FORMSPREE = "https://formspree.io/f/xlgavdlp";
 const RESEND = "https://api.resend.com/emails";
 const TIMEOUT_MS = 8000;
+const RETRY_WAIT_MS = 400;
+const RETRY_TIMEOUT_MS = 6000;
 
 // Both services reject the whole message when the reply address is not a real email,
 // and `contact` is often a phone number or "phone · email".
@@ -20,9 +22,9 @@ export function emailIn(value: string | undefined): string | undefined {
 
 type Outcome = { ok: boolean; status?: number; reason?: string };
 
-async function attempt(label: string, url: string, init: RequestInit): Promise<Outcome> {
+async function once(label: string, url: string, init: RequestInit, timeout: number): Promise<Outcome> {
   try {
-    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
     if (res.ok) return { ok: true, status: res.status };
     // Log the status and the service's own error code only: contact details must never
     // enter application logs, and a service's error text can quote an address.
@@ -36,6 +38,18 @@ async function attempt(label: string, url: string, init: RequestInit): Promise<O
     console.error(`Enquiry: ${label} could not be reached`);
     return { ok: false };
   }
+}
+
+// A service that is briefly down, busy or slow gets one more try. A refusal (a wrong key,
+// a rejected address) would only be refused again, so it is not repeated.
+async function attempt(label: string, url: string, init: RequestInit): Promise<Outcome> {
+  const first = await once(label, url, init, TIMEOUT_MS);
+  const passing = first.status === undefined || first.status === 429 || first.status >= 500;
+  if (first.ok || !passing) return first;
+  await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
+  const second = await once(`${label} (second try)`, url, init, RETRY_TIMEOUT_MS);
+  if (second.ok) console.error(`Enquiry: ${label} accepted on the second try`);
+  return second;
 }
 
 function viaFormspree(fields: EnquiryFields, subject: string, replyTo?: string) {
