@@ -2,7 +2,7 @@
 .grid { display:grid; gap:14px; margin-top:clamp(32px,4vw,48px); font-family:var(--font-inter-tight),Inter,Arial,sans-serif; }
 .card { --bg:#fff; --fg:#0e0e0e; --hi:#0035ad; display:flex; overflow:hidden; border-radius:20px; background:var(--bg); color:var(--fg); box-shadow:0 0 0 1px rgba(14,14,14,.09); transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s; }
 .card:hover { transform:translateY(-6px); box-shadow:0 22px 44px -22px rgba(14,14,14,.5); }
-.pic { flex:none; width:36%; overflow:hidden; }
+.pic { flex:none; width:36%; overflow:hidden; background:#e3e6dc; }
 .pic img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.22,1,.36,1); }
 .card:hover .pic img { transform:scale(1.07); }
 .body { flex:1; min-width:0; display:flex; flex-direction:column; padding:20px 18px 18px; }

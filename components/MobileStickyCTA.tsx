@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { SiWhatsapp } from "react-icons/si";
 import { whatsappUrl } from "@/lib/utm";
-import { useHomepageFloatingControlsVisibility } from "@/components/useHomepageFloatingControlsVisibility";
 
 /**
  * The round WhatsApp button, bottom left on every page.
@@ -15,9 +14,8 @@ export default function MobileStickyCTA() {
   const pathname = usePathname() ?? "/";
   // The same page in Italian or Maltese follows the same rules.
   const page = pathname.replace(/^\/(it|mt)(?=\/|$)/, "");
-  const show = useHomepageFloatingControlsVisibility();
   // The offer page and the Contact page draw their own WhatsApp buttons, and /pdf pages are for printing.
-  if (!show || page.startsWith("/aeo/digital-marketing-agency-malta") || pathname === "/contact" || page.startsWith("/pdf")) return null;
+  if (page.startsWith("/aeo/digital-marketing-agency-malta") || pathname === "/contact" || page.startsWith("/pdf")) return null;
   // These pages keep a bar along the bottom, so the button sits above it.
   const aboveBar = page.startsWith("/h360") || page.startsWith("/ai/");
 

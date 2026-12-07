@@ -14,16 +14,19 @@ export default function LocalePage({
   locale,
   path,
   navTheme = "dark",
+  showNavLogo = true,
   children,
 }: {
   locale: Locale;
   /** The ENGLISH path of this page, for example "/contact". */
   path: string;
   navTheme?: "dark" | "light";
+  /** Off on the homepage. */
+  showNavLogo?: boolean;
   children: ReactNode;
 }) {
   return (
-    <Layout navTheme={navTheme} showFooter={false}>
+    <Layout navTheme={navTheme} showFooter={false} showNavLogo={showNavLogo}>
       <meta httpEquiv="content-language" content={locale} />
       <HtmlLang locale={locale} />
       {locale === "mt" && <MalteseFonts />}

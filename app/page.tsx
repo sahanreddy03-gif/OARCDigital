@@ -91,7 +91,7 @@ export default function Page() {
   };
 
   return (
-    <Layout>
+    <Layout showNavLogo={false}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoJsonLd) }}

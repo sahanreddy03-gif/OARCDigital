@@ -1,0 +1,40 @@
+/* Homepage "Our work in Malta": dark green, yellow highlight, big pictures, brands that keep moving. */
+.work { background:#0a211f; color:#fff; padding:clamp(64px,7vw,110px) 0; font-family:var(--font-inter-tight),Inter,Arial,sans-serif; overflow:hidden; }
+.wrap { max-width:1260px; margin:0 auto; padding:0 clamp(16px,2.8vw,40px); }
+.top { display:flex; flex-direction:column; gap:22px; }
+.top h2 { font-family:inherit; font-size:clamp(2.9rem,6.2vw,5.4rem); line-height:.98; letter-spacing:-.045em; font-weight:500; }
+.top h2 em { font-family:var(--font-instrument-serif),Georgia,serif; font-style:italic; font-weight:400; letter-spacing:-.02em; color:#f9ff84; }
+.links { display:flex; flex-wrap:wrap; gap:12px; font-size:1.02rem; font-weight:600; }
+.links a { padding:14px 22px; border-radius:999px; border:1.5px solid rgba(255,255,255,.6); transition:background .25s,color .25s,border-color .25s; }
+.links a:last-child { background:#f9ff84; border-color:#f9ff84; color:#0a211f; }
+.links a:hover { background:#fff; border-color:#fff; color:#0a211f; }
+
+.brands { margin:clamp(30px,4vw,52px) 0; padding:26px 0; border-block:1px solid rgba(255,255,255,.2); overflow:hidden; }
+.run { display:flex; width:max-content; animation:run 26s linear infinite; }
+.run div { display:flex; align-items:center; gap:clamp(52px,6vw,96px); padding-right:clamp(52px,6vw,96px); }
+.run img { height:clamp(34px,3.4vw,46px); width:auto; max-width:none; filter:brightness(0) invert(1); }
+@keyframes run { from { transform:translateX(-50%); } to { transform:none; } }
+
+.tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.tiles a { position:relative; overflow:hidden; border-radius:20px; background:#16332f; aspect-ratio:4/5; }
+.tiles a:first-child { grid-column:1/-1; aspect-ratio:1; }
+.tiles img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; transition:transform 1s cubic-bezier(.22,1,.36,1); }
+.tiles a:hover img { transform:scale(1.05); }
+.tiles a::after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.82)); }
+.name { position:absolute; z-index:1; inset:auto 18px 18px; font-size:clamp(1.2rem,2.2vw,1.9rem); line-height:1.1; letter-spacing:-.025em; font-weight:600; }
+
+.quotes { margin-top:14px; display:grid; gap:14px; }
+.quotes figure { padding:clamp(24px,2.6vw,36px); border-radius:20px; background:#17352f; }
+.quotes blockquote { font-size:clamp(1.3rem,1.9vw,1.65rem); line-height:1.28; letter-spacing:-.02em; font-weight:500; text-wrap:pretty; }
+.quotes figcaption { margin-top:16px; font-size:1.05rem; color:#f9ff84; }
+
+@media (min-width:768px) {
+  .top { flex-direction:row; align-items:flex-end; justify-content:space-between; }
+  .tiles { display:flex; height:clamp(460px,44vw,620px); }
+  .tiles a,.tiles a:first-child { aspect-ratio:auto; flex:1 1 0; transition:flex-grow .6s cubic-bezier(.22,1,.36,1); }
+  .tiles a:first-child { flex-grow:1.7; }
+  .tiles:hover a { flex-grow:1; }
+  .tiles a:hover { flex-grow:1.7; }
+  .quotes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) { .tiles a,.tiles img { transition:none; } .run { animation-duration:90s; } }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import w from "@/components/home/work.module.css";
 import { homepageQuotes } from "@/lib/reviews/approvedQuotes";
 
 /**
@@ -11,7 +12,7 @@ const LOGOS = [
   { name: "Kreta", src: "/brand-logos/recreated/kreta.svg" },
   { name: "BrewDog", src: "/brand-logos/normalized/brewdog.png" },
   { name: "32Red", src: "/brand-logos/normalized/32red.png" },
-  { name: "The Alchemist", src: "/brand-logos/recreated/alchemist.svg" },
+  { name: "Dishoom", src: "/brand-logos/normalized/dishoom.png" },
   { name: "Palino", src: "/brand-logos/normalized/palino.png" },
 ] as const;
 
@@ -36,77 +37,53 @@ const WORK = [
   },
 ] as const;
 
-const serif = { fontFamily: "var(--font-instrument-serif), Georgia, serif" };
-
 export default function HomepageOurWork() {
   return (
-    <section
-      id="homepage-work"
-      aria-labelledby="homepage-work-title"
-      className="bg-[#0E0E0E] px-4 py-16 text-[#F7F9F2] md:px-10 md:py-24"
-    >
-      <div className="mx-auto max-w-[1180px]">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2
-            id="homepage-work-title"
-            className="text-[clamp(2.4rem,5vw,3.9rem)] font-semibold leading-none tracking-[-0.045em]"
-          >
-            Our work <em className="font-normal tracking-[-0.02em]" style={serif}>in Malta.</em>
+    <section id="homepage-work" aria-labelledby="homepage-work-title" className={w.work}>
+      <div className={w.wrap}>
+        <div className={w.top}>
+          <h2 id="homepage-work-title">
+            Our work <em>in Malta.</em>
           </h2>
-          <div className="flex flex-wrap gap-6 text-sm font-semibold">
-            <Link href="/videos/oarc-digital-malta-film" className="border-b border-[#F7F9F2]/30 pb-1 hover:border-[#F7F9F2]">
+          <div className={w.links}>
+            <Link href="/videos/oarc-digital-malta-film">
               ▶ Watch our film
             </Link>
-            <Link href="/our-work" className="border-b border-[#F7F9F2]/30 pb-1 hover:border-[#F7F9F2]">
+            <Link href="/our-work">
               View all work →
             </Link>
           </div>
         </div>
+      </div>
 
-        <div className="my-10 flex flex-wrap items-center justify-center gap-6 border-y border-white/10 py-7 md:my-12 md:justify-between md:gap-10">
-          {LOGOS.map((logo) => (
-            <img
-              key={logo.name}
-              src={logo.src}
-              alt={logo.name}
-              loading="lazy"
-              decoding="async"
-              className="h-[22px] w-auto opacity-75 brightness-0 invert md:h-[30px]"
-            />
+      {/* The brands keep moving, left to right; the second half is the seamless repeat. */}
+      <div className={w.brands}>
+        <div className={w.run}>
+          {[0, 1].map((half) => (
+            <div key={half} aria-hidden={half === 1}>
+              {[...LOGOS, ...LOGOS].map((logo, i) => (
+                <img key={`${logo.name}-${i}`} src={logo.src} alt={half === 0 && i < LOGOS.length ? logo.name : ""} decoding="async" />
+              ))}
+            </div>
           ))}
         </div>
+      </div>
 
-        <div className="group/work grid grid-cols-2 gap-3.5 md:flex md:h-[520px]">
-          {WORK.map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`group relative overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:aspect-auto md:h-full md:basis-0 md:hover:!grow-[1.7] bg-[#1F1F1F] ${
-                index === 0 ? "col-span-2 aspect-[16/10] md:grow-[1.7] md:group-hover/work:grow" : "aspect-[4/5] md:grow"
-              }`}
-            >
-              <img
-                src={item.image}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-              <span className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-black/70" aria-hidden="true" />
-              <span className="absolute inset-x-4 bottom-3.5 text-base font-semibold [text-shadow:0_2px_10px_rgba(0,0,0,.6)] md:text-lg">
-                {item.title}
-              </span>
+      <div className={w.wrap}>
+        <div className={w.tiles}>
+          {WORK.map((item) => (
+            <Link key={item.href} href={item.href}>
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <span className={w.name}>{item.title}</span>
             </Link>
           ))}
         </div>
 
-        <div className="mt-3.5 grid gap-3.5 md:grid-cols-2">
+        <div className={w.quotes}>
           {homepageQuotes.map((item) => (
-            <figure key={item.quote} className="rounded-2xl bg-[#1F1F1F] p-6 md:p-7">
-              <blockquote className="text-[22px] leading-[1.2] md:text-2xl" style={serif}>
-                “{item.quote}”
-              </blockquote>
-              <figcaption className="mt-3.5 text-sm text-[#F7F9F2]/60">{item.credit.replace(" — ", ", ")}</figcaption>
+            <figure key={item.quote}>
+              <blockquote>“{item.quote}”</blockquote>
+              <figcaption>{item.credit.replace(" — ", ", ")}</figcaption>
             </figure>
           ))}
         </div>

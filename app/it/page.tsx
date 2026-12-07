@@ -78,7 +78,7 @@ export default function Page() {
   };
 
   return (
-    <LocalePage locale={LOCALE} path={PATH}>
+    <LocalePage locale={LOCALE} path={PATH} showNavLogo={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoJsonLd) }} />
       <LocaleSchema locale={LOCALE} path={PATH} title={TITLE} description={DESCRIPTION} faqs={faqs} />
       {/* Same structure as app/page.tsx. overflow-x is intentionally NOT set here: an
