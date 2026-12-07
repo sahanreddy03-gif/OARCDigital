@@ -11,8 +11,9 @@
 // - Accept: Google Consent Mode -> granted, Meta Pixel loads (PageView + page events).
 // - Reject: Google stays denied, nothing from Meta ever loads.
 // - Any element with data-cookie-settings (footer "Cookie settings") reopens the banner.
-// - Contact clicks (WhatsApp / call / Instagram DM) are caught by ONE delegated listener,
-//   and form leads arrive as the window event "oarc:lead" ({ detail: { form } }).
+// - Contact clicks (WhatsApp / call / Instagram DM) and "Get my plan" buttons
+//   ([data-get-my-plan]) are caught by ONE delegated listener, and form leads arrive as the
+//   window event "oarc:lead" ({ detail: { form } }).
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -22,7 +23,7 @@ import {
   updateGoogleConsent,
   type ConsentChoice,
 } from "@/lib/tracking/consent";
-import { loadMetaPixel, revokeMetaPixel, trackMeta } from "@/lib/tracking/metaPixel";
+import { loadMetaPixel, revokeMetaPixel, takeLeadId, trackMeta, trackMetaCustom } from "@/lib/tracking/metaPixel";
 
 const OFFER_PAGE = /^\/(?:it\/|mt\/)?aeo\/digital-marketing-agency-malta\/?$/;
 
@@ -54,7 +55,7 @@ function contactChannel(href: string): string | null {
   const h = href.toLowerCase();
   if (h.startsWith("tel:")) return "call";
   if (h.includes("wa.me/") || h.includes("api.whatsapp.com") || h.includes("whatsapp.com/send")) return "whatsapp";
-  if (h.includes("ig.me/") || h.includes("instagram.com/direct")) return "instagram";
+  if (h.includes("ig.me/") || h.includes("instagram.com/direct") || h.includes("instagram.com/oarcdigital")) return "instagram";
   return null;
 }
 
@@ -90,8 +91,9 @@ function pageEvents(pathname: string) {
 export default function ConsentManager() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
-  // Where the card sits: px above the bottom edge, and its left/right edges.
-  const [place, setPlace] = useState<{ bottom: number; left: number; right: number } | null>(null);
+  // Where the card sits: px above the bottom edge, and its left/right edges. `aside` hides it
+  // for as long as it would sit on a "Get my plan" button.
+  const [place, setPlace] = useState<{ bottom: number; left: number; right: number; aside: boolean } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const consent = useRef<ConsentChoice | null>(null);
   const lastTrackedPath = useRef<string | null>(null);
@@ -155,6 +157,11 @@ export default function ConsentManager() {
         return;
       }
       if (consent.current !== "granted") return;
+      // Enter in the last form also arrives here, as one click on its button.
+      if (target.closest("[data-get-my-plan]")) {
+        trackMetaCustom("GetMyPlan", { content_name: "500 offer page" });
+        return;
+      }
       const a = target.closest("a[href]");
       if (!a) return;
       const channel = contactChannel(a.getAttribute("href") || "");
@@ -163,7 +170,7 @@ export default function ConsentManager() {
     const onLead = (e: Event) => {
       if (consent.current !== "granted") return;
       const form = (e as CustomEvent<{ form?: unknown }>).detail?.form;
-      trackMeta("Lead", { content_name: typeof form === "string" && form ? form : "form" });
+      trackMeta("Lead", { content_name: typeof form === "string" && form ? form : "form" }, takeLeadId());
     };
     const onOpen = () => setOpen(true);
     document.addEventListener("click", onClick, true);
@@ -234,7 +241,18 @@ export default function ConsentManager() {
         }
       }
       const inset = vw - right;
-      setPlace((p) => (p && p.bottom === bottom && p.left === left && p.right === inset ? p : { bottom, left, right: inset }));
+      // The card's box, with 8px of air, against every "Get my plan" button on screen.
+      const cardBottom = vh - bottom + 8;
+      const cardTop = vh - bottom - (card?.offsetHeight ?? 0) - 8;
+      const aside = Array.from(document.querySelectorAll("[data-get-my-plan]")).some((el) => {
+        const b = el.getBoundingClientRect();
+        return b.width > 0 && b.top < cardBottom && b.bottom > cardTop && b.left < right + 8 && b.right > left - 8;
+      });
+      setPlace((p) =>
+        p && p.bottom === bottom && p.left === left && p.right === inset && p.aside === aside
+          ? p
+          : { bottom, left, right: inset, aside },
+      );
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(measure);
@@ -286,7 +304,13 @@ export default function ConsentManager() {
       className="fixed left-3 right-3 z-[10000] rounded-xl border border-zinc-200 bg-white px-3 py-2 text-zinc-700 shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:left-5 sm:right-auto sm:w-[340px]"
       style={
         place
-          ? { bottom: `calc(env(safe-area-inset-bottom, 0px) + ${place.bottom}px)`, left: place.left, right: place.right, width: "auto" }
+          ? {
+              bottom: `calc(env(safe-area-inset-bottom, 0px) + ${place.bottom}px)`,
+              left: place.left,
+              right: place.right,
+              width: "auto",
+              visibility: place.aside ? "hidden" : undefined,
+            }
           : { bottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)" }
       }
     >
