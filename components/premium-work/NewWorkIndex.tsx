@@ -4,6 +4,7 @@ import WorkGrid, { type WorkCard } from "@/components/premium-work/WorkGrid";
 import { getCaseFull } from "@/lib/data/premium-work/caseFull";
 import mediaFiles from "@/lib/data/premium-work/caseMedia.json";
 import { bookingUrl, whatsappUrl } from "@/lib/utm";
+import s from "./workindex.module.css";
 
 /**
  * The Our Work index: one title, industry filters, one big picture per brand.
@@ -86,8 +87,8 @@ export default function NewWorkIndex() {
   const cards = buildCards();
 
   return (
-    <div className="wx" id="our-work-top">
-      <header className="wx-hero">
+    <div className={s.page} id="our-work-top">
+      <header className={s.hero}>
         <h1>
           Our work<span aria-hidden="true">.</span>
         </h1>
@@ -96,11 +97,11 @@ export default function NewWorkIndex() {
         </p>
       </header>
 
-      <section className="wx-work" aria-label="Projects">
+      <section aria-label="Projects">
         <WorkGrid cards={cards} groups={[...GROUPS]} />
       </section>
 
-      <section className="wx-services" aria-labelledby="wx-services-title">
+      <section className={s.services} aria-labelledby="wx-services-title">
         <h2 id="wx-services-title">What we do</h2>
         <nav aria-label="OARC Digital services">
           {SERVICES.map((service) => (
@@ -112,15 +113,15 @@ export default function NewWorkIndex() {
         </nav>
       </section>
 
-      <section className="wx-close" id="our-work-contact">
+      <section className={s.close} id="our-work-contact">
         <h2>Want results like these?</h2>
         <p>Tell us what you want to grow. A 20-minute call is enough to start.</p>
-        <div>
+        <div className={s.buttons}>
           <a href={bookingUrl("/our-work")} target="_blank" rel="noopener noreferrer">
             Book a 20-minute call <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a
-            className="wx-alt"
+            className={s.alt}
             href={whatsappUrl("/our-work", "Hi OARC Digital, I saw your work and want results like these.")}
             target="_blank"
             rel="noopener noreferrer"

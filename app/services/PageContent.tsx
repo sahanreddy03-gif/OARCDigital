@@ -3,12 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Sparkles, Users, TrendingUp, ChevronDown, Bot, Code2, Palette } from 'lucide-react';
 import Link from "next/link";
-import { m, useScroll, useTransform, useInView } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { getAllCategories } from '@/config/servicesConfig';
 import Layout from '@/components/layout/Layout';
 import { supportingPagesSEO } from '@/data/seoMetadata';
 import { buildServicesShellGraph } from '@/lib/schema/shellSchemas';
 import RelatedServices from '@/components/RelatedServices';
+import s from './services.module.css';
 const heroImg = "/images/optimized/team-group-photo.webp";
 const creativeImg = "/attached_assets/837b9d2d4233bb346c214826035215a37160c085-3840x1432_1763049729526.avif";
 const automationImg = "/attached_assets/pexels-mikael-blomkvist-6476783_(1)_1765732245944.jpg";
@@ -61,30 +62,9 @@ const categoryTaglines: Record<string, string> = {
   'development': 'Build custom AI solutions and software that scales.',
 };
 
-function AnimatedCounterInline({ value, suffix = '', isInView }: { value: number; suffix?: string; isInView: boolean }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    let start = 0;
-    const duration = 2000;
-    const increment = value / (duration / 16);
-
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-
-    return () => clearInterval(timer);
-  }, [isInView, value]);
-
-  return <span>{count}{suffix}</span>;
+/** The real number is in the first HTML, so it never reads "0%" while scripts load. */
+function AnimatedCounterInline({ value, suffix = '' }: { value: number; suffix?: string }) {
+  return <span>{value}{suffix}</span>;
 }
 
 export default function PageContent() {
@@ -108,7 +88,6 @@ export default function PageContent() {
   });
 
   const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
 
   const activeColor = categoryColors[activeCategory] || categoryColors.creativeDesign;
   const activeCategoryData = categories.find(c => c.id === activeCategory);
@@ -145,20 +124,19 @@ export default function PageContent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServicesShellGraph()) }}
       />
       
-      <div className="min-h-screen bg-black text-white overflow-x-hidden">
+      <div className={s.page}>
 
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className={s.hero}>
         <m.div 
           style={{ y: heroY }}
-          className="absolute inset-0"
+          className={s.heroPic}
         >
           <img 
             src={heroImg}
             alt="Digital Technology Background"
-            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-zinc-900/70 to-black/95 z-10"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+          <div className={s.heroFade}></div>
+          <div className={s.glow}></div>
           <m.div
             animate={{
               scale: [1, 1.3, 1],
@@ -169,7 +147,7 @@ export default function PageContent() {
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="absolute top-1/4 left-1/4 w-[550px] h-[550px] bg-gradient-to-r from-[#c4ff4d]/20 to-lime-500/15 rounded-full blur-3xl"
+            className={s.glow}
           ></m.div>
           <m.div
             animate={{
@@ -182,7 +160,7 @@ export default function PageContent() {
               ease: "easeInOut",
               delay: 1
             }}
-            className="absolute bottom-1/4 right-1/4 w-[550px] h-[550px] bg-gradient-to-r from-orange-500/20 to-amber-500/15 rounded-full blur-3xl"
+            className={s.glow}
           ></m.div>
           <m.div
             animate={{
@@ -195,51 +173,46 @@ export default function PageContent() {
               ease: "easeInOut",
               delay: 2
             }}
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-[#c4ff4d]/15 to-green-500/10 rounded-full blur-3xl"
+            className={s.glow}
           ></m.div>
         </m.div>
 
         <m.div 
-          style={{ opacity: heroOpacity }}
-          className="relative z-20 text-center px-6 max-w-6xl mx-auto"
+          className={s.heroCopy}
         >
           <m.h1 
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-display font-black mb-8 tracking-tight"
           >
-            <span className="text-white">
+            <span>
               Digital marketing &amp; AI services Malta — pick the job to fix
             </span>
           </m.h1>
 
           <m.p 
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-12 leading-relaxed"
           >
             Creative and growth services, AI agents, software development, and three specialist AI services—organised by the job you need done.
           </m.p>
 
           <m.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className={s.actions}
           >
             <Link href="/contact">
               <m.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative px-8 py-4 bg-white rounded-full font-semibold text-sm overflow-hidden text-zinc-900"
+                className={s.primary}
                 data-testid="button-start-project"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  Start Your Project
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
+                Start Your Project
+                <ArrowRight />
               </m.button>
             </Link>
             <m.button
@@ -249,7 +222,7 @@ export default function PageContent() {
                 const element = document.getElementById('services-section');
                 element?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-8 py-4 bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 rounded-full font-semibold text-sm transition-all text-white"
+              className={s.ghost}
               data-testid="button-explore-services"
             >
               Explore Services
@@ -257,13 +230,13 @@ export default function PageContent() {
           </m.div>
 
           <m.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/70"
+            className={s.quick}
           >
-            <Link href="/voice-ai-worker" className="hover:text-[#c4ff4d]">Voice AI Worker →</Link>
-            <a href="#specialist-ai" className="hover:text-white">3 standalone specialist AI services ↓</a>
+            <Link href="/voice-ai-worker">Voice AI Worker →</Link>
+            <a href="#specialist-ai">3 standalone specialist AI services ↓</a>
           </m.div>
         </m.div>
 
@@ -276,46 +249,44 @@ export default function PageContent() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20"
+          className={s.chevron}
         >
-          <ChevronDown className="w-8 h-8 text-white/50" />
+          <ChevronDown />
         </m.div>
       </section>
 
-      <section className="py-20 px-6 bg-zinc-950 relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
+      <section className={s.stats}>
+        <div className={s.glow}></div>
+        <div className={s.glow}></div>
         
-        <div className="max-w-5xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <div className={s.statGrid}>
             {[
               { value: 26, suffix: '+', label: 'Specialized Solutions' },
               { value: null, suffix: '', label: 'Performance-Driven Insights', textOnly: true },
               { value: 98, suffix: '%', label: 'Client Retention' }
             ].map((stat, index) => {
               const ref = useRef<HTMLDivElement>(null);
-              const isInView = useInView(ref, { once: true });
               
               return (
                 <m.div
                   key={stat.label}
                   ref={ref}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="text-center"
                   data-testid={`stat-${index}`}
                 >
-                  <div className="text-5xl md:text-6xl font-black text-white mb-3">
+                  <div className={s.num}>
                     {stat.textOnly ? (
-                      <span className="text-3xl md:text-4xl">{stat.label}</span>
+                      <span className={s.words}>{stat.label}</span>
                     ) : (
-                      <AnimatedCounterInline value={stat.value!} suffix={stat.suffix} isInView={isInView} />
+                      <AnimatedCounterInline value={stat.value!} suffix={stat.suffix} />
                     )}
                   </div>
                   {!stat.textOnly && (
-                    <div className="text-sm text-zinc-500 font-medium uppercase tracking-wider">{stat.label}</div>
+                    <div className={s.label}>{stat.label}</div>
                   )}
                 </m.div>
               );
@@ -324,38 +295,42 @@ export default function PageContent() {
         </div>
       </section>
 
-      <section id="services-section" className="py-24 px-6 bg-zinc-950 relative overflow-hidden">
-        <div className="absolute top-20 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
-        <div className="absolute bottom-20 left-10 w-80 h-80 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
+      <section id="services-section" className={s.services}>
+        <div className={s.glow}></div>
+        <div className={s.glow}></div>
         
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className={s.wrap}>
           <m.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className={s.head}
           >
-            <span className="inline-block px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs font-semibold text-white/60 uppercase tracking-[0.2em] mb-6">
+            <div>
+            <span className={s.tag}>
               Our Capabilities
             </span>
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-5">
+            <h2>
               Services Designed for Growth
             </h2>
-            <p className="text-lg text-zinc-400 max-w-3xl mx-auto">
+            </div>
+            <div>
+            <p>
               Choose the type of help you need. Voice AI Worker is configured for ten industries; our specialist AI services solve three specific business, shopping, and employee-support needs.
             </p>
-            <p className="mt-4 text-lg text-zinc-400 max-w-3xl mx-auto">
-              Every service on this page is delivered by one of 8 departments at <Link href="/" className="font-medium text-white underline underline-offset-4 hover:text-orange-400" data-testid="link-home-context">OARC Digital</Link>, a marketing agency in Malta.
+            <p>
+              Every service on this page is delivered by one of 8 departments at <Link href="/" data-testid="link-home-context">OARC Digital</Link>, a marketing agency in Malta.
             </p>
-            <div id="specialist-ai" className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
-              <Link href="/voice-ai-worker" className="text-white hover:text-[#c4ff4d]">Voice AI Worker →</Link>
-              <Link href="/services/custom-ai-agents" className="text-zinc-400 hover:text-white">Custom AI Agents</Link>
-              <Link href="/services/conversational-commerce" className="text-zinc-400 hover:text-white">Conversational Commerce</Link>
-              <Link href="/services/ai-employee-service-desk" className="text-zinc-400 hover:text-white">AI Concierge</Link>
+            <div id="specialist-ai" className={s.spec}>
+              <Link href="/voice-ai-worker">Voice AI Worker →</Link>
+              <Link href="/services/custom-ai-agents">Custom AI Agents</Link>
+              <Link href="/services/conversational-commerce">Conversational Commerce</Link>
+              <Link href="/services/ai-employee-service-desk">AI Concierge</Link>
+            </div>
             </div>
           </m.div>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-16">
+          <div className={s.tabs}>
             {categories.map((category) => {
               const Icon = categoryIcons[category.id] || Sparkles;
               const isActive = activeCategory === category.id;
@@ -366,15 +341,11 @@ export default function PageContent() {
                   onClick={() => handleCategoryChange(category.id)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`relative group px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all ${
-                    isActive 
-                      ? 'bg-white text-zinc-900' 
-                      : 'bg-white/5 border border-white/10 text-white/70 hover:bg-white/10 hover:text-white'
-                  }`}
+                  className={isActive ? `${s.tab} ${s.tabOn}` : s.tab}
                   data-testid={`tab-${category.id}`}
                 >
-                  <span className="relative z-10 flex items-center gap-3">
-                    <Icon className="w-5 h-5" />
+                  <span>
+                    <Icon />
                     {category.title}
                   </span>
                 </m.button>
@@ -385,37 +356,35 @@ export default function PageContent() {
           {activeCategoryData && (
             <m.div
               key={activeCategory}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="space-y-16"
             >
-              <div className="relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden">
+              <div className={s.feature}>
                 <img 
                   src={categoryImages[activeCategory] || creativeImg}
                   alt={activeCategoryData.title}
-                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent flex items-end">
-                  <div className="p-8 md:p-12 w-full">
+                <div className={s.featureCopy}>
+                  <div>
                     <m.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={false}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
                     >
-                      <p className="text-xs text-white/60 font-semibold mb-3 uppercase tracking-[0.2em]">
+                      <p>
                         {categoryTaglines[activeCategory] || 'Transform your business'}
                       </p>
-                      <h3 className="text-3xl md:text-4xl font-black mb-6 text-white">
+                      <h3>
                         {activeCategoryData.featured.title}
                       </h3>
                       <Link href={`/services/${activeCategoryData.featured.route || activeCategoryData.featured.slug}`}>
                         <button
-                          className="px-6 py-3 bg-white rounded-full font-semibold text-sm text-zinc-900 hover:scale-105 transition-transform inline-flex items-center gap-2"
+                          className={s.primary}
                           data-testid={`button-featured-${activeCategoryData.featured.slug}`}
                         >
                           Discover More
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight />
                         </button>
                       </Link>
                     </m.div>
@@ -423,7 +392,7 @@ export default function PageContent() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className={s.cards}>
                 {getUniqueServices(activeCategoryData).map((service, index) => {
                   const ServiceIcon = service.icon;
                   const bgImage = categoryImages[activeCategory] || creativeImg;
@@ -431,49 +400,49 @@ export default function PageContent() {
                   return (
                     <Link key={service.slug} href={`/services/${service.route || service.slug}`}>
                       <m.div
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        className="group relative h-full p-6 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-zinc-600 transition-all cursor-pointer overflow-hidden"
+                        className={s.card}
                         data-testid={`card-service-${service.slug}`}
                       >
                         <div 
-                          className="absolute inset-0 opacity-[0.04] group-hover:opacity-[0.08] transition-opacity duration-500"
+                          className={s.cardPic}
                           style={{
                             backgroundImage: `url(${bgImage})`,
                             backgroundSize: 'cover',
                             backgroundPosition: 'center',
                           }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-br from-zinc-900/80 to-zinc-900/95" />
+                        <div className={s.glow} />
                         
-                        <div className="relative z-10">
+                        <div className={s.cardBody}>
                           {ServiceIcon && (
-                            <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
-                              <ServiceIcon className="w-7 h-7 text-white" />
+                            <div className={s.icon}>
+                              <ServiceIcon />
                             </div>
                           )}
                           
-                          <div className="flex items-start justify-between gap-3 mb-3">
-                            <h4 className="text-xl font-bold text-white group-hover:text-white transition-colors">
+                          <div className={s.cardTitle}>
+                            <h4>
                               {service.title}
                             </h4>
                             {service.badge && (
-                              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-white/10 text-white/70 border border-white/10 flex-shrink-0">
+                              <span className={s.badge}>
                                 {service.badge}
                               </span>
                             )}
                           </div>
 
                           {service.description && (
-                            <p className="text-sm text-zinc-400 mb-5 line-clamp-2">
+                            <p>
                               {service.description}
                             </p>
                           )}
                           
-                          <div className="flex items-center gap-2 text-white/60 group-hover:text-white text-sm font-semibold transition-colors">
+                          <div className={s.discover}>
                             Discover More
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight />
                           </div>
                         </div>
                       </m.div>
@@ -486,31 +455,31 @@ export default function PageContent() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-zinc-950 relative overflow-hidden">
-        <div className="absolute top-10 left-1/3 w-72 h-72 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
-        <div className="absolute bottom-10 right-1/3 w-64 h-64 bg-white/5 rounded-full blur-3xl motion-reduce:hidden"></div>
+      <section className={s.cta}>
+        <div className={s.glow}></div>
+        <div className={s.glow}></div>
         
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+        <div className={s.wrap}>
           <m.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
+            <h2>
               Ready to Transform Your Business?
             </h2>
-            <p className="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto">
+            <p>
               Connect with our team to explore tailored strategies that drive measurable results.
             </p>
             <Link href="/contact">
               <m.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-4 bg-white rounded-full font-semibold text-sm text-zinc-900 inline-flex items-center gap-2"
+                className={s.primary}
                 data-testid="button-get-started-footer"
               >
                 Begin Your Journey
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight />
               </m.button>
             </Link>
           </m.div>
@@ -519,7 +488,9 @@ export default function PageContent() {
 
       </div>
 
-      <RelatedServices slug="/services" />
+      <div className={s.related}>
+        <RelatedServices slug="/services" />
+      </div>
     </Layout>
   );
 }

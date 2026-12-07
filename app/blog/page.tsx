@@ -30,6 +30,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import Link from "next/link";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
+import s from "./blog.module.css";
 
 
 interface BlogPost {
@@ -353,15 +354,15 @@ export default function Page() {
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedSchema) }} />
       
-      <main className="min-h-screen">
+      <main className={s.page}>
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-zinc-900 via-neutral-900 to-zinc-950 text-white py-24 md:py-32">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                OARC Digital blog — practical AI marketing and growth
+        <section className={s.hero}>
+          <div className={s.wrap}>
+            <div>
+              <h1>
+                OARC Digital blog — <em>practical AI marketing and growth</em>
               </h1>
-              <p className="text-xl text-zinc-300">
+              <p>
                 Expert insights on AI marketing, creative excellence, and revenue growth strategies
               </p>
             </div>
@@ -369,42 +370,41 @@ export default function Page() {
         </section>
         
         {/* Featured Post */}
-        <section className="py-12 bg-background border-b">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-sm uppercase tracking-wider text-green-600 font-semibold mb-3">
+        <section className={s.featured}>
+          <div className={s.wrap}>
+            <div className={s.label}>
               Featured Article
             </div>
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="aspect-video rounded-lg overflow-hidden">
+            <div className={s.featGrid}>
+              <div className={s.shot}>
                 <img 
                   src={featuredPost.image} 
                   alt={featuredPost.title}
-                  className="w-full h-full object-cover"
                   loading="eager"
                 />
               </div>
               <div>
-                <div className="inline-block px-3 py-1 rounded-full bg-green-500/10 text-green-600 text-sm font-medium mb-4">
+                <div className={s.pill}>
                   {featuredPost.category}
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <h2>
                   {featuredPost.title}
                 </h2>
-                <p className="text-lg text-muted-foreground mb-6">
+                <p>
                   {featuredPost.excerpt}
                 </p>
-                <div className="flex items-center gap-6 text-sm text-muted-foreground mb-6">
-                  <div className="flex items-center gap-2">
+                <div className={s.meta}>
+                  <div>
                     <Calendar className="w-4 h-4" />
                     {new Date(featuredPost.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div>
                     <Clock className="w-4 h-4" />
                     {featuredPost.readTime} read
                   </div>
                 </div>
                 <Link href={`/blog/${featuredPost.slug}`}>
-                  <Button data-testid="button-read-featured-article">
+                  <Button className={s.btn} data-testid="button-read-featured-article">
                     Read Article <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </Link>
@@ -414,39 +414,38 @@ export default function Page() {
         </section>
         
         {/* All Posts Grid */}
-        <section className="py-20 bg-background">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <h2 className="text-2xl font-bold mb-8">Latest Articles</h2>
+        <section className={s.latest}>
+          <div className={s.wrap}>
+            <h2>Latest Articles</h2>
             
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className={s.grid}>
               {otherPosts.map((post) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`}>
-                  <article className="bg-card rounded-lg border overflow-hidden hover-elevate transition-all group cursor-pointer h-full" data-testid={`article-card-${post.slug}`}>
-                    <div className="aspect-video overflow-hidden">
+                  <article className={s.card} data-testid={`article-card-${post.slug}`}>
+                    <div className={s.shot}>
                       <img 
                         src={post.image} 
                         alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
                     </div>
-                    <div className="p-6">
-                      <div className="inline-block px-3 py-1 rounded-full bg-muted text-xs font-medium mb-3">
+                    <div className={s.body}>
+                      <div className={s.pill}>
                         {post.category}
                       </div>
-                      <h3 className="text-xl font-bold mb-2 group-hover:text-green-600 transition-colors">
-                        {post.title}
+                      <h3>
+                        <span>{post.title}</span>
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                      <p>
                         {post.excerpt}
                       </p>
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
+                      <div className={s.meta}>
+                        <div>
+                          <Calendar className="w-4 h-4" />
                           {new Date(post.publishDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
+                        <div>
+                          <Clock className="w-4 h-4" />
                           {post.readTime}
                         </div>
                       </div>
@@ -459,12 +458,12 @@ export default function Page() {
         </section>
         
         {/* Category Navigation */}
-        <section className="py-12 bg-muted/30 border-t">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <h3 className="text-lg font-bold mb-4">Browse by Category</h3>
-            <div className="flex flex-wrap gap-3">
+        <section className={s.cats}>
+          <div className={s.wrap}>
+            <h3>Browse by Category</h3>
+            <div>
               {['AI Marketing', 'Creative Services', 'Revenue Growth', 'Case Studies'].map((category) => (
-                <Button key={category} variant="outline" className="rounded-full">
+                <Button key={category} variant="outline" className={s.cat}>
                   {category}
                 </Button>
               ))}
@@ -473,22 +472,21 @@ export default function Page() {
         </section>
         
         {/* Newsletter CTA */}
-        <section className="py-20 bg-gradient-to-br from-green-600 to-green-700 text-white">
-          <div className="max-w-4xl mx-auto px-6 md:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+        <section className={s.news}>
+          <div className={s.newsBox}>
+            <h2>
               Get Weekly Marketing Insights
             </h2>
-            <p className="text-xl mb-8 text-white/90">
+            <p>
               Join 5,000+ marketers getting expert tips on AI, creative, and growth strategies
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <div className={s.form}>
               <input
                 type="email"
                 placeholder="Your email address"
-                className="flex-1 px-4 py-3 rounded-lg text-black"
                 data-testid="input-newsletter-email"
               />
-              <Button size="lg" variant="secondary" data-testid="button-subscribe">
+              <Button size="lg" variant="secondary" className={s.btn} data-testid="button-subscribe">
                 Subscribe
               </Button>
             </div>
