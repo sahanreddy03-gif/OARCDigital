@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from 'next/link';
 import { Film, Zap, Play, Sparkles, Move, Layers, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { createServiceSchema } from "@/utils/structuredData";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import RelatedServices from "@/components/RelatedServices";
 import s from "./motion.module.css";
-const heroImage = "/images/services/motion-design-banner.webp";
+import { HERO_CUSTOMERS_VIDEO } from "@/lib/media/heroCustomersVideo";
 const motionImg1 = "/attached_assets/stock_images/motion_graphics_anim_30522a7b.jpg";
 const motionImg2 = "/attached_assets/stock_images/motion_graphics_anim_efb22394.jpg";
 const motionImg3 = "/attached_assets/stock_images/motion_graphics_anim_aae15d3e.jpg";
@@ -28,8 +28,26 @@ const motionDesignFAQs: FAQItem[] = [
 ];
 
 export default function MotionDesign() {
+  const film = useRef<HTMLVideoElement>(null);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Our own film plays while it is on screen; the still shows until then, and always with reduced motion.
+  useEffect(() => {
+    const video = film.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.muted = true;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.15 },
+    );
+    seen.observe(video);
+    return () => seen.disconnect();
   }, []);
 
   return (
@@ -56,9 +74,13 @@ export default function MotionDesign() {
           <div className={s.stage}>
             <div className={s.frame}>
               <img 
-                src={heroImage}
+                src={HERO_CUSTOMERS_VIDEO.posterJpg}
                 alt="Motion graphics and animation"
               />
+              <video ref={film} poster={HERO_CUSTOMERS_VIDEO.posterJpg} muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden="true">
+                <source media="(max-width: 767px)" src={HERO_CUSTOMERS_VIDEO.mobileMp4} type="video/mp4" />
+                <source src={HERO_CUSTOMERS_VIDEO.mp4} type="video/mp4" />
+              </video>
             </div>
             <div className={s.timeline} aria-hidden="true"><i /><i /><i /><b /></div>
           </div>

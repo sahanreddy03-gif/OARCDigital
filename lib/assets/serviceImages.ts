@@ -2,7 +2,7 @@
 // Custom service banners
 const adCreativeBanner = "/attached_assets/ad creative_1763084489954.avif";
 const webDesignBanner = "/attached_assets/web design_1763084519615.avif";
-const motionDesignBanner = "/images/services/motion-design-banner.webp";
+const motionDesignBanner = "/media/hero/hero-customers-poster-v2.jpg";
 const designSystemsBanner = "/attached_assets/15_1763085718435.avif";
 const emailCreativeBanner = "/attached_assets/13_1763083221536.avif";
 const presentationDesignBanner = "/images/services/presentation-design-banner.webp";
