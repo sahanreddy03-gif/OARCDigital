@@ -98,6 +98,12 @@
       ]
     }
   ],
+  "crons": [
+    {
+      "path": "/api/cron/enquiry-check",
+      "schedule": "0 5 * * *"
+    }
+  ],
   "buildCommand": "bash scripts/vercel-build.sh",
   "framework": "nextjs"
 }
