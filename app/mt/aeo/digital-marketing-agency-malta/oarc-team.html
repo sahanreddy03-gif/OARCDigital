@@ -7,8 +7,8 @@
 <style>
 /* OARC · €500 offer page. Quiet luxury: white, ink, warm paper, one yellow. Instrument Serif for what you feel, Instrument Sans for what you read. */
 :root{
-  --bg:#fff;--paper:#F4F3EE;--ink:#0B0B0B;--ink2:#2C2B28;--mute:#6F6E68;--soft:#A09F99;--line:rgba(11,11,11,.12);--line2:rgba(11,11,11,.06);
-  --k:#0B0B0B;--kt:#F5F4EF;--kmute:rgba(245,244,239,.6);--kline:rgba(245,244,239,.14);
+  --bg:#fff;--paper:#F4F3EE;--ink:#0B0B0B;--ink2:#2C2B28;--mute:#4A4944;--soft:#5F5E58;--line:rgba(11,11,11,.12);--line2:rgba(11,11,11,.06);
+  --k:#0B0B0B;--kt:#F5F4EF;--kmute:rgba(245,244,239,.86);--kline:rgba(245,244,239,.14);
   --y:#F9FF84;
   --pink:#FFC3C4;--lav:#C3C3FF;--butter:#FFE58F;--sky:#D1E7FF;--orchid:#FFC4F2;--red:#FF4B4B;--go:#3DDC97;
   --se:"Instrument Serif",ui-serif,Georgia,serif;
@@ -30,7 +30,7 @@ img,video,svg{display:block;max-width:100%}
 .nw{white-space:nowrap}
 
 /* small numbered label with a hairline, then the statement */
-.lab{display:flex;align-items:center;gap:14px;font:600 11.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lab{display:flex;align-items:center;gap:14px;font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .lab b{font-weight:600;color:var(--ink)}
 .lab::after{content:"";flex:1;height:1px;background:var(--line)}
 .h2{font:400 clamp(46px,6vw,104px)/.98 var(--se);letter-spacing:-.022em;color:var(--ink)}
@@ -52,38 +52,36 @@ img,video,svg{display:block;max-width:100%}
 .btn-k:hover{background:#222}
 .btn-o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .btn-o:hover{box-shadow:inset 0 0 0 2px currentColor}
-.btn:focus-visible,.pl:focus-visible,.ofile:focus-visible,summary:focus-visible,.xb:focus-visible,.btnline:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.wafab{position:fixed;top:calc(env(safe-area-inset-top,0px) + 17px);right:98px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font:600 14px/1 var(--ui);text-decoration:none;box-shadow:0 0 0 1px var(--line),0 8px 22px -12px rgba(11,11,11,.45)}
+.btn:focus-visible,.pl:focus-visible,summary:focus-visible,.xb:focus-visible,.btnline:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wafab{position:fixed;top:calc(env(safe-area-inset-top,0px) + 17px);right:124px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font:600 14px/1 var(--ui);text-decoration:none;box-shadow:0 0 0 1px var(--line),0 8px 22px -12px rgba(11,11,11,.45)}
 .wafab svg{width:17px;height:17px}
 
 /* 1 · the promise and the offer */
 .hero{position:relative;padding:clamp(100px,11.4vh,136px) 0 clamp(36px,3.6vw,52px);text-align:center;background:radial-gradient(70% 55% at 50% 78%,rgba(11,11,11,.045),transparent 70%)}
 .kick{display:block;font:500 15.5px/1 var(--ui);letter-spacing:.01em;color:var(--mute)}
-.big{display:block;margin-top:24px;font:400 clamp(54px,7.2vw,108px)/.98 var(--se);letter-spacing:-.025em;color:var(--ink)}
+.big{display:block;margin-top:24px;font:400 clamp(54px,7.2vw,108px)/1.16 var(--se);letter-spacing:-.025em;color:var(--ink)}
 .la,.lb{display:block;white-space:nowrap}
 .mb{display:none}
-.hlw{font-style:italic;-webkit-text-stroke:.024em currentColor;paint-order:stroke fill;padding:0 .07em;margin:0 .02em;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 93%,transparent 93%)}
-.hsub{margin-top:22px;font-size:clamp(16.5px,1.32vw,19px);line-height:1.5;color:var(--mute)}
+.hlw{position:relative;isolation:isolate;display:inline-block;padding:0 .14em 0 .12em;margin:0 .02em;font-style:italic}
+.hlw::before{content:"";position:absolute;z-index:-1;inset:.05em 0 .02em;border-radius:.1em;background:var(--y);transform-origin:0 50%}
+.hsub{margin-top:22px;text-wrap:balance;font-size:clamp(16.5px,1.32vw,19px);line-height:1.5;color:var(--mute)}
 .hsub b{font-weight:600;color:var(--ink)}
 .stage{position:relative;margin-top:clamp(28px,3vw,40px)}
-.offer{position:relative;z-index:2;width:min(640px,100%);margin:0 auto;padding:28px 28px 22px;border-radius:28px;background:var(--k);color:var(--kt);text-align:left;box-shadow:0 44px 90px -36px rgba(11,11,11,.55),inset 0 1px 0 rgba(255,255,255,.07)}
-.otop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:600 11.5px/1 var(--ui);letter-spacing:.15em;text-transform:uppercase}
+.offer{position:relative;z-index:2;width:min(440px,100%);margin:0 auto;padding:26px 28px 28px;border-radius:28px;background:var(--k);color:var(--kt);text-align:left;box-shadow:0 44px 90px -36px rgba(11,11,11,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.otop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase}
 .otag{display:inline-flex;align-items:center;gap:9px;color:var(--kt);white-space:nowrap}
 .otag i{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(249,255,132,.16)}
-.olim{color:var(--kmute);white-space:nowrap}
-.oprice{display:flex;align-items:flex-end;gap:18px;margin-top:22px}
-.oprice s{padding-bottom:.3em;font:400 clamp(30px,3vw,42px)/1 var(--se);color:var(--kmute);text-decoration-thickness:1.5px;text-decoration-color:rgba(245,244,239,.8)}
-.oprice b{font:400 clamp(86px,9vw,124px)/.8 var(--se);font-weight:400;letter-spacing:-.03em}
+.olim{color:var(--kt);white-space:nowrap}
+.oprice{display:flex;align-items:flex-end;gap:14px;margin-top:22px}
+.oprice s{padding-bottom:.3em;font:400 clamp(30px,2.5vw,36px)/1 var(--se);color:var(--kt);text-decoration-thickness:2px;text-decoration-color:var(--kt)}
+.oprice b{font:400 clamp(86px,7vw,104px)/.8 var(--se);font-weight:400;letter-spacing:-.03em}
 .oprice>span{font:500 17px/1.3 var(--ui);color:var(--kt);padding-bottom:8px}
-.oask{margin-top:22px;font:500 15.5px/1.4 var(--ui);color:var(--kt)}
+.ogo{width:100%;height:60px;margin-top:26px;font-size:18px}
 .oplan{display:flex;align-items:center;gap:6px;margin-top:12px;padding:6px;border-radius:999px;background:#fff;transition:box-shadow .2s}
 .oplan:focus-within{box-shadow:0 0 0 3px rgba(249,255,132,.55)}
 .oplan input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;background:transparent;font:500 16px var(--ui);color:#0B0B0B;outline:none}
-.oplan input::placeholder{color:#8B8A85}
+.oplan input::placeholder{color:#5F5E58}
 .oplan .btn{height:48px;padding:0 22px}
-.onote{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13.5px;color:var(--kmute)}
-.ofile{display:inline-flex;align-items:center;gap:6px;color:var(--kt);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,244,239,.35)}
-.ofile svg{width:15px;height:15px}
 /* the questions people ask first: three each side of the offer, each one jumps to its answer */
 .pills{position:absolute;inset:0;z-index:1;pointer-events:none}
 .pcol{position:absolute;top:50%;display:flex;flex-direction:column;gap:12px;transform:translateY(-50%)}
@@ -93,9 +91,6 @@ img,video,svg{display:block;max-width:100%}
 .pl::after{content:"";flex:none;width:14px;height:14px;opacity:.45;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") 50%/14px no-repeat;transition:transform .25s var(--ease),opacity .2s}
 .pl:hover{background:#fff;border-color:rgba(11,11,11,.4)}
 .pl:hover::after{transform:translateY(2px);opacity:1}
-.js .hero .kick,.js .hero .la,.js .hero .lb,.js .hsub,.js .stage{animation:rise 1s var(--ease) both}
-.js .hero .la{animation-delay:.06s}.js .hero .lb{animation-delay:.12s}.js .hsub{animation-delay:.18s}.js .stage{animation-delay:.26s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 /* the moving bar under the first section: who trusts us, and what you get */
 .band{position:relative;overflow:hidden;background:var(--k);color:var(--kt)}
@@ -108,7 +103,7 @@ img,video,svg{display:block;max-width:100%}
 .bset span{display:inline-flex;align-items:center;height:66px;font:500 15.5px/1 var(--ui);white-space:nowrap}
 .bset span::after{content:"";width:5px;height:5px;margin:0 30px;border-radius:50%;background:rgba(245,244,239,.32)}
 .bset .bn{font:italic 400 23px/1 var(--se)}
-.bset .bl{font:600 11px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--y)}
+.bset .bl{font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--y)}
 .bset .bl::after{width:22px;height:1px;margin:0 18px 0 14px;border-radius:0;background:rgba(249,255,132,.5)}
 @keyframes bandmove{to{transform:translateX(-50%)}}
 
@@ -138,9 +133,9 @@ img,video,svg{display:block;max-width:100%}
 .tc{position:relative;flex:0 0 clamp(282px,27vw,350px);min-height:clamp(430px,36vw,470px);border-radius:24px;padding:24px 24px 0;display:flex;flex-direction:column;text-align:left;border:0;cursor:pointer;color:var(--ink);overflow:hidden;scroll-snap-align:start;transition:transform .5s var(--ease)}
 .tc:hover{transform:translateY(-6px)}
 .c-pink{background:var(--pink)}.c-lav{background:var(--lav)}.c-butter{background:var(--butter)}.c-sky{background:var(--sky)}.c-orchid{background:var(--orchid)}.c-lime{background:var(--y)}
-.tc .who{font:600 13.5px/1.2 var(--ui);color:rgba(18,18,18,.66)}
+.tc .who{font:600 14px/1.2 var(--ui);color:rgba(18,18,18,.85)}
 .tc h3{margin-top:10px;font:400 clamp(28px,2.3vw,33px)/1.04 var(--se);letter-spacing:-.012em;max-width:12ch}
-.tc .now{margin-top:12px;display:flex;align-items:center;gap:8px;font:500 13.5px/1.3 var(--ui);color:rgba(18,18,18,.7)}
+.tc .now{margin-top:12px;display:flex;align-items:center;gap:8px;font:500 14px/1.3 var(--ui);color:rgba(18,18,18,.85)}
 .tc .now i{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none;animation:blink 1.6s steps(2) infinite}
 .tc .art{display:block;margin-top:auto;margin-bottom:22px;width:calc(100% - 30px);max-width:100%;height:auto}
 .notch{position:absolute;right:0;bottom:0;width:64px;height:64px;background:var(--k);border-top-left-radius:22px}
@@ -211,7 +206,7 @@ img,video,svg{display:block;max-width:100%}
 .jn{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:400 27px/1 var(--se);color:var(--soft);transition:background .5s,color .5s,box-shadow .5s}
 .jr h3{padding-top:9px;font:400 clamp(26px,2.4vw,35px)/1.08 var(--se);letter-spacing:-.012em}
 .jr p{margin-top:12px;max-width:54ch;font-size:16px;line-height:1.55;color:var(--mute)}
-.by{display:inline-flex;margin-top:16px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:600 10.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.by{display:inline-flex;margin-top:16px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1.25 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .js .jr li>div{opacity:.38;transition:opacity .6s}
 .js .jr li.on>div{opacity:1}
 .jr li.on .jn{background:var(--ink);color:#fff;box-shadow:none}
@@ -220,17 +215,17 @@ img,video,svg{display:block;max-width:100%}
 .trust{position:relative;isolation:isolate;overflow:hidden;padding:clamp(120px,15vw,230px) 0;background:var(--k);color:var(--kt);text-align:center}
 .trust video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.3)}
 .trust::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(75% 70% at 50% 50%,rgba(11,11,11,.42),rgba(11,11,11,.9))}
-.tlab{font:600 11.5px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--kmute)}
+.tlab{font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--kmute)}
 .tbig{margin-top:28px;font:400 clamp(46px,7.4vw,124px)/.97 var(--se);letter-spacing:-.025em}
 .tbig i{font-style:italic}
-.tbig .dim{color:rgba(245,244,239,.55)}
+.tbig .dim{color:rgba(245,244,239,.8)}
 .sk{position:relative;white-space:nowrap}
 .sk::after{content:"";position:absolute;left:-.03em;right:-.03em;top:56%;height:.05em;background:var(--kt);transform-origin:0 50%;transition:transform 1s var(--ease) .7s}
 .js [data-reveal]:not(.play) .sk::after{transform:scaleX(0)}
 .tlede{max-width:46ch;margin:30px auto 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(245,244,239,.84)}
 
 /* 6 · need something? send it: your own app */
-.send{background:var(--paper)}
+.send{background:var(--bg)}
 .sgrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,5vw,84px);align-items:center;margin-top:30px}
 .sgrid .h2{font-size:clamp(44px,4.9vw,72px)}
 .spts{display:grid;gap:11px;margin-top:26px}
@@ -239,25 +234,25 @@ img,video,svg{display:block;max-width:100%}
 .app{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 60px 110px -60px rgba(11,11,11,.4)}
 .apph{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .apph b{font:400 23px/1 var(--se);font-weight:400}
-.apph span{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--mute)}
+.apph span{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--mute)}
 .apph span i{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px rgba(11,11,11,.3)}
 .appb{display:grid;grid-template-columns:minmax(0,1fr) 216px}
 .msgs{display:flex;flex-direction:column;gap:10px;padding:22px}
 .m{max-width:84%;padding:11px 14px 12px;border-radius:16px;font-size:14.5px;line-height:1.4;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.4s + var(--k,0)*.32s)}
-.m small{display:block;margin-bottom:5px;font:600 10px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.m small{display:block;margin-bottom:5px;font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
 .m.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
-.m.me small{color:rgba(255,255,255,.55)}
+.m.me small{color:rgba(255,255,255,.85)}
 .m.them{align-self:flex-start;background:var(--paper);border-bottom-left-radius:5px}
 .att{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.att span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.14);font-size:12px}
+.att span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.14);font-size:14px}
 .att svg{width:13px;height:13px}
 .js [data-reveal]:not(.play) .m{opacity:0;transform:translateY(10px)}
 .reqs{padding:22px 20px;border-left:1px solid var(--line)}
-.reqs b{font:600 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.reqs b{font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .reqs ul{display:grid;gap:0;margin-top:10px}
 .reqs li{display:grid;gap:7px;padding:13px 0;border-bottom:1px solid var(--line2);font-size:14px;line-height:1.3}
 .reqs li:last-child{border-bottom:0}
-.reqs em{justify-self:start;padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:600 10px/1 var(--ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.reqs em{justify-self:start;padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1 var(--ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .reqs em.ok{background:var(--ink);color:#fff;box-shadow:none}
 .appi{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
 .appi i{display:grid;place-items:center;width:36px;height:36px;margin-left:auto;border-radius:50%;background:var(--ink);color:#fff}
@@ -265,17 +260,19 @@ img,video,svg{display:block;max-width:100%}
 .send .exnote{display:block;margin-top:14px;text-align:right}
 
 /* 7 · the modern agency, line by line */
+.cmp{background:var(--paper)}
 .cmpw{margin-top:clamp(44px,5vw,64px)}
 .cmp3{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
 .cmp3 th,.cmp3 td{padding:18px 22px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
-.cmp3 thead th{padding-top:20px;font:600 11.5px/1 var(--ui);letter-spacing:.15em;text-transform:uppercase;color:var(--mute);border-bottom-color:var(--ink)}
+.cmp3 thead th{padding-top:20px;font:600 14px/1.25 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom-color:var(--ink)}
 .cmp3 tbody th{width:26%;font-weight:500;color:var(--ink)}
 .cmp3 td{width:37%;color:var(--mute)}
 .cmp3 .us{background:var(--k);color:var(--kt);border-bottom-color:var(--kline)}
 .cmp3 thead .us{border-radius:18px 18px 0 0;color:var(--kt);border-bottom-color:var(--kline)}
-.cmp3 tr:last-child .us{border-radius:0 0 18px 18px}
+.cmp3 tbody tr:last-child .us{border-radius:0 0 18px 18px}
 .cmp3 .pr th,.cmp3 .pr td{padding-top:22px;padding-bottom:24px;border-bottom:0}
 .cmp3 .pr .us b{margin-right:6px;font:400 46px/1 var(--se);color:var(--kt)}
+.cmp3 .lim{display:block;margin-top:10px;font:600 15px/1.2 var(--ui);color:var(--y)}
 .cmp3 .was{color:var(--mute)}
 
 /* 8 · one price, one growth partner */
@@ -283,24 +280,22 @@ img,video,svg{display:block;max-width:100%}
 .ptrack{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,22px);align-items:stretch;margin-top:clamp(44px,5vw,64px);outline:none}
 .ptrack .pbig{font-size:clamp(96px,8.6vw,150px)}
 .swipe{display:none}
-.gets{margin-top:clamp(56px,6vw,88px)}
-.gets .chk{columns:3}
-.pcard{position:relative;overflow:hidden;padding:clamp(28px,3.4vw,44px);border-radius:28px;background:var(--k);color:var(--kt);box-shadow:0 50px 100px -50px rgba(11,11,11,.6)}
+.get .btn{margin-top:clamp(30px,3.4vw,44px)}
+.pcard{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:clamp(28px,3.4vw,44px);border-radius:28px;background:var(--k);color:var(--kt);box-shadow:0 50px 100px -50px rgba(11,11,11,.6)}
 .pcard::before{content:"OARC";position:absolute;right:clamp(28px,3.4vw,44px);top:clamp(26px,3.2vw,40px);font:400 22px/1 var(--se);letter-spacing:.04em;color:var(--kmute)}
 .pprice{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 18px;margin-top:34px}
-.pprice s{padding-bottom:.34em;font:400 clamp(34px,3.6vw,52px)/1 var(--se);color:var(--kmute);text-decoration-thickness:1.5px;text-decoration-color:rgba(245,244,239,.8)}
+.pprice s{padding-bottom:.34em;font:400 clamp(34px,3.6vw,52px)/1 var(--se);color:var(--kt);text-decoration-thickness:2px;text-decoration-color:var(--kt)}
 .pbig{display:block;font:400 clamp(110px,12vw,176px)/.8 var(--se);letter-spacing:-.035em}
 .pmo{padding-bottom:14px;font:500 18px/1.2 var(--ui)}
 .pno{margin-top:24px;font-size:15.5px;color:var(--kt)}
-.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.psmall{margin-top:22px;padding-top:18px;border-top:1px solid var(--kline);font-size:13.5px;line-height:1.5;color:var(--kmute)}
-.gets h3{font:400 clamp(34px,3vw,44px)/1 var(--se);letter-spacing:-.01em}
-.chk{margin-top:22px;columns:2;column-gap:32px;counter-reset:c}
-.chk li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4;break-inside:avoid;counter-increment:c}
-.chk li::before{content:counter(c,decimal-leading-zero);flex:none;font:600 11px/1.95 var(--ui);letter-spacing:.06em;color:var(--soft)}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:28px}
+.psmall{margin-top:22px;padding-top:18px;border-top:1px solid var(--kline);font-size:14px;line-height:1.5;color:var(--kmute)}
+.chk{margin-top:clamp(32px,4vw,56px);columns:3;column-gap:40px;counter-reset:c}
+.chk li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.4;break-inside:avoid;counter-increment:c}
+.chk li::before{content:counter(c,decimal-leading-zero);flex:none;min-width:24px;font:600 14px/1.7 var(--ui);letter-spacing:.06em;color:var(--soft)}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(48px,5vw,72px)}
 .mcard{display:flex;flex-direction:column;padding:clamp(26px,3vw,38px);border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-.mlab{font:600 11px/1 var(--ui);letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+.mlab{font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .mcard h3{margin-top:14px;font:400 clamp(30px,2.6vw,40px)/1.02 var(--se);letter-spacing:-.01em}
 .mcard>p:not(.mlab){margin-top:12px;font-size:15.5px;color:var(--ink2)}
 .mcard ul{display:grid;gap:9px;margin:18px 0 26px}
@@ -323,30 +318,30 @@ img,video,svg{display:block;max-width:100%}
 .fit li.x::before{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6E68' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") 50%/11px no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
 
 /* 9 · the report */
-.rep{background:var(--bg)}
+.rep,.days{background:var(--paper)}
 .metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .metrics li{position:relative;padding:9px 14px;border-radius:999px;font-size:14px;line-height:1}
 .metrics .no{color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .metrics .no::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:currentColor;transform-origin:left;transition:transform .5s var(--ease);transition-delay:calc(.5s + var(--j,0)*.15s)}
 .js [data-reveal]:not(.play) .metrics .no::after{transform:scaleX(0)}
 .metrics .yes{background:var(--ink);color:#fff}
-.dash{--ink:#0B0B0B;--ink2:#2C2B28;--mute:#6F6E68;--soft:#A09F99;--line:rgba(11,11,11,.11);--line2:rgba(11,11,11,.06);margin-top:clamp(44px,5vw,64px);overflow:hidden;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 60px 110px -60px rgba(11,11,11,.4)}
+.dash{--ink:#0B0B0B;--ink2:#2C2B28;--mute:#4A4944;--soft:#5F5E58;--line:rgba(11,11,11,.11);--line2:rgba(11,11,11,.06);margin-top:clamp(44px,5vw,64px);overflow:hidden;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 60px 110px -60px rgba(11,11,11,.4)}
 .dbar{display:flex;align-items:center;gap:14px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:14px}
 .ddots{display:inline-flex;gap:6px}
 .ddots i{width:9px;height:9px;border-radius:50%;background:#E3E2DD}
-.dmon{padding:5px 10px;border-radius:999px;background:var(--paper);font-size:12.5px;color:var(--mute)}
-.dteam{margin-left:auto;font-size:13px;color:var(--mute)}
+.dmon{padding:5px 10px;border-radius:999px;background:var(--paper);font-size:14px;color:var(--mute)}
+.dteam{margin-left:auto;font-size:14px;color:var(--mute)}
 .dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .dk>div{padding:22px 24px 26px;border-right:1px solid var(--line)}
 .dk>div:last-child{border-right:0}
-.dk span{display:block;font-size:13.5px;color:var(--mute)}
+.dk span{display:block;font-size:14px;color:var(--mute)}
 .dk b{display:block;margin-top:12px;font:400 clamp(46px,4.6vw,74px)/.9 var(--se);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dk .hl{background:var(--y)}
 .dk .hl span{color:var(--ink2)}
 .dmid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
 .dchart{padding:20px 22px 16px;border-right:1px solid var(--line)}
 .dct{display:flex;justify-content:space-between;align-items:center;font-size:14px}
-.dleg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.dleg{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .dleg i{width:14px;height:2px;background:var(--ink)}
 .dplot{position:relative;margin-top:16px}
 .dplot svg{width:100%;height:auto;overflow:visible}
@@ -357,34 +352,34 @@ img,video,svg{display:block;max-width:100%}
 .ddot{fill:var(--ink);opacity:0;transition:opacity .4s 1.5s}
 .dash.go .dln{stroke-dashoffset:0}
 .dash.go .dar,.dash.go .ddot{opacity:1}
-.dpin{position:absolute;top:0;transform:translateX(-50%);padding:6px 10px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/1 var(--ui);white-space:nowrap}
-.dax{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+.dpin{position:absolute;top:0;transform:translateX(-50%);padding:6px 10px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px/1 var(--ui);white-space:nowrap}
+.dax{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--mute)}
 .dnext{padding:20px 22px}
 .dnext b{font-size:14px;font-weight:600}
 .dnext ol{display:grid;gap:13px;margin-top:16px;counter-reset:n}
 .dnext li{display:flex;gap:12px;font-size:15px;line-height:1.4;counter-increment:n}
-.dnext li::before{content:counter(n);flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;color:var(--mute)}
+.dnext li::before{content:counter(n);flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--mute)}
 .dtab{width:100%;border-collapse:collapse;font-size:14.5px}
-.dtab th{padding:12px 22px;border-bottom:1px solid var(--line);text-align:right;font-size:13px;font-weight:500;color:var(--mute)}
+.dtab th{padding:12px 22px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;font-weight:500;color:var(--mute)}
 .dtab td{padding:14px 22px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
 .dtab th:first-child,.dtab td:first-child{text-align:left}
 .dtab tr:last-child td{border-bottom:0}
-.dbest{margin-left:10px;padding:4px 8px;border-radius:999px;background:var(--ink);color:#fff;font:600 10px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.dbest{margin-left:10px;padding:4px 8px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
 .dfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:26px}
 .dfoot p{font:italic 400 clamp(24px,2.3vw,34px)/1.15 var(--se);max-width:30ch}
-.exnote{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.exnote{font-size:14px;color:var(--soft);white-space:nowrap}
 
 /* 10 · the first 30 days */
 .dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(48px,5vw,72px);border-top:1px solid var(--ink)}
 .dl li{position:relative;padding:26px 22px 0 0}
 .dl li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .dl li:last-child::before{background:var(--y);box-shadow:0 0 0 1px var(--ink)}
-.when{font:600 11px/1 var(--ui);letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+.when{font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .dl h3{margin-top:14px;font:400 clamp(24px,2vw,30px)/1.05 var(--se);letter-spacing:-.01em}
 .dl p{margin-top:10px;font-size:15px;color:var(--mute)}
 
 /* 11 · questions */
-.faq{background:var(--paper)}
+.faq{background:var(--bg)}
 .qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
 .qgrid .h2{margin-top:30px}
 .qgrid .lede{margin-top:16px;font-size:16.5px;color:var(--mute)}
@@ -401,7 +396,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 .acc p{padding:0 52px 24px 0;font-size:16px;line-height:1.6;color:var(--ink2)}
 
 /* 12 · the close, and our name */
-.fin{--ink:#F5F4EF;--mute:rgba(245,244,239,.6);--line:rgba(245,244,239,.14);position:relative;overflow:hidden;padding:clamp(96px,10vw,150px) 0 0;background:var(--k);color:var(--kt);text-align:center}
+.fin{--ink:#F5F4EF;--mute:rgba(245,244,239,.86);--line:rgba(245,244,239,.14);position:relative;overflow:hidden;padding:clamp(96px,10vw,150px) 0 0;background:var(--k);color:var(--kt);text-align:center}
 .fin .otop{justify-content:center}
 .fin .h2{margin-top:26px;color:var(--kt)}
 .fgrid{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,3.6vw,44px)}
@@ -419,13 +414,13 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 /* sheets */
 .veil[hidden]{display:none}
 .veil{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,11,.52);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sheet{--ink:#0B0B0B;--ink2:#2C2B28;--mute:#6F6E68;--soft:#A09F99;--line:rgba(11,11,11,.12);position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:32px 28px 26px;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.55);animation:sheetIn .45s var(--ease)}
+.sheet{--ink:#0B0B0B;--ink2:#2C2B28;--mute:#4A4944;--soft:#5F5E58;--line:rgba(11,11,11,.12);position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:32px 28px 26px;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.55);animation:sheetIn .45s var(--ease)}
 @keyframes sheetIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
 .xb{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:22px;line-height:1;cursor:pointer}
 .sheet h3{padding-right:42px;font:400 34px/1.04 var(--se);letter-spacing:-.01em}
 .lede{margin-top:8px;font-size:15.5px;color:var(--mute)}
 .fld{display:block;margin-top:14px}
-.fld>span{display:block;margin-bottom:7px;font:600 13px/1 var(--ui)}
+.fld>span{display:block;margin-bottom:7px;font:600 14px/1 var(--ui)}
 .fld em{font-style:normal;font-weight:500;color:var(--soft)}
 .fld input,.fld textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#FAFAF8;font:500 16px var(--ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .fld textarea{height:auto;min-height:76px;padding:12px 14px;line-height:1.45;resize:none}
@@ -433,7 +428,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{margin-top:12px;font-size:14px;color:#B42318}
 .wide{width:100%;margin-top:18px}
-.fine{margin-top:12px;text-align:center;font-size:12.5px;color:var(--soft)}
+.fine{margin-top:12px;text-align:center;font-size:14px;color:var(--soft)}
 .done{padding:10px 0 4px;text-align:center}
 .tick{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--y);color:var(--ink)}
 .tick svg{width:26px;height:26px}
@@ -442,11 +437,11 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 .drawer .sheet{width:min(620px,100%)}
 .dvis{margin:4px 0 18px;padding:22px 22px 6px;border-radius:20px}
 .dvis svg{display:block;width:100%;height:auto;max-height:260px}
-.dwho{font:600 11px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dwho{font:600 14px/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .drawer h3{margin-top:8px;padding-right:0}
 .dsteps{display:grid;gap:10px;margin-top:18px;counter-reset:s}
 .dsteps li{display:flex;gap:12px;font-size:15.5px;line-height:1.45;color:var(--soft);transition:color .4s;counter-increment:s}
-.dsteps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:12px;transition:background .4s,color .4s}
+.dsteps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:background .4s,color .4s}
 .dsteps li.lit{color:var(--ink)}
 .dsteps li.lit::before{background:var(--ink);color:#fff;box-shadow:none}
 .dget{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);font-size:15px}
@@ -463,22 +458,24 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .ptrack::-webkit-scrollbar{display:none}
   .ptrack>*{flex:0 0 min(84%,460px);scroll-snap-align:start}
   .ptrack .pbig{font-size:clamp(96px,22vw,140px)}
-  .swipe{display:flex;align-items:center;gap:8px;margin-top:2px;font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .ptrack>*{box-shadow:0 10px 18px -12px rgba(11,11,11,.45)}
+  .swipe{display:flex;align-items:center;gap:8px;margin:8px 0 30px;font:600 14px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
   .swipe span{font-size:16px;letter-spacing:0}
-  .gets .chk{columns:2}
+  .chk{columns:2}
   .pgrid2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shead,.qgrid,.pgrid,.jgrid,.sgrid{grid-template-columns:minmax(0,1fr)}
   .shead{gap:22px}
   .jhead{position:static}
 }
 @media (max-width:760px){
-  .wafab{right:96px;padding:0 12px;font-size:13px}
+  .wafab{right:96px;padding:0 12px;font-size:14px}
   .hero{padding-top:98px}
   .kick{font-size:14px}
-  .big{margin-top:18px;font-size:clamp(36px,11.6vw,56px);line-height:1.02}
+  .big{margin-top:18px;font-size:clamp(28px,9.4vw,56px);line-height:1.18}
   .mb{display:inline}
   .hsub{margin-top:16px;font-size:15.5px}
-  .offer{padding:22px 20px 18px;border-radius:24px}
+  .offer{padding:22px 20px 20px;border-radius:24px}
+  .ogo{margin-top:24px}
   .oprice{gap:12px}
   .oprice s{font-size:28px}
   .oprice b{font-size:84px}
@@ -515,13 +512,15 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .cmp3 tr{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
   .cmp3 tbody th,.cmp3 td{width:auto}
   .cmp3 thead th:first-child{display:none}
-  .cmp3 thead th,.cmp3 thead .us{padding:0 14px 4px;border:0;background:none;color:var(--mute);font-size:10.5px}
+  .cmp3 thead th,.cmp3 thead .us{padding:0 14px 4px;border:0;background:none;color:var(--mute);font-size:14px}
   .cmp3 tbody th{grid-column:1/-1;padding:14px 0 8px;border-bottom:0;font-size:15px}
   .cmp3 td{padding:12px 14px;font-size:14.5px;border:0}
-  .cmp3 td:not(.us){border-radius:14px 0 0 14px;background:var(--paper)}
-  .cmp3 .us,.cmp3 tr:last-child .us{border-radius:0 14px 14px 0}
+  .cmp3 td:not(.us){border-radius:14px 0 0 14px;background:#fff}
+  .cmp3 .us,.cmp3 tbody tr:last-child .us{border-radius:0 14px 14px 0}
   .cmp3 .pr .us b{font-size:36px}
-  .chk,.gets .chk{columns:1}
+  .chk{columns:1}
+  .get .btn,.pbtns .btn{width:100%}
+  .dbest{display:inline-block;margin:6px 0 0}
   .pcard::before{display:none}
   .more,.fit{grid-template-columns:minmax(0,1fr)}
   .dl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--ink);margin-left:4px}
@@ -541,7 +540,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 }
 @media (max-width:560px){
   .oplan{flex-direction:column;align-items:stretch;gap:6px;border-radius:22px}
-  .oplan input{height:50px;padding:0 14px;text-align:center}
+  .oplan input{flex:none;height:54px;padding:0 14px;text-align:center}
   .oplan .btn{width:100%;height:52px;border-radius:16px}
   .fgrid .wa2{height:56px}
 }
@@ -549,7 +548,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .oplan input{padding:0 8px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .hero .kick,.js .hero .la,.js .hero .lb,.js .hsub,.js .stage,.sheet{animation:none}
+  .sheet{animation:none}
   .js [data-reveal] .ln{opacity:1;transform:none;transition:none}
   .js .jr li>div{opacity:1}
   .m,.sk::after,.metrics .no::after{transition:none}
@@ -581,7 +580,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <div class="stage">
       <nav class="pills" aria-label="Tweġibiet rapidi">
         <div class="pcol l">
-          <a class="pl" href="#pricing">X'nieħu għal €500?</a>
+          <a class="pl" href="#get">X'nieħu għal €500?</a>
           <a class="pl" href="#faq" data-faq="11">Qegħdin f'Malta?</a>
           <a class="pl" href="#compare">Għaliex aħna?</a>
         </div>
@@ -594,13 +593,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <div class="offer">
         <p class="otop"><span class="otag"><i aria-hidden="true"></i>Offerta ta' darba</span><span class="olim">Qatt aktar</span></p>
         <p class="oprice"><s><span class="sr">Qabel </span>€2,500</s><b>€500</b><span>fix-xahar</span></p>
-        <p class="oask">Għidilna dwar in-negozju tiegħek. Nibagħtulek il-pjan tiegħek.</p>
-        <form class="oplan" id="oplan" novalidate>
-          <label class="sr" for="o-site">Il-websajt, l-Instagram jew isem in-negozju tiegħek</label>
-          <input id="o-site" autocomplete="url" enterkeyhint="go" placeholder="Websajt jew isem in-negozju">
-          <button class="btn btn-y ogo" type="submit">Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </form>
-        <p class="onote"><a class="ofile" href="https://wa.me/35679711799?text=Hello%20OARC.%20Dawn%20huma%20d-dettalji%20tan-negozju%20tieg%C4%A7i%20g%C4%A7all-pjan%20imfassal%20g%C4%A7alija." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Ibgħat il-fajls fuq WhatsApp</a></p>
+        <button class="btn btn-y ogo" type="button" data-start data-plan>Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </div>
@@ -795,9 +788,68 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   </div>
 </section>
 
-<!-- 6 · need something? send it -->
+<!-- 6 · what you get -->
+<section class="sec get" id="get" data-reveal><div class="wrap">
+  <h2 class="h2 ln">X'tieħu</h2>
+  <ul class="chk ln">
+    <li>Strateġista li jippjana miegħek, wiċċ imb wiċċ, kull xahar</li>
+    <li>Filming professjonali fuq il-post biex nibdew</li>
+    <li>Sa 20 reels, posts, stories u reklami fix-xahar</li>
+    <li>Disinn għall-posts, ir-reklami, il-menus u l-flyers</li>
+    <li>Is-social media tiegħek immexxija għalik, kull ġimgħa</li>
+    <li>Reklami fuq Meta u Google, ittestjati u ttraċċati</li>
+    <li>Websajt jew landing page mibnija biex tilqa' t-talbiet</li>
+    <li>Formola għat-talbiet, prenotazzjonijiet u offerta b'xejn li tiġbor il-kuntatti</li>
+    <li>Tracking fuq kull klikk, biex tkun taf x'jaħdem</li>
+    <li>2 artikli fix-xahar, biex Google u l-AI jirrakkomandawk</li>
+    <li>Kull talba mwieġba u segwita</li>
+    <li>Għajnejna fuq il-kompetituri tiegħek, kull xahar</li>
+    <li>Sistema waħda għall-klijenti u l-prenotazzjonijiet</li>
+    <li>Rapport ta' paġna waħda: x'daħal, kemm sewa, x'jiġi wara</li>
+  </ul>
+  <button class="btn btn-k ln" type="button" data-start data-plan>Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div></section>
+
+<!-- 7 · one price, one growth partner -->
+<section class="sec price" id="pricing" data-reveal><div class="wrap">
+  <p class="lab ln"><b>02</b>L-offerta</p>
+  <div class="shead ln">
+    <h2 class="h2">Prezz wieħed. <br><i>Sieħeb wieħed <span class="nw">għat-tkabbir.</span></i></h2>
+    <div class="sside"><p>Tliet modi kif taħdem magħna.</p></div>
+  </div>
+  <div class="ptrack" id="plans" tabindex="0" aria-label="Tliet modi kif taħdem magħna">
+    <div class="pcard ln">
+      <p class="otop"><span class="otag"><i aria-hidden="true"></i>Offerta ta' darba</span><span class="olim">Qatt aktar</span></p>
+      <p class="pprice"><s><span class="sr">Qabel </span>€2,500</s><span class="pbig">€500</span><span class="pmo">fix-xahar</span></p>
+      <p class="pno">Iva, tassew. Bla kard. Bla kuntratt. Ikkanċella fi kwalunkwe xahar.</p>
+      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hello%20OARC.%20Rajt%20il-pa%C4%A1na%20tat-tim%20ta%27%20%E2%82%AC500." target="_blank" rel="noopener">Iktbilna fuq WhatsApp</a></div>
+      <p class="psmall">Dak kollu li nagħmlu jibqa' tiegħek. Il-baġit tar-reklami tiegħek imur dritt għand Meta u Google, biex tara kull ewro.</p>
+    </div>
+    <article class="mcard ai ln">
+      <p class="mlab">AI u sistemi</p>
+      <h3>In-negozju tiegħek, magħqud.</h3>
+      <p>Mhux chatbot. Mhux voice bot. Is-sistema sħiħa wara n-negozju tiegħek: websajt, WhatsApp, prenotazzjonijiet, CRM u admin, jaħdmu flimkien. Id-developers tagħna jiġu għandek, jaraw kif taħdem, imbagħad jagħtuk prezz għan-negozju tiegħek.</p>
+      <ul><li>Taħdem ma' HubSpot, Salesforce jew is-sistema tiegħek</li><li>AI li twieġeb, tibbukkja, tagħmel il-follow-up u l-admin, lejl u nhar</li><li>L-ewwel sistema tiegħek taħdem fi 48 siegħa</li><li>Taħdem waħedha, jew mat-tim tal-marketing tiegħek</li></ul>
+      <button class="btn btn-k" type="button" data-start data-fill="Nixtieq li tgħaqqdu u tawtomatizzaw in-negozju tiegħi">Ibbukkja żjara <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article>
+    <article class="mcard ln" id="groups">
+      <p class="mlab">Gruppi u brands</p>
+      <h3>Il-baġit tiegħek, <span class="nw">aktar xogħol.</span></h3>
+      <p>Diġà qed tonfoq €2,000 jew aktar fix-xahar fuq il-marketing? Ikseb tim imfassal għalik. Inżuruk, nippjanaw flimkien u nuruk eżatt x'jixtri l-baġit tiegħek.</p>
+      <ul><li>Gruppi b'aktar minn post wieħed</li><li>Strateġista għandek kull ġimgħa</li><li>Aktar filming, aktar kanali, aktar kontenut</li><li>Tnedijiet, kampanji kbar u bejgħ barra minn Malta</li></ul>
+      <button class="btn btn-k" type="button" data-start data-fill="Nonfqu madwar €___ fix-xahar fuq il-marketing. X'nieħdu magħkom?">Kellimna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article>
+  </div>
+  <p class="swipe" aria-hidden="true">Żerżaq għal aktar <span>→</span></p>
+  <div class="fit ln">
+    <div><h3>Għalik jekk</h3><ul><li>Tmexxi negozju f'Malta u diġà għandek klijenti</li><li>Trid aktar minnhom, kull xahar</li><li>Tippreferi tmexxi n-negozju milli l-Instagram tiegħek</li></ul></div>
+    <div><h3>Mhux għalik jekk</h3><ul><li class="x">Trid likes, mhux klijenti</li><li class="x">Trid riżultati kbar sal-ġimgħa d-dieħla</li><li class="x">Għandek bżonn biss logo wieħed jew flyer wieħed</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 8 · need something? send it -->
 <section class="sec send" id="send" data-reveal><div class="wrap">
-  <p class="lab ln"><b>02</b>Dejjem miftuħ</p>
+  <p class="lab ln"><b>03</b>Dejjem miftuħ</p>
   <div class="sgrid">
     <div class="ln">
       <h2 class="h2">Trid xi ħaġa? <br><i>Ibgħatha.</i></h2>
@@ -828,9 +880,9 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   </div>
 </div></section>
 
-<!-- 7 · the modern agency -->
+<!-- 9 · the modern agency -->
 <section class="sec cmp" id="compare" data-reveal><div class="wrap">
-  <p class="lab ln"><b>03</b>Qabbel</p>
+  <p class="lab ln"><b>04</b>Qabbel</p>
   <div class="shead ln">
     <h2 class="h2">L-aġenzija <i>moderna</i>.</h2>
     <div class="sside"><p>Għodod aħjar għamlu x-xogħol aktar malajr. Il-biċċa l-kbira tal-aġenziji żammew dak li ffrankaw. <b>Aħna ngħadduh lilek.</b></p></div>
@@ -844,70 +896,33 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <tr><th scope="row">It-talbiet tiegħek</th><td>Rari inklużi</td><td class="us">Imwieġba fi ftit minuti</td></tr>
       <tr><th scope="row">X'tara</th><td>Rapporti mimlija likes</td><td class="us">Kull ewro u kull klijent</td></tr>
       <tr><th scope="row">Kuntratt</th><td>Marbut għal xhur sħaħ</td><td class="us">Ikkanċella fi kwalunkwe xahar</td></tr>
-      <tr class="pr"><th scope="row">Prezz</th><td><s class="was">€2,500</s> fix-xahar</td><td class="us"><b>€500</b> fix-xahar</td></tr>
+      <tr class="pr"><th scope="row">Prezz</th><td><s class="was">€2,500</s> fix-xahar</td><td class="us"><b>€500</b> fix-xahar <span class="lim">Għal żmien limitat biss</span></td></tr>
     </tbody>
   </table></div>
 </div></section>
 
-<!-- 8 · one price, one growth partner -->
-<section class="sec price" id="pricing" data-reveal><div class="wrap">
-  <p class="lab ln"><b>04</b>L-offerta</p>
-  <div class="shead ln">
-    <h2 class="h2">Prezz wieħed. <br><i>Sieħeb wieħed <span class="nw">għat-tkabbir.</span></i></h2>
-    <div class="sside"><p>Tliet modi kif taħdem magħna.</p></div>
-  </div>
-  <div class="ptrack" id="plans" tabindex="0" aria-label="Tliet modi kif taħdem magħna">
-    <div class="pcard ln">
-      <p class="otop"><span class="otag"><i aria-hidden="true"></i>Offerta ta' darba</span><span class="olim">Qatt aktar</span></p>
-      <p class="pprice"><s><span class="sr">Qabel </span>€2,500</s><span class="pbig">€500</span><span class="pmo">fix-xahar</span></p>
-      <p class="pno">Iva, tassew. Bla kard. Bla kuntratt. Ikkanċella fi kwalunkwe xahar.</p>
-      <div class="pbtns"><button class="btn btn-y" type="button" data-start data-plan>Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-o" href="https://wa.me/35679711799?text=Hello%20OARC.%20Rajt%20il-pa%C4%A1na%20tat-tim%20ta%27%20%E2%82%AC500." target="_blank" rel="noopener">Iktbilna fuq WhatsApp</a></div>
-      <p class="psmall">Dak kollu li nagħmlu jibqa' tiegħek. Il-baġit tar-reklami tiegħek imur dritt għand Meta u Google, biex tara kull ewro.</p>
-    </div>
-    <article class="mcard ai ln">
-      <p class="mlab">AI u sistemi</p>
-      <h3>In-negozju tiegħek, magħqud.</h3>
-      <p>Mhux chatbot. Mhux voice bot. Is-sistema sħiħa wara n-negozju tiegħek: websajt, WhatsApp, prenotazzjonijiet, CRM u admin, jaħdmu flimkien. Id-developers tagħna jiġu għandek, jaraw kif taħdem, imbagħad jagħtuk prezz għan-negozju tiegħek.</p>
-      <ul><li>Taħdem ma' HubSpot, Salesforce jew is-sistema tiegħek</li><li>AI li twieġeb, tibbukkja, tagħmel il-follow-up u l-admin, lejl u nhar</li><li>L-ewwel sistema tiegħek taħdem fi 48 siegħa</li><li>Taħdem waħedha, jew mat-tim tal-marketing tiegħek</li></ul>
-      <button class="btn btn-k" type="button" data-start data-fill="Nixtieq li tgħaqqdu u tawtomatizzaw in-negozju tiegħi">Ibbukkja żjara <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </article>
-    <article class="mcard ln" id="groups">
-      <p class="mlab">Gruppi u brands</p>
-      <h3>Il-baġit tiegħek, <span class="nw">aktar xogħol.</span></h3>
-      <p>Diġà qed tonfoq €2,000 jew aktar fix-xahar fuq il-marketing? Ikseb tim imfassal għalik. Inżuruk, nippjanaw flimkien u nuruk eżatt x'jixtri l-baġit tiegħek.</p>
-      <ul><li>Gruppi b'aktar minn post wieħed</li><li>Strateġista għandek kull ġimgħa</li><li>Aktar filming, aktar kanali, aktar kontenut</li><li>Tnedijiet, kampanji kbar u bejgħ barra minn Malta</li></ul>
-      <button class="btn btn-k" type="button" data-start data-fill="Nonfqu madwar €___ fix-xahar fuq il-marketing. X'nieħdu magħkom?">Kellimna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </article>
-  </div>
-  <p class="swipe" aria-hidden="true">Żerżaq għal aktar <span>→</span></p>
-  <div class="gets ln">
-      <h3>X'tieħu</h3>
-      <ul class="chk">
-        <li>Strateġista li jippjana miegħek, wiċċ imb wiċċ, kull xahar</li>
-        <li>Filming professjonali fuq il-post biex nibdew</li>
-        <li>Sa 20 reels, posts, stories u reklami fix-xahar</li>
-        <li>Disinn għall-posts, ir-reklami, il-menus u l-flyers</li>
-        <li>Is-social media tiegħek immexxija għalik, kull ġimgħa</li>
-        <li>Reklami fuq Meta u Google, ittestjati u ttraċċati</li>
-        <li>Websajt jew landing page mibnija biex tilqa' t-talbiet</li>
-        <li>Formola għat-talbiet, prenotazzjonijiet u offerta b'xejn li tiġbor il-kuntatti</li>
-        <li>Tracking fuq kull klikk, biex tkun taf x'jaħdem</li>
-        <li>2 artikli fix-xahar, biex Google u l-AI jirrakkomandawk</li>
-        <li>Kull talba mwieġba u segwita</li>
-        <li>Għajnejna fuq il-kompetituri tiegħek, kull xahar</li>
-        <li>Sistema waħda għall-klijenti u l-prenotazzjonijiet</li>
-        <li>Rapport ta' paġna waħda: x'daħal, kemm sewa, x'jiġi wara</li>
-      </ul>
-    </div>
-  <div class="fit ln">
-    <div><h3>Għalik jekk</h3><ul><li>Tmexxi negozju f'Malta u diġà għandek klijenti</li><li>Trid aktar minnhom, kull xahar</li><li>Tippreferi tmexxi n-negozju milli l-Instagram tiegħek</li></ul></div>
-    <div><h3>Mhux għalik jekk</h3><ul><li class="x">Trid likes, mhux klijenti</li><li class="x">Trid riżultati kbar sal-ġimgħa d-dieħla</li><li class="x">Għandek bżonn biss logo wieħed jew flyer wieħed</li></ul></div>
+<!-- 10 · questions (the same answers as the FAQ data in page.tsx) -->
+<section class="sec faq" id="faq" data-reveal><div class="wrap qgrid">
+  <div class="ln"><p class="lab"><b>05</b>Qabel ma tistaqsi</p><h2 class="h2">Mistoqsijiet.</h2><p class="lede">Kull ħaġa oħra, staqsina meta niltaqgħu.</p></div>
+  <div class="acc ln">
+    <details><summary>Tassew tiġu għandna?<i class="pm" aria-hidden="true"></i></summary><p>Iva. Niltaqgħu miegħek għandek, nippjanaw miegħek wiċċ imb wiċċ u niffilmjaw fuq il-post, bħal kull aġenzija tal-ogħla livell. Din il-paġna hija biss l-aktar mod mgħaġġel biex tikkuntattjana.</p></details>
+    <details><summary>Kif jista' tim sħiħ jiswa €500 fix-xahar?<i class="pm" aria-hidden="true"></i></summary><p>Għodod aħjar għamlu x-xogħol aktar malajr. Il-biċċa l-kbira tal-aġenziji żammew dak li ffrankaw. Aħna ngħadduh lilek. Xorta tieħu nies ta' esperjenza, wiċċ imb wiċċ.</p></details>
+    <details><summary>Diġà nħallsu lil aġenzija €2,000 jew aktar. Għaliex għandna nibdluha?<i class="pm" aria-hidden="true"></i></summary><p>Żomm l-istess baġit u ħu aktar bih: tim sħiħ, in-naħa teknika, u aktar mill-flus tiegħek imorru fir-reklami. Ibgħatilna l-aħħar fattura tiegħek u nuruk x'tixtri biha magħna.</p></details>
+    <details><summary>Hemm kuntratt?<i class="pm" aria-hidden="true"></i></summary><p>Le. Ibqa' għax jaħdem. Ikkanċella fi kwalunkwe xahar, u dak kollu li għamilna jibqa' tiegħek.</p></details>
+    <details><summary>Kemm nistgħu nibdew malajr?<i class="pm" aria-hidden="true"></i></summary><p>Illum. Għidilna dwar in-negozju tiegħek u l-istrateġista tiegħek iċempillek fl-istess jum biex tiftiehmu fuq żjara.</p></details>
+    <details><summary>Ma' min se nitkellem?<i class="pm" aria-hidden="true"></i></summary><p>Mal-istrateġista tiegħek. Persuna waħda li taf in-negozju tiegħek u tmexxi t-tim għalik.</p></details>
+    <details><summary>M'għandix ritratti jew vidjows. Hija problema?<i class="pm" aria-hidden="true"></i></summary><p>Le. Il-crew tal-filming tagħna jiġi għandek.</p></details>
+    <details><summary>Is-sistema tal-AI hija chatbot?<i class="pm" aria-hidden="true"></i></summary><p>Le. Hija s-sistema wara n-negozju tiegħek: il-websajt, WhatsApp, il-prenotazzjonijiet, is-CRM u l-admin, magħqudin u jaħdmu flimkien. Id-developers tagħna jżuruk, jimmappjaw kif taħdem u jibnuha miegħek.</p></details>
+    <details><summary>Ta' min huma l-kontenut, il-websajt u l-kontijiet tar-reklami?<i class="pm" aria-hidden="true"></i></summary><p>Tiegħek. Dejjem.</p></details>
+    <details><summary>X'mhux inkluż?<i class="pm" aria-hidden="true"></i></summary><p>Il-baġit tar-reklami tiegħek, li tħallsu direttament lil Meta u Google. Dejjem ngħidulek minn qabel jekk xi ħaġa oħra tkun tiswa aktar.</p></details>
+    <details><summary>Ma' liema negozji taħdmu?<i class="pm" aria-hidden="true"></i></summary><p>Ristoranti, lukandi, kliniċi, ħwienet, proprjetà, servizzi professjonali, gruppi u brands, madwar Malta kollha.</p></details>
+    <details><summary>Fejn qiegħda OARC Digital?<i class="pm" aria-hidden="true"></i></summary><p>Level 1, The Brewhouse, Zone 2, Central Business District, Mdina Road, Birkirkara CBD 2010, Malta. WhatsApp +356 7971 1799. Email hello@oarcdigital.com. Aktar dwar <a href="/mt" data-testid="link-home-context">OARC Digital</a>.</p></details>
   </div>
 </div></section>
 
-<!-- 9 · what you see every month -->
+<!-- 11 · what you see every month -->
 <section class="sec rep" id="report" data-reveal><div class="wrap">
-  <p class="lab ln"><b>05</b>Kull xahar</p>
+  <p class="lab ln"><b>06</b>Kull xahar</p>
   <div class="shead ln">
     <h2 class="h2">Nirrappurtaw il-flus. <i class="nw">Mhux il-likes.</i></h2>
     <div class="sside"><p>Rapport wieħed, kull xahar. X'daħal, kemm sewa, u x'se jibdel it-tim tiegħek wara.</p>
@@ -945,9 +960,9 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   <div class="dfoot ln"><p>Jekk xi ħaġa ma tkunx qed iġġib klijenti, nibdluha dik il-ġimgħa stess.</p><span class="exnote">Eżempju, mhux klijent reali</span></div>
 </div></section>
 
-<!-- 10 · the first 30 days -->
+<!-- 12 · the first 30 days -->
 <section class="sec days" id="start" data-reveal style="padding-top:0"><div class="wrap">
-  <p class="lab ln"><b>06</b>Kif jibda</p>
+  <p class="lab ln"><b>07</b>Kif jibda</p>
   <h2 class="h2 ln">L-ewwel <i class="nw">30 jum</i> tiegħek.</h2>
   <ol class="dl ln">
     <li><span class="when">Illum</span><h3>Għidilna dwar in-negozju tiegħek.</h3><p>Linja waħda biżżejjed.</p></li>
@@ -958,26 +973,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   </ol>
 </div></section>
 
-<!-- 11 · questions (the same answers as the FAQ data in page.tsx) -->
-<section class="sec faq" id="faq" data-reveal><div class="wrap qgrid">
-  <div class="ln"><p class="lab"><b>07</b>Qabel ma tistaqsi</p><h2 class="h2">Mistoqsijiet.</h2><p class="lede">Kull ħaġa oħra, staqsina meta niltaqgħu.</p></div>
-  <div class="acc ln">
-    <details><summary>Tassew tiġu għandna?<i class="pm" aria-hidden="true"></i></summary><p>Iva. Niltaqgħu miegħek għandek, nippjanaw miegħek wiċċ imb wiċċ u niffilmjaw fuq il-post, bħal kull aġenzija tal-ogħla livell. Din il-paġna hija biss l-aktar mod mgħaġġel biex tikkuntattjana.</p></details>
-    <details><summary>Kif jista' tim sħiħ jiswa €500 fix-xahar?<i class="pm" aria-hidden="true"></i></summary><p>Għodod aħjar għamlu x-xogħol aktar malajr. Il-biċċa l-kbira tal-aġenziji żammew dak li ffrankaw. Aħna ngħadduh lilek. Xorta tieħu nies ta' esperjenza, wiċċ imb wiċċ.</p></details>
-    <details><summary>Diġà nħallsu lil aġenzija €2,000 jew aktar. Għaliex għandna nibdluha?<i class="pm" aria-hidden="true"></i></summary><p>Żomm l-istess baġit u ħu aktar bih: tim sħiħ, in-naħa teknika, u aktar mill-flus tiegħek imorru fir-reklami. Ibgħatilna l-aħħar fattura tiegħek u nuruk x'tixtri biha magħna.</p></details>
-    <details><summary>Hemm kuntratt?<i class="pm" aria-hidden="true"></i></summary><p>Le. Ibqa' għax jaħdem. Ikkanċella fi kwalunkwe xahar, u dak kollu li għamilna jibqa' tiegħek.</p></details>
-    <details><summary>Kemm nistgħu nibdew malajr?<i class="pm" aria-hidden="true"></i></summary><p>Illum. Għidilna dwar in-negozju tiegħek u l-istrateġista tiegħek iċempillek fl-istess jum biex tiftiehmu fuq żjara.</p></details>
-    <details><summary>Ma' min se nitkellem?<i class="pm" aria-hidden="true"></i></summary><p>Mal-istrateġista tiegħek. Persuna waħda li taf in-negozju tiegħek u tmexxi t-tim għalik.</p></details>
-    <details><summary>M'għandix ritratti jew vidjows. Hija problema?<i class="pm" aria-hidden="true"></i></summary><p>Le. Il-crew tal-filming tagħna jiġi għandek.</p></details>
-    <details><summary>Is-sistema tal-AI hija chatbot?<i class="pm" aria-hidden="true"></i></summary><p>Le. Hija s-sistema wara n-negozju tiegħek: il-websajt, WhatsApp, il-prenotazzjonijiet, is-CRM u l-admin, magħqudin u jaħdmu flimkien. Id-developers tagħna jżuruk, jimmappjaw kif taħdem u jibnuha miegħek.</p></details>
-    <details><summary>Ta' min huma l-kontenut, il-websajt u l-kontijiet tar-reklami?<i class="pm" aria-hidden="true"></i></summary><p>Tiegħek. Dejjem.</p></details>
-    <details><summary>X'mhux inkluż?<i class="pm" aria-hidden="true"></i></summary><p>Il-baġit tar-reklami tiegħek, li tħallsu direttament lil Meta u Google. Dejjem ngħidulek minn qabel jekk xi ħaġa oħra tkun tiswa aktar.</p></details>
-    <details><summary>Ma' liema negozji taħdmu?<i class="pm" aria-hidden="true"></i></summary><p>Ristoranti, lukandi, kliniċi, ħwienet, proprjetà, servizzi professjonali, gruppi u brands, madwar Malta kollha.</p></details>
-    <details><summary>Fejn qiegħda OARC Digital?<i class="pm" aria-hidden="true"></i></summary><p>Level 1, The Brewhouse, Zone 2, Central Business District, Mdina Road, Birkirkara CBD 2010, Malta. WhatsApp +356 7971 1799. Email hello@oarcdigital.com. Aktar dwar <a href="/mt" data-testid="link-home-context">OARC Digital</a>.</p></details>
-  </div>
-</div></section>
-
-<!-- 12 · the close, and our name -->
+<!-- 13 · the close, and our name -->
 <section class="fin" data-reveal>
   <div class="wrap">
     <p class="otop ln"><span class="otag"><i aria-hidden="true"></i>Offerta ta' darba</span><span class="olim">Qatt aktar</span></p>
@@ -1158,7 +1154,7 @@ $$("[data-start]").forEach(function(b){ b.addEventListener("click",function(){
   openSheet(plan,b.getAttribute("data-fill")||(plan?"Ibgħatuli l-pjan imfassal għalija.":""));
 }); });
 
-/* the plan bars (offer box and close): what they type goes into the right field (website, Instagram or company name) */
+/* the plan bar at the close: what they type goes into the right field (website, Instagram or company name) */
 $$("form.oplan").forEach(function(f){ f.addEventListener("submit",function(e){
   e.preventDefault();
   var v=$("input",f).value.trim();
