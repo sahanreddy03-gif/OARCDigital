@@ -219,16 +219,17 @@ export default function MinimalNav({
           aria-controls="oarc-menu-panel"
           aria-label="Open navigation menu"
           data-testid="button-menu-mark"
+          style={showMobileTrigger ? { width: 94 } : undefined}
           className={`group relative flex h-10 items-center justify-center rounded-full transition-all duration-300 ${
             showMobileTrigger ? `w-[68px] gap-1.5 border border-current/30 px-2.5 backdrop-blur-sm ${isLight ? "" : "bg-black/20"}` : "w-10"
           } ${
             isLight
               ? `${showMobileTrigger ? "bg-white/80 text-zinc-900" : "text-zinc-600/50"} hover:text-zinc-900 hover:bg-black/5`
-              : "text-white/35 hover:text-white hover:bg-white/8"
+              : `${showMobileTrigger ? "text-white" : "text-white/35"} hover:text-white hover:bg-white/8`
           }`}
         >
           {showMobileTrigger && (
-            <span className="font-mono text-[8px] font-semibold tracking-[0.16em]">MENU</span>
+            <span style={{ font: "600 12px/1 var(--font-inter-tight), Inter, Arial, sans-serif", letterSpacing: ".06em" }}>MENU</span>
           )}
           <span aria-hidden className="flex flex-col items-end gap-[6px]">
             <span className="block h-px w-[18px] bg-current transition-all duration-300 group-hover:w-5" />

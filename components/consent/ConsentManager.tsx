@@ -54,7 +54,7 @@ function contactChannel(href: string): string | null {
   const h = href.toLowerCase();
   if (h.startsWith("tel:")) return "call";
   if (h.includes("wa.me/") || h.includes("api.whatsapp.com") || h.includes("whatsapp.com/send")) return "whatsapp";
-  if (h.includes("ig.me/") || h.includes("instagram.com/direct")) return "instagram";
+  if (h.includes("ig.me/") || h.includes("instagram.com/direct") || h.includes("instagram.com/oarcdigital")) return "instagram";
   return null;
 }
 
