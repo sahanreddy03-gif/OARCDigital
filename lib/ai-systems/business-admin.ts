@@ -27,7 +27,7 @@ export const businessAdmin: AiSystemContent = {
     h1Highlight: "your business.",
     sub: "AI agents trained on your business answer the emails, chase the unpaid invoices and collect every receipt and form. The system watches every deadline and gets month-end ready for your accountant. Nothing is paid or filed until you say yes.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -353,7 +353,7 @@ export const businessAdmin: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your email, files and accounts, and set the whole thing up. Nothing new for your team to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your office works and where the hours and the money go." },
+      { when: "Today", title: "A consultation call", body: "About how your office works and where the hours and the money go." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every unpaid invoice chased and every email sorted." },
       { when: "Week 2", title: "Your numbers connected", body: "Invoices, bills, the bank, staff records and deadlines in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your business, and the next job goes live." },
@@ -367,7 +367,7 @@ export const businessAdmin: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that eats the most hours and we automate just that.", example: "Example: chase every unpaid invoice." },
       { title: "Plug into what you use", body: "Keep your accounts package, payroll software, Outlook and Excel. We connect to them.", example: "Example: approved bills go straight into your accounts software." },
       { title: "The full system", body: "Everything on this page, built around your business, customised and looked after by us.", example: "Example: invoices, bills, inbox, staff and deadlines in one place." },
-      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the hours and the money go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the hours and the money go.", example: "Free consultation call." },
     ],
   },
 
@@ -376,7 +376,7 @@ export const businessAdmin: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the invoices chased, the receipts filed and the hours it gives back on your own business first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own invoices and inbox before you decide." },
@@ -445,7 +445,7 @@ export const businessAdmin: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

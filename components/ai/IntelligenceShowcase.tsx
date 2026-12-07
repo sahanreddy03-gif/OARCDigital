@@ -101,7 +101,10 @@ const TICK = 100;
 export default function IntelligenceShowcase() {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { once: false, margin: '-15% 0px' });
-  const prefersReducedMotion = useReducedMotion();
+  // Read after the first paint, so the page from the server and the one in the browser match.
+  const reduced = useReducedMotion();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  useEffect(() => setPrefersReducedMotion(Boolean(reduced)), [reduced]);
   const [act, setAct] = useState(0);
   /** ms elapsed inside the current act — single source of truth */
   const [elapsed, setElapsed] = useState(0);
@@ -360,7 +363,7 @@ export default function IntelligenceShowcase() {
             className="text-white/30 text-xs tracking-wide"
             style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
           >
-            30 min · we map your first employee · no obligation
+            Consultation call · we map your first employee · no obligation
           </span>
         </div>
       </div>

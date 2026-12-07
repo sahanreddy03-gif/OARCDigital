@@ -5,6 +5,7 @@ import RouteSchema from "@/components/RouteSchema";
 import { SERVICE_SCHEMAS } from "@/lib/seo/serviceSchemaConfig";
 import { getHreflangAlternates, SpeakableJsonLd } from "@/lib/seo/discoveryTags";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
+import look from "./suite.module.css";
 
 
 const SLUG = "marketing-automation-suite";
@@ -47,7 +48,9 @@ export default function Page() {
         offers={SCHEMA.offers}
         faqs={SCHEMA.faqs}
       />
-      <PageContent slug={SLUG} emitFaqJsonLd={false} extraSeoContent={<DeepContent />} />
+      <div className={look.page}>
+        <PageContent slug={SLUG} emitFaqJsonLd={false} extraSeoContent={<DeepContent />} />
+      </div>
     </>
   );
 }

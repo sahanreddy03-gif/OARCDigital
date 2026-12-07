@@ -29,7 +29,7 @@ const lawFirms: AiSystemContent = {
     h1Highlight: "tuo studio legale.",
     sub: "Agenti di intelligenza artificiale (AI) addestrati sul tuo studio rispondono ai nuovi clienti, raccolgono ogni documento e tengono d’occhio ogni scadenza. Il sistema prepara le bozze dai tuoi modelli e registra le tue ore. Niente esce dallo studio senza il sì di un avvocato.",
     primaryCta: "Richiedi il mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     note: "Primo mese gratuito. Installato e gestito dal team di OARC a Malta.",
   },
 
@@ -357,7 +357,7 @@ const lawFirms: AiSystemContent = {
     h2Em: "72 ore.",
     body: "Veniamo da te, colleghiamo i tuoi strumenti e configuriamo tutto. Niente di nuovo da imparare per i tuoi avvocati.",
     steps: [
-      { when: "Oggi", title: "Una chiamata di 20 minuti", body: "Su come lavora il tuo studio e dove vanno a finire le ore." },
+      { when: "Oggi", title: "Una chiamata di consulenza", body: "Su come lavora il tuo studio e dove vanno a finire le ore." },
       { when: "72 ore", title: "Il tuo primo sistema è attivo", body: "Di solito: ogni nuova richiesta riceve risposta e ogni documento in arrivo viene archiviato." },
       { when: "Settimana 2", title: "I tuoi archivi collegati", body: "Clienti, pratiche, modelli e scadenze in un unico posto." },
       { when: "Ogni settimana", title: "Cresce con te", body: "Impara a conoscere il tuo studio, e parte il lavoro successivo." },
@@ -371,7 +371,7 @@ const lawFirms: AiSystemContent = {
       { title: "Risolvi un solo lavoro", body: "Scegli la cosa che ti porta via più ore e automatizziamo solo quella.", example: "Esempio: raccogliere e archiviare ogni documento dei clienti." },
       { title: "Collegalo a ciò che usi", body: "Tieni il tuo gestionale di studio, Outlook e il programma di contabilità. Noi ci colleghiamo.", example: "Esempio: le ore registrate arrivano nel tuo software di fatturazione." },
       { title: "Il sistema completo", body: "Tutto quello che vedi in questa pagina, costruito intorno al tuo studio, personalizzato e seguito da noi.", example: "Esempio: accoglienza, documenti, scadenze, bozze e fatturazione in un unico posto." },
-      { title: "Non hai ancora deciso?", body: "Quasi nessuno studio lo ha fatto. Guardiamo la tua settimana e ti mostriamo dove vanno le ore.", example: "Gratis. Bastano 20 minuti." },
+      { title: "Non hai ancora deciso?", body: "Quasi nessuno studio lo ha fatto. Guardiamo la tua settimana e ti mostriamo dove vanno le ore.", example: "Chiamata di consulenza gratuita." },
     ],
   },
 
@@ -380,7 +380,7 @@ const lawFirms: AiSystemContent = {
     title: "Il tuo primo mese è gratuito.",
     body: "Lo installiamo in 72 ore e lo gestiamo con te per un mese. Prima vedi sul tuo studio i documenti archiviati, le scadenze rispettate e le ore che ti restituisce.",
     cta: "Richiedi il mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     listLabel: "Cosa ottieni",
     items: [
       { strong: "Primo mese gratuito.", rest: "Lo vedi lavorare sui tuoi documenti prima di decidere." },
@@ -448,7 +448,7 @@ const lawFirms: AiSystemContent = {
     titleEm: "Da questa settimana.",
     body: "Richiedi il tuo primo mese gratuito. Lo installiamo per te in 72 ore.",
     button: "Richiedi il mese gratuito",
-    secondary: "Prenota una chiamata di 20 minuti",
+    secondary: "Prenota una chiamata di consulenza",
   },
 
   sources: [

@@ -231,7 +231,7 @@ export default function ContentMarketingContent() {
             {SCHEMA.offers.map((offer) => (
               <div key={offer.name} className="rounded-xl border p-6 bg-card flex flex-col" data-testid={`offer-${offer.name.toLowerCase().replace(/\s+/g, "-")}`}>
                 <h3 className="font-bold text-lg mb-1">{offer.name}</h3>
-                <p className="text-3xl font-bold text-orange-600 mb-1">€{offer.priceFrom.toLocaleString()}</p>
+                <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">per {offer.unitText?.toLowerCase() ?? "month"}</p>
                 <p className="text-sm text-muted-foreground flex-1">{offer.description}</p>
               </div>
@@ -433,7 +433,7 @@ export default function ContentMarketingContent() {
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Content Marketing Pricing — Sprint, Authority, and Full Retainer</h2>
           <p className="text-foreground leading-relaxed mb-4">
-            OARC content marketing retainers are structured at three engagement levels. The Content Sprint (€2,800 / 4 articles) is a standalone project — no retainer commitment, delivered in 4 weeks, includes keyword research, brief, drafts, revisions, SEO metadata, and internal-link mapping. The Authority Retainer (€3,900/month) runs 6 articles/month with a content strategy review at month 3, a topic cluster audit, and access to the repurposing layer. The Full Retainer (€5,800/month) adds 10 articles/month, founder thought-leadership content, a dedicated editor, and the full repurposing suite including LinkedIn carousel design.
+            OARC content marketing retainers are structured at three engagement levels. Each one is custom-priced. The Content Sprint (4 articles) is a standalone project — no retainer commitment, delivered in 4 weeks, includes keyword research, brief, drafts, revisions, SEO metadata, and internal-link mapping. The Authority Retainer runs 6 articles/month with a content strategy review at month 3, a topic cluster audit, and access to the repurposing layer. The Full Retainer adds 10 articles/month, founder thought-leadership content, a dedicated editor, and the full repurposing suite including LinkedIn carousel design.
           </p>
           <p className="text-foreground leading-relaxed">
             The Sprint is the recommended starting point for brands new to content marketing or new to OARC — it produces four substantive pieces and a content cluster map, and gives both sides the data to decide whether a retainer makes sense. No long-term commitment is required to start.
@@ -453,10 +453,10 @@ export default function ContentMarketingContent() {
         <section className="mb-12 p-6 rounded-xl bg-card border">
           <h2 className="text-xl font-bold mb-3">How to start with content marketing at OARC</h2>
           <p className="text-sm text-muted-foreground mb-3">
-            Book a 30-minute discovery call. We review your current organic footprint, your top 5 competitors&apos; content volume, and the keyword opportunity in your niche. We then propose a topic cluster and a content calendar for the first three months. If the proposal looks right, the Content Sprint begins within 5 working days of the brief being approved. No retainer commitment is required to start with the Sprint. Most clients who start with a Sprint convert to the Authority Retainer after seeing the first four articles indexed and ranking — that first tangible evidence of compounding is the most effective conversion argument we have.
+            Book a consultation call. We review your current organic footprint, your top 5 competitors&apos; content volume, and the keyword opportunity in your niche. We then propose a topic cluster and a content calendar for the first three months. If the proposal looks right, the Content Sprint begins within 5 working days of the brief being approved. No retainer commitment is required to start with the Sprint. Most clients who start with a Sprint convert to the Authority Retainer after seeing the first four articles indexed and ranking — that first tangible evidence of compounding is the most effective conversion argument we have.
           </p>
           <p className="text-sm text-muted-foreground mb-3">
-            For existing content libraries — blogs or resource centres with 20+ articles — we offer a Content Audit (€900, standalone) that scores every existing article for SEO performance, identifies the highest-potential pieces to update first, and maps the gaps in the cluster architecture. The audit is the most efficient starting point for brands with existing content that is not converting.
+            For existing content libraries — blogs or resource centres with 20+ articles — we offer a standalone, custom-priced Content Audit that scores every existing article for SEO performance, identifies the highest-potential pieces to update first, and maps the gaps in the cluster architecture. The audit is the most efficient starting point for brands with existing content that is not converting.
           </p>
           <p className="text-sm text-muted-foreground mb-3">
             The Content Audit is completed within 5 working days and delivered with a 30-minute debrief call. No obligation to proceed with a retainer after the audit.

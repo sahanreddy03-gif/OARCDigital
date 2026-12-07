@@ -45,12 +45,12 @@ const FAQS: readonly LocaleFaq[] = [
   {
     question: "In quanto tempo risponde OARC alle richieste?",
     answer:
-      "Alle richieste che arrivano in orario d'ufficio (dalle 09:00 alle 18:00, dal lunedì al venerdì, ora di Malta) rispondiamo entro 2 ore lavorative. Ai messaggi fuori orario rispondiamo la mattina lavorativa successiva. La chiamata di analisi di 30 minuti viene di solito fissata entro 48 ore dal primo messaggio.",
+      "Alle richieste che arrivano in orario d'ufficio (dalle 09:00 alle 18:00, dal lunedì al venerdì, ora di Malta) rispondiamo entro 2 ore lavorative. Ai messaggi fuori orario rispondiamo la mattina lavorativa successiva. La chiamata di consulenza viene di solito fissata entro 48 ore dal primo messaggio.",
   },
   {
     question: "La prima chiamata è gratuita?",
     answer:
-      "Sì. Il primo incontro è un'analisi gratuita di 30 minuti: troviamo l'opportunità più importante nel modo in cui oggi acquisisci clienti, ti diciamo se OARC è davvero il partner giusto per te e ti spieghiamo quanto costerebbe lavorare insieme. Senza alcun obbligo di proseguire.",
+      "Sì. Il primo incontro è una chiamata di consulenza gratuita: troviamo l'opportunità più importante nel modo in cui oggi acquisisci clienti, ti diciamo se OARC è davvero il partner giusto per te e ti spieghiamo quanto costerebbe lavorare insieme. Senza alcun obbligo di proseguire.",
   },
   {
     question: "Cosa devo preparare per la prima chiamata?",

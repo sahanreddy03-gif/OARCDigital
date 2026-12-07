@@ -11,9 +11,9 @@ import { NAP } from "@/lib/seo/nap";
 import { bookingUrl, whatsappUrl } from "@/lib/utm";
 
 const SERVICES = [
-  { href: "/services/seo-services", label: "SEO Services" },
-  { href: "/services/social-media-creative-management", label: "Social Media Creative" },
-  { href: "/services/ai-consulting", label: "AI Consulting" },
+  { href: "/", label: "Homepage" },
+  { href: "/creative", label: "Creative" },
+  { href: "/ai-agents", label: "AI Staff" },
 ];
 
 /** WhatsApp and Call, always on screen. */
@@ -72,7 +72,7 @@ export default function PageContent() {
                 <a href={`mailto:${NAP.email}`}>{NAP.email}</a>
                 <a href={`tel:${NAP.phoneE164}`}>{NAP.phoneDisplay}</a>
                 <a href={bookingUrl("/contact")} target="_blank" rel="noopener noreferrer">
-                  Book a 20-minute call
+                  Book a consultation call
                 </a>
               </p>
             </div>

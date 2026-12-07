@@ -86,7 +86,7 @@ function questions(full: FullCase, proof: CaseProof) {
   const brand = proof.client.split(" - ").pop() ?? proof.client;
   items.push({
     q: `Can OARC Digital do the same for my business?`,
-    a: `Yes. For ${brand} the work was ${job}, and ${inSentence(proof.results[0])} OARC Digital is in Birkirkara, Malta. Book a 20-minute call or send a WhatsApp message to start.`,
+    a: `Yes. For ${brand} the work was ${job}, and ${inSentence(proof.results[0])} OARC Digital is in Birkirkara, Malta. Book a consultation call or send a WhatsApp message to start.`,
   });
   return items;
 }
@@ -365,7 +365,7 @@ export default function CaseStudyFull({ slug, story }: { slug: string; story: St
         ))}
         <div className="cs-cta">
           <a href={bookingUrl(`/our-work/${slug}`)} target="_blank" rel="noopener noreferrer">
-            Book a 20-minute call <ArrowUpRight size={16} />
+            Book a consultation call <ArrowUpRight size={16} />
           </a>
           <a
             className="cs-cta-alt"

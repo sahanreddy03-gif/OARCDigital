@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Database, Brain, Calendar, Mail, BarChart3, Shield, Zap, Users, Target } from "lucide-react";
-import ScrollReveal from "@/components/ScrollReveal";
 import RelatedServices from "@/components/RelatedServices";
 import MaltaContextBlock from "@/components/seo/MaltaContextBlock";
 import TrustBlock from "@/components/seo/TrustBlock";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
+import css from "./funnel.module.css";
 
 const heroImage = "/attached_assets/stock_images/business_automation__26134094.jpg";
 
@@ -74,21 +74,21 @@ const tools = [
 const pricingTiers = [
   {
     name: "Funnel Audit",
-    price: "€1,800",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "2-week diagnostic: map every funnel stage, name the friction points, produce a top-3 fix list with effort estimates.",
   },
   {
     name: "Funnel Build",
-    price: "€9,500",
-    unit: "project",
+    price: "Custom quote",
+    unit: "",
     desc: "6–8 week sprint: form-to-CRM layer + AI qualification + lifecycle email refresh. Observable lift before the retainer starts.",
     featured: true,
   },
   {
     name: "Funnel Retainer",
-    price: "€2,900",
-    unit: "/ month",
+    price: "Custom quote",
+    unit: "",
     desc: "Ongoing iteration: A/B tests, lifecycle tweaks, AI agent tuning, and weekly performance reviews.",
   },
 ];
@@ -181,46 +181,44 @@ const funnelAutoFAQs: FAQItem[] = [
 
 export default function PageContent() {
   return (
-    <div className="border-t">
+    <div className={css.deep}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(imageObjectSchema) }}
       />
 
       {/* HERO with image */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
+      <section className={`${css.hero} ${css.dark}`}>
+        <div className={css.heroPic}>
           <img
             src={heroImage}
             alt="Marketing funnel automation diagram showing the six stages from lead capture through AI qualification to closed deal for a Malta B2B business"
             width={1200}
             height={800}
-            className="w-full h-full object-cover"
             fetchPriority="high"
             data-testid="img-hero-funnel-automation"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/95 via-zinc-950/80 to-zinc-900/60" />
         </div>
-        <div className="relative bg-transparent text-white py-20 px-6 z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-              <span className="text-orange-400 text-xs font-semibold uppercase tracking-wider">Six Layers, Each Shipped Independently</span>
+        <div className={css.heroCopy}>
+          <div>
+            <div className={css.tag}>
+              <span>Six Layers, Each Shipped Independently</span>
             </div>
-            <h1 data-speakable className="text-3xl md:text-5xl font-bold mb-6 text-white leading-tight">
+            <h1 data-speakable className={css.h1}>
             Funnel automation — stop leaks between click and close
           </h1>
-            <p data-speakable className="text-zinc-300 text-lg leading-relaxed mb-4 max-w-2xl">
+            <p data-speakable className={css.lead}>
               Wire the funnel from ad-click to closed deal — instrumented and self-tuning. Every stage automated, every bottleneck visible.
             </p>
-            <p className="text-zinc-400 leading-relaxed max-w-2xl mb-4">
-              Each layer is built by the AI and tech team at our <Link href="/" className="font-medium text-white underline underline-offset-4 hover:text-orange-400" data-testid="link-home-context">digital agency in Malta</Link>.
+            <p>
+              Each layer is built by the AI and tech team at our <Link href="/" data-testid="link-home-context">digital agency in Malta</Link>.
             </p>
-            <p className="text-zinc-400 leading-relaxed max-w-2xl mb-8">
+            <p>
               The typical Malta SME funnel looks great in a slide deck and leaks like a sieve in production. Forms post to a Slack message someone might not see. The lifecycle email cadence is two emails written in 2021. The dashboard says &quot;pipeline created&quot; but nobody can explain why conversion rate dropped from 12% in May to 4% in June.
             </p>
             <Link href="/contact">
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors" data-testid="button-hero-cta">
-                Book a Funnel Audit <ArrowRight className="w-5 h-5" />
+              <button className={css.btn} data-testid="button-hero-cta">
+                Book a Funnel Audit <ArrowRight aria-hidden="true" />
               </button>
             </Link>
           </div>
@@ -228,14 +226,14 @@ export default function PageContent() {
       </section>
 
       {/* PROOF METRICS */}
-      <section className="py-16 px-6 bg-zinc-950 text-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-6">
+      <section className={`${css.metrics} ${css.dark}`}>
+        <div className={css.in}>
+          <div className={css.metricGrid}>
             {metrics.map((m, i) => (
-              <div key={i} className="p-8 rounded-xl border border-white/10 text-center" data-testid={`metric-${i}`}>
-                <div className="text-4xl font-bold text-orange-400 mb-2">{m.value}</div>
-                <div className="font-medium text-white mb-1">{m.label}</div>
-                <div className="text-sm text-zinc-500">{m.note}</div>
+              <div key={i} className={css.metric} data-testid={`metric-${i}`}>
+                <div className={css.num}>{m.value}</div>
+                <div className={css.metricName}>{m.label}</div>
+                <div className={css.metricNote}>{m.note}</div>
               </div>
             ))}
           </div>
@@ -243,81 +241,89 @@ export default function PageContent() {
       </section>
 
       {/* 6 LAYERS */}
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">The 6 Layers of Funnel Automation</h2>
-          <p className="text-muted-foreground mb-10">We deliberately do not bundle them into one monolithic platform — ship layer 1, prove the lift, move to layer 2.</p>
-          <div className="space-y-4">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>The 6 Layers of Funnel Automation</h2>
+          <p className={css.lead}>We deliberately do not bundle them into one monolithic platform — ship layer 1, prove the lift, move to layer 2.</p>
+          </div>
+          <div className={css.funnel}>
             {layers.map((layer) => (
-              <ScrollReveal key={layer.step}>
-                <div className="p-6 rounded-xl bg-card border flex items-start gap-5" data-testid={`layer-${layer.step}`}>
-                  <div className="w-12 h-12 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0">
-                    <layer.icon className="w-5 h-5 text-orange-500" />
+              <div key={layer.step}>
+                <div className={css.layer} data-testid={`layer-${layer.step}`}>
+                  <div className={css.tile}>
+                    <layer.icon aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-orange-500 font-bold text-sm">{layer.step}</span>
-                      <h3 className="font-bold">{layer.title}</h3>
+                    <div>
+                      <span className={css.step}>{layer.step}</span>
+                      <h3 className={css.h3}>{layer.title}</h3>
                     </div>
-                    <p className="text-muted-foreground">{layer.detail}</p>
+                    <p>{layer.detail}</p>
                   </div>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* WHO IT'S FOR */}
-      <section className="py-20 px-6 bg-zinc-950 text-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Who Funnel Automation is built for</h2>
-          <p className="text-zinc-400 mb-10">Funnel Automation works across business types — the layers are the same, the trigger events differ.</p>
-          <div className="grid md:grid-cols-3 gap-6">
+      <section className={`${css.sec} ${css.tint}`}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>Who Funnel Automation is built for</h2>
+          <p className={css.lead}>Funnel Automation works across business types — the layers are the same, the trigger events differ.</p>
+          </div>
+          <div className={`${css.grid} ${css.three} ${css.rise}`}>
             {whoItsFor.map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="p-6 rounded-xl border border-white/10 h-full" data-testid={`who-${i}`}>
-                  <div className="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-4">
-                    <item.icon className="w-5 h-5 text-orange-500" />
+              <div key={i}>
+                <div className={css.card} data-testid={`who-${i}`}>
+                  <div className={css.tile}>
+                    <item.icon aria-hidden="true" />
                   </div>
-                  <h3 className="font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-sm text-zinc-400">{item.desc}</p>
+                  <h3 className={css.h3}>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* WHY FUNNELS FAIL */}
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">The 6 reasons Malta B2B funnels fail</h2>
-          <p className="text-muted-foreground mb-10">Most Malta SMEs we audit are spending money on the right channels but making structural errors that make funnel performance unknowable and improvement guesswork.</p>
-          <div className="grid md:grid-cols-2 gap-4">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>The 6 reasons Malta B2B funnels fail</h2>
+          <p className={css.lead}>Most Malta SMEs we audit are spending money on the right channels but making structural errors that make funnel performance unknowable and improvement guesswork.</p>
+          </div>
+          <div className={`${css.grid} ${css.three} ${css.rise}`}>
             {failureModes.map((item, i) => (
-              <ScrollReveal key={i} delay={i * 0.05}>
-                <div className="p-5 rounded-xl bg-card border h-full" data-testid={`failure-${i}`}>
-                  <div className="text-2xl font-bold text-orange-500/30 mb-2">{item.num}</div>
-                  <h3 className="font-bold mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+              <div key={i}>
+                <div className={css.card} data-testid={`failure-${i}`}>
+                  <div className={css.tile}>{item.num}</div>
+                  <h3 className={css.h3}>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* TOOLS */}
-      <section className="py-20 px-6 bg-zinc-950 text-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Tools We Build On — and Why</h2>
-          <p className="text-zinc-400 mb-6">We do not take vendor commissions. Tool selection is purely on stack-fit and cost-per-event. You own the licenses — you can leave OARC at any time without re-platforming.</p>
-          <div className="space-y-3 mb-12">
+      <section className={`${css.sec} ${css.dark}`}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>Tools We Build On — and Why</h2>
+          <p className={css.lead}>We do not take vendor commissions. Tool selection is purely on stack-fit and cost-per-event. You own the licenses — you can leave OARC at any time without re-platforming.</p>
+          </div>
+          <div>
             {tools.map((t, i) => (
-              <div key={i} className="p-4 rounded-xl border border-white/10 flex items-start gap-4" data-testid={`tool-${i}`}>
-                <span className="font-bold text-sm w-40 flex-shrink-0 text-orange-400">{t.area}</span>
-                <p className="text-sm text-zinc-400">{t.options}</p>
+              <div key={i} className={css.row} data-testid={`tool-${i}`}>
+                <span className={css.rowName}>{t.area}</span>
+                <p>{t.options}</p>
               </div>
             ))}
           </div>
@@ -325,110 +331,118 @@ export default function PageContent() {
       </section>
 
       {/* PRICING */}
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Pricing</h2>
-          <p className="text-muted-foreground mb-6">Start with the Audit to know exactly where the bottleneck is before committing to the Build.</p>
-          <div className="grid md:grid-cols-3 gap-4 mb-12">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>Pricing</h2>
+          <p className={css.lead}>Start with the Audit to know exactly where the bottleneck is before committing to the Build.</p>
+          </div>
+          <div className={`${css.grid} ${css.tiers}`}>
             {pricingTiers.map((tier) => (
-              <div key={tier.name} className={`rounded-xl border p-6 bg-card flex flex-col ${tier.featured ? "border-orange-500" : ""}`} data-testid={`pricing-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}>
-                {tier.featured && <div className="text-xs uppercase tracking-wider text-orange-500 font-bold mb-2">Most popular</div>}
-                <h3 className="font-bold text-lg mb-1">{tier.name}</h3>
-                <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-3xl font-bold text-orange-600">{tier.price}</span>
-                  <span className="text-sm text-muted-foreground">{tier.unit}</span>
+              <div key={tier.name} className={tier.featured ? `${css.tier} ${css.tierOn}` : css.tier} data-testid={`pricing-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}>
+                {tier.featured && <div className={css.flag}>Most popular</div>}
+                <h3 className={css.h3}>{tier.name}</h3>
+                <div className={css.price}>
+                  <span>{tier.price}</span>
+                  <span>{tier.unit}</span>
                 </div>
-                <p className="text-sm text-muted-foreground flex-1">{tier.desc}</p>
+                <p>{tier.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="p-6 rounded-xl bg-orange-500/5 border border-orange-500/20">
-            <p className="text-sm text-muted-foreground mb-3">
-              <strong className="text-foreground">Funnel Automation vs Revenue Automation — what&apos;s different:</strong>
+          <div className={css.note}>
+            <p>
+              <strong>Funnel Automation vs Revenue Automation — what&apos;s different:</strong>
             </p>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p>
               Funnel Automation covers acquisition-through-close — the conversion pipeline. Revenue Automation is the wider scope: it adds billing, customer-success, and finance integration on top. Most clients land on Funnel Automation first, then expand into the revenue automation layer once the pipeline is running cleanly.
             </p>
-            <Link href="/services/revenue-automation" className="inline-flex items-center gap-2 text-orange-500 font-medium hover:text-orange-600 transition-colors text-sm">
+            <Link href="/services/revenue-automation" className={css.go}>
               See Revenue Automation — the full-scope system above the funnel
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* WHAT FUNNEL AUTOMATION IS NOT */}
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">What Funnel Automation is not</h2>
-          <p className="text-muted-foreground mb-8">
+      <section className={`${css.sec} ${css.tint}`}>
+        <div className={css.in}>
+          <div className={`${css.head} ${css.split}`}>
+          <h2 className={css.h2}>What Funnel Automation is not</h2>
+          <p className={css.lead}>
             Setting clear expectations before engagement is part of the service. The following situations call for a different approach.
           </p>
-          <div className="grid md:grid-cols-2 gap-4 mb-12">
+          </div>
+          <div className={`${css.grid} ${css.two} ${css.rise}`}>
             {[
               { title: "A campaign agency", desc: "Funnel Automation builds infrastructure — the pipes, the triggers, the hygiene rules — not one-off campaigns. If you want a single email broadcast or a seasonal promotion, that is Email Creative or Content Marketing." },
               { title: "A replacement for human closers", desc: "AI qualification and calendar automation protect closer time and improve the quality of meetings. They do not close deals. The closer is the point of the system." },
               { title: "A quick win", desc: "The Funnel Build is a 6–8 week sprint. The observable lift comes in the first 30 days but the system compounds over 6–12 months. Clients who need pipeline in 48 hours should start with Paid Advertising." },
               { title: "A single-platform solution", desc: "We pick tools on stack-fit, not on partnership commissions. If you already have a CRM that works, we build on it. We do not require you to re-platform to work with us." },
             ].map((item, i) => (
-              <div key={i} className="p-5 rounded-xl bg-card border h-full">
-                <h3 className="font-bold mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              <div key={i} className={css.card}>
+                <h3 className={css.h3}>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
             ))}
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">What happens after the Funnel Build</h2>
-          <p className="text-muted-foreground mb-6">
+          <div className={`${css.head} ${css.split} ${css.again}`}>
+          <h2 className={css.h2}>What happens after the Funnel Build</h2>
+          <p className={css.lead}>
             The Build ends when all six layers are live and the bottleneck dashboard shows each stage conversion rate. The Funnel Retainer takes over from there — iterating on the configuration, running A/B tests on lifecycle copy, tuning AI qualification thresholds, and reporting weekly on what moved and why.
           </p>
-          <div className="space-y-3 mb-12">
+          </div>
+          <div>
             {[
               { period: "Month 3", action: "All six layers live. Baseline conversion rates established. Weekly RevOps standup confirms the bottleneck for the next iteration cycle." },
               { period: "Month 4–6", action: "Lifecycle copy A/B tests running — subject lines, CTA copy, send timing against industry benchmarks. AI qualification thresholds tuned against the real discovery-call conversion rate." },
               { period: "Month 6+", action: "The funnel compounds. No-show recovery improvements compound, lifecycle revenue compounds, and CRM data quality enables more sophisticated segmentation. Clients typically expand into the Revenue Automation layer once the pipeline is running cleanly." },
             ].map((row, i) => (
-              <div key={i} className="p-4 rounded-xl bg-card border flex items-start gap-4" data-testid={`after-build-${i}`}>
-                <span className="font-bold text-orange-500 text-sm w-20 flex-shrink-0 mt-0.5">{row.period}</span>
-                <p className="text-muted-foreground text-sm">{row.action}</p>
+              <div key={i} className={css.row} data-testid={`after-build-${i}`}>
+                <span className={css.rowName}>{row.period}</span>
+                <p>{row.action}</p>
               </div>
             ))}
           </div>
 
-          <div className="p-6 rounded-xl bg-orange-500/5 border border-orange-500/20">
-            <h3 className="font-bold mb-3">How Funnel Automation fits in the growth stack</h3>
-            <p className="text-sm text-muted-foreground mb-4">
+          <div className={css.note}>
+            <h3>How Funnel Automation fits in the growth stack</h3>
+            <p>
               Funnel Automation is the conversion layer — it maximises the value of every lead that enters the pipeline. Content Marketing and SEO drive organic leads into the funnel. Paid Advertising drives paid leads. Revenue Automation extends past the sale into billing and customer success. Most mature OARC retainer clients run Funnel Automation in parallel with at least one acquisition channel.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/services/revenue-automation" className="inline-flex items-center gap-2 text-orange-500 font-medium text-sm hover:text-orange-600 transition-colors">
-                Revenue Automation — the layer above <ArrowRight className="w-4 h-4" />
+            <div className={css.links}>
+              <Link href="/services/revenue-automation" className={css.go}>
+                Revenue Automation — the layer above <ArrowRight aria-hidden="true" />
               </Link>
-              <Link href="/solutions" className="inline-flex items-center gap-2 text-orange-500 font-medium text-sm hover:text-orange-600 transition-colors">
-                Solutions — see the full stack <ArrowRight className="w-4 h-4" />
+              <Link href="/solutions" className={css.go}>
+                Solutions — see the full stack <ArrowRight aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-6">
+      <div className={css.in}>
         <MaltaContextBlock slug="funnel-automation" />
       </div>
 
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Funnel Automation in the Malta Business Context</h2>
-          <p className="text-foreground leading-relaxed mb-4">
+      <section className={css.sec}>
+        <div className={css.in}>
+          <div className={css.read}>
+          <h2 className={css.h2}>Funnel Automation in the Malta Business Context</h2>
+          <p>
             Malta&apos;s B2B market is small and relationship-driven — a discovery call missed because of a form-to-Slack gap can cost a deal to a competitor who simply picked up the phone first. OARC Digital&apos;s Funnel Automation practice is calibrated for the Malta market: the qualified buyer pool for most B2B products on the island is between 50 and 500 companies, which means every lead is materially more valuable than in a continental European market.
           </p>
-          <p className="text-foreground leading-relaxed mb-4">
+          <p>
             We have built funnel automation for hospitality operators with properties in St Julian&apos;s and Sliema, for fintech companies in the Valletta Financial Centre, for professional-services firms near Pjazza Antoine de Paule in Vittoriosa, and for iGaming operators in the Central Business District. In every case the principles are the same — clean routing, protected closer time, and lifecycle sequences that keep prospects warm for the long decision cycles typical of the Malta market.
           </p>
-          <p className="text-foreground leading-relaxed">
+          <p>
             EU-region infrastructure, GDPR-compliant consent flows, and where required MGA or MFSA-compliant marketing governance are standard on every OARC funnel build for regulated Malta businesses.
           </p>
+          </div>
         </div>
       </section>
 
@@ -439,92 +453,94 @@ export default function PageContent() {
         schemaId="faq-funnel-automation"
       />
 
-      <div className="max-w-4xl mx-auto px-6 pb-8">
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Who works on your Funnel Automation account</h2>
-          <p className="text-foreground leading-relaxed mb-4">
+      <div className={`${css.in} ${css.last}`}>
+        <section className={css.read}>
+          <h2 className={css.h2}>Who works on your Funnel Automation account</h2>
+          <p>
             Every Funnel Build is assigned a named funnel architect — a senior RevOps specialist who owns the layer plan, the implementation timeline, and the weekly standup. The architect is supported by a CRM implementation engineer, a lifecycle email specialist, and an AI qualification agent from the OARC Birkirkara team. You do not get handed off to a junior account manager after the proposal is signed.
           </p>
-          <p className="text-foreground leading-relaxed mb-4">
+          <p>
             The weekly standup during the Build is 30 minutes and covers the layer shipped in the past week, the conversion rate delta observed, and the layer starting next week. Standup notes are shared within 24 hours. Once the Build transitions to the Retainer, the standup cadence moves to bi-weekly and focuses on test results and optimisation decisions.
           </p>
-          <p className="text-foreground leading-relaxed">
+          <p>
             Every Funnel Retainer client also receives a quarterly business review — a 60-minute meeting with a written deck covering conversion-rate trends by funnel stage, A/B test winners and losers for the quarter, no-show recovery performance, AI qualification accuracy, and the roadmap for the next 90 days. The QBR is where the client and the OARC team decide what to double down on and what to stop.
           </p>
         </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Funnel Automation and AI Agent Integration</h2>
-          <p className="text-foreground leading-relaxed mb-4">
+        <section className={`${css.read} ${css.lined}`}>
+          <h2 className={css.h2}>Funnel Automation and AI Agent Integration</h2>
+          <p>
             Layer 2 of the Funnel Automation stack — AI qualification — is powered by the same AI SDR and Lead Generation Engine technology available as a standalone OARC service. For clients who want to go deeper on the AI agent layer, the standalone Hire AI Employees service provides a full AI SDR deployment, AI Support Specialist, and AI Appointment Booker configured as permanent agents in the revenue stack — not as a workflow that someone has to trigger manually.
           </p>
-          <p className="text-foreground leading-relaxed">
+          <p>
             The Funnel Build integrates with these AI agents from day one. The AI qualification agent is configured alongside the CRM routing layer in week 2, so the qualification intelligence and the CRM hygiene compound from the same set of trigger events. Clients who start with Funnel Automation and later deploy the AI agent layer do not need to rebuild — the funnel infrastructure is already wired for it.
           </p>
-          <div className="flex gap-4 mt-4">
-            <Link href="/services/hire-ai-employees" className="inline-flex items-center gap-2 text-orange-500 font-medium text-sm hover:text-orange-600 transition-colors">
-              Hire AI Employees — the full AI agent layer <ArrowRight className="w-4 h-4" />
+          <div>
+            <Link href="/services/hire-ai-employees" className={css.go}>
+              Hire AI Employees — the full AI agent layer <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </section>
 
-        <section className="mb-12 p-6 rounded-xl border bg-card">
-          <h2 className="text-xl font-bold mb-3">What the Funnel Audit covers — and what it costs</h2>
-          <p className="text-sm text-muted-foreground mb-3">
-            The Funnel Audit is a 2-week engagement at €1,800. We map every funnel stage from ad-click to CRM deal, name every friction point with evidence, and produce a top-3 fix list with effort and expected lift estimates. The audit deliverable is a written document — not a slide deck of arrows — that your team can implement independently or hand to OARC for the Build.
+        <section className={`${css.read} ${css.panel}`}>
+          <h2 className={css.h2}>What the Funnel Audit covers — and what it costs</h2>
+          <p>
+            The Funnel Audit is a 2-week, custom-priced engagement. We map every funnel stage from ad-click to CRM deal, name every friction point with evidence, and produce a top-3 fix list with effort and expected lift estimates. The audit deliverable is a written document — not a slide deck of arrows — that your team can implement independently or hand to OARC for the Build.
           </p>
-          <p className="text-sm text-muted-foreground mb-3">
+          <p>
             The audit includes a 90-minute workshop at kickoff to align on the ICP, the conversion events that matter to finance, and the success thresholds we will measure after each layer ships. Most clients report that the workshop alone produces two or three insights they had not previously quantified.
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p>
             There is no obligation to proceed with the Funnel Build after the audit. If you want to take the findings in-house, that is your right. The roadmap document belongs to you.
           </p>
         </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Funnel Automation Pricing — Audit, Build, and Retainer</h2>
-          <p className="text-foreground leading-relaxed mb-4">
-            Funnel Automation is offered at three engagement levels. The Funnel Audit (€1,800 / 2 weeks) is the diagnostic — a map of every stage, every friction point, and a written recommendation for the Build. The Funnel Build (€6,500 / 6 weeks) is the full six-layer implementation, from form-to-CRM routing through to lifecycle email and AI qualification. The Funnel Retainer (€2,200/month) takes over after the Build to run A/B tests, tune AI thresholds, and report weekly on what moved and why.
+        <section className={css.read}>
+          <h2 className={css.h2}>Funnel Automation Pricing — Audit, Build, and Retainer</h2>
+          <p>
+            Funnel Automation is offered at three engagement levels, each custom-priced. The Funnel Audit (2 weeks) is the diagnostic — a map of every stage, every friction point, and a written recommendation for the Build. The Funnel Build (6 weeks) is the full six-layer implementation, from form-to-CRM routing through to lifecycle email and AI qualification. The Funnel Retainer takes over after the Build to run A/B tests, tune AI thresholds, and report weekly on what moved and why.
           </p>
-          <p className="text-foreground leading-relaxed">
+          <p>
             Clients who start with the Build may add the Retainer at any point. There is no lock-in on the Retainer — 30 days notice to exit, and the infrastructure built during the Build belongs to the client. We do not build on proprietary tools you cannot take with you.
           </p>
         </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">Visit OARC Digital</h2>
+        <section className={`${css.read} ${css.lined} ${css.visit}`}>
+          <h2 className={css.h2}>Visit OARC Digital</h2>
           <TrustBlock variant="visit" />
         </section>
 
-          <section className="mb-12 p-6 rounded-xl bg-card border" data-testid="funnel-automation-entity-block">
-            <p className="text-foreground leading-relaxed" data-speakable>
+          <section className={css.entity} data-testid="funnel-automation-entity-block">
+            <p data-speakable>
               OARC Digital runs funnel automation from Birkirkara for Malta businesses that lose leads between click and close—instrumented layers from form-to-CRM through AI qualification, connected to AI agents, Voice AI Worker, and solutions when human-like follow-through is required.
             </p>
-            <div className="mt-4 space-y-3" data-testid="funnel-automation-speakable-qa">
+            <div className={css.qa} data-testid="funnel-automation-speakable-qa">
               <div>
-                <p className="text-sm font-semibold" data-speakable>Is Funnel Automation a real indexable service page?</p>
-                <p className="text-sm text-muted-foreground" data-speakable>Yes. It covers audit, build, and retainer scopes for conversion paths, CRM routing, lifecycle email, and AI qualification for Malta operators—not an empty shell.</p>
+                <p data-speakable>Is Funnel Automation a real indexable service page?</p>
+                <p data-speakable>Yes. It covers audit, build, and retainer scopes for conversion paths, CRM routing, lifecycle email, and AI qualification for Malta operators—not an empty shell.</p>
               </div>
               <div>
-                <p className="text-sm font-semibold" data-speakable>Where should visitors go next?</p>
-                <p className="text-sm text-muted-foreground" data-speakable>Start with the funnel audit, or jump to AI agents, solutions, and automation when you need the agent and workflow layer on top of the funnel.</p>
+                <p data-speakable>Where should visitors go next?</p>
+                <p data-speakable>Start with the funnel audit, or jump to AI agents, solutions, and automation when you need the agent and workflow layer on top of the funnel.</p>
               </div>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground" data-testid="funnel-automation-money-links">
+            <p className={css.more} data-testid="funnel-automation-money-links">
               Explore:{" "}
-              <Link href="/ai-agents" className="text-foreground underline-offset-2 hover:underline">AI agents</Link>
+              <Link href="/ai-agents">AI agents</Link>
               {" · "}
-              <Link href="/solutions" className="text-foreground underline-offset-2 hover:underline">Solutions</Link>
+              <Link href="/solutions">Solutions</Link>
               {" · "}
-              <Link href="/services/automation" className="text-foreground underline-offset-2 hover:underline">Automation</Link>
+              <Link href="/services/automation">Automation</Link>
               {" · "}
-              <Link href="/voice-ai-worker" className="text-foreground underline-offset-2 hover:underline">Voice AI Worker</Link>
+              <Link href="/voice-ai-worker">Voice AI Worker</Link>
               {" · "}
-              <Link href="/malta" className="text-foreground underline-offset-2 hover:underline">Malta hubs</Link>
+              <Link href="/malta">Malta hubs</Link>
             </p>
           </section>
 
-        <RelatedServices slug="/services/funnel-automation" />
+        <div className={css.related}>
+          <RelatedServices slug="/services/funnel-automation" />
+        </div>
       </div>
     </div>
   );

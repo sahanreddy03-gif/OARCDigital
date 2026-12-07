@@ -4,19 +4,14 @@ import { useRef, useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Shield, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import { bookingUrl } from "@/lib/utm";
-import { registerGSAP, gsap, ScrollTrigger, EASE, DUR, STAG } from "@/lib/motion/gsap-system";
+import { registerGSAP, gsap, EASE, DUR } from "@/lib/motion/gsap-system";
 
 export default function MoneyBackGuaranteeSection() {
   const [isHovered, setIsHovered] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const shieldTileRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const svgPathRef = useRef<SVGPathElement>(null);
-  const paraRef = useRef<HTMLParagraphElement>(null);
-  const cardsGridRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const termsRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     registerGSAP();
@@ -24,30 +19,15 @@ export default function MoneyBackGuaranteeSection() {
     const ctx = gsap.context(() => {
       const trigger = sectionRef.current!;
 
-      // Shield icon tile bounces in (scale 0 → 1)
+      // Only the shield and the underline move: the words are always there, even if scripts are slow.
       gsap.fromTo(
         shieldTileRef.current,
-        { opacity: 0, scale: 0 },
+        { scale: 0.7 },
         {
-          opacity: 1,
           scale: 1,
           duration: DUR.normal,
           ease: EASE.back,
           delay: 0.1,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
-
-      // h2 slides up
-      gsap.fromTo(
-        headingRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.hard,
-          delay: 0.25,
           scrollTrigger: { trigger, start: "top 85%" },
         }
       );
@@ -66,53 +46,6 @@ export default function MoneyBackGuaranteeSection() {
           }
         );
       }
-
-      // Paragraph fadeUp
-      gsap.fromTo(
-        paraRef.current,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.soft,
-          delay: 0.35,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
-
-      // Guarantee point cards stagger
-      if (cardsGridRef.current) {
-        const cards = Array.from(cardsGridRef.current.children);
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.normal,
-            ease: EASE.out,
-            stagger: STAG.loose,
-            delay: 0.45,
-            scrollTrigger: { trigger, start: "top 85%" },
-          }
-        );
-      }
-
-      // CTA fades last
-      gsap.fromTo(
-        [ctaRef.current, termsRef.current],
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: DUR.normal,
-          ease: EASE.soft,
-          stagger: STAG.normal,
-          delay: 0.8,
-          scrollTrigger: { trigger, start: "top 85%" },
-        }
-      );
     }, sectionRef.current!);
 
     return () => ctx.revert();
@@ -129,19 +62,9 @@ export default function MoneyBackGuaranteeSection() {
     <section
       ref={sectionRef}
       className="relative py-20 md:py-28 lg:py-32 overflow-hidden"
-      style={{ backgroundColor: "#f0fff4" }}
+      style={{ backgroundColor: "#0A211F" }}
       data-testid="section-money-back-guarantee"
     >
-      {/* Subtle gradient accents */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(ellipse at 30% 0%, rgba(196, 255, 77, 0.12) 0%, transparent 50%),
-            radial-gradient(ellipse at 70% 100%, rgba(249, 115, 22, 0.06) 0%, transparent 50%)
-          `
-        }}
-      />
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-4xl">
 
@@ -150,23 +73,11 @@ export default function MoneyBackGuaranteeSection() {
           <div
             ref={shieldTileRef}
             className="relative mb-8"
-            style={{ opacity: 0 }}
           >
-            <div
-              className="absolute inset-0 blur-3xl transition-all duration-500"
-              style={{
-                backgroundColor: "#c4ff4d",
-                opacity: isHovered ? 0.5 : 0.3,
-                transform: isHovered ? "scale(2)" : "scale(1.5)"
-              }}
-            />
             <div
               className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl flex items-center justify-center transition-all duration-500 cursor-pointer"
               style={{
-                background: "linear-gradient(135deg, #c4ff4d 0%, #a8e834 100%)",
-                boxShadow: isHovered
-                  ? "0 30px 60px -15px rgba(196, 255, 77, 0.5)"
-                  : "0 20px 40px -15px rgba(196, 255, 77, 0.35)",
+                background: "#F9FF84",
                 transform: isHovered ? "rotate(-6deg) scale(1.1)" : "rotate(0) scale(1)"
               }}
               onMouseEnter={() => setIsHovered(true)}
@@ -178,26 +89,19 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* Heading with animated underline */}
           <h2
-            ref={headingRef}
             className="font-bold mb-6"
             style={{
-              fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+              fontSize: 'clamp(2.4rem, 6vw, 4.4rem)',
               letterSpacing: '-0.03em',
               lineHeight: 1.1,
-              color: "#0a0a0a",
-              opacity: 0,
+              color: "#F7F9F2",
             }}
             data-testid="heading-guarantee"
           >
             <span>Ikseb </span>
             <span
               className="relative inline-block"
-              style={{
-                background: "linear-gradient(135deg, #7cb518 0%, #5a9a00 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text"
-              }}
+              style={{ color: "#F9FF84" }}
             >
               30% ROI
               <svg
@@ -210,27 +114,25 @@ export default function MoneyBackGuaranteeSection() {
                   ref={svgPathRef}
                   d="M0 8 Q50 0, 100 6 T200 4"
                   fill="none"
-                  stroke="#c4ff4d"
+                  stroke="#F9FF84"
                   strokeWidth="4"
                   strokeLinecap="round"
                   style={{
                     strokeDasharray: 250,
-                    strokeDashoffset: 250,
+                    strokeDashoffset: 0,
                   }}
                 />
               </svg>
             </span>
             <span>{" f'90 jum"}</span>
             <br />
-            <span className="text-[0.65em] font-medium" style={{ color: "rgba(0, 0, 0, 0.5)" }}>jew flusek lura</span>
+            <span className="text-[0.65em] font-semibold" style={{ color: "#FFFFFF" }}>jew flusek lura</span>
           </h2>
 
           <p
-            ref={paraRef}
-            className="max-w-xl mb-10 text-base md:text-lg leading-relaxed"
+            className="max-w-xl mb-10 text-lg md:text-xl leading-relaxed"
             style={{
-              color: "rgba(0, 0, 0, 0.55)",
-              opacity: 0,
+              color: "#FFFFFF",
             }}
             data-testid="text-guarantee-description"
           >
@@ -239,7 +141,6 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* Guarantee Points Grid */}
           <div
-            ref={cardsGridRef}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 w-full max-w-2xl"
           >
             {guaranteePoints.map((point, index) => (
@@ -247,22 +148,21 @@ export default function MoneyBackGuaranteeSection() {
                 key={index}
                 className="group flex items-center gap-3 px-5 py-4 rounded-2xl transition-all duration-500 cursor-default"
                 style={{
-                  opacity: 0,
-                  backgroundColor: "#fafafa",
-                  border: "1px solid rgba(0, 0, 0, 0.06)",
-                  boxShadow: "0 2px 10px -5px rgba(0, 0, 0, 0.05)"
+                  backgroundColor: "#17352F",
+                  border: "none",
+                  boxShadow: "none"
                 }}
                 data-testid={`guarantee-point-${index}`}
               >
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]"
-                  style={{ backgroundColor: "rgba(196, 255, 77, 0.2)" }}
+                  style={{ backgroundColor: "rgba(249, 255, 132, 0.16)" }}
                 >
-                  <CheckCircle2 className="w-4 h-4" style={{ color: "#6b9b12" }} />
+                  <CheckCircle2 className="w-5 h-5" style={{ color: "#F9FF84" }} />
                 </div>
                 <span
-                  className="text-sm font-medium transition-colors duration-300"
-                  style={{ color: "rgba(0, 0, 0, 0.7)" }}
+                  className="text-left text-lg font-semibold transition-colors duration-300"
+                  style={{ color: "#FFFFFF" }}
                 >
                   {point}
                 </span>
@@ -272,16 +172,14 @@ export default function MoneyBackGuaranteeSection() {
 
           {/* CTA Button */}
           <div
-            ref={ctaRef}
-            style={{ opacity: 0 }}
           >
             <a href={bookingUrl("home-guarantee")} target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
-                className="bg-[#0a0a0a] hover:bg-[#1a1a1a] text-white font-bold rounded-full px-10 py-7 text-base shadow-xl shadow-black/15 transition-all duration-300 hover:scale-105 hover:shadow-2xl group"
+                className="bg-[#F7F9F2] hover:bg-white text-[#0A211F] font-bold rounded-full px-10 py-7 text-base shadow-xl shadow-black/15 transition-all duration-300 hover:scale-105 hover:shadow-2xl group"
                 data-testid="button-schedule-guarantee"
               >
-                <Sparkles className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:rotate-12" style={{ color: "#c4ff4d" }} />
+                <Sparkles className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:rotate-12" style={{ color: "#0A211F" }} />
                 Ibbukkja telefonata
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
@@ -289,11 +187,9 @@ export default function MoneyBackGuaranteeSection() {
           </div>
 
           <p
-            ref={termsRef}
-            className="mt-6 text-xs"
+            className="mt-6 text-base"
             style={{
-              color: "rgba(0, 0, 0, 0.35)",
-              opacity: 0,
+              color: "#FFFFFF",
             }}
           >
             {"Japplikaw it-termini. Il-garanzija tgħodd għal klijenti ġodda b'impenn ta' mill-inqas 3 xhur."}

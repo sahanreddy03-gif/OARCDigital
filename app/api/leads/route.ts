@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { insertLeadSchema } from "@shared/schema";
 import { storage } from "@/lib/storage";
 import { submitLead } from "@/lib/agent-access/leadSubmission";
+import { sendMetaLead } from "@/lib/meta-capi";
 
 export const runtime = "nodejs";
 
@@ -41,7 +42,9 @@ export async function POST(request: NextRequest) {
         { status: 502 },
       );
     }
-    return NextResponse.json({ success: true, emailed: submission.emailed, lead: submission.lead });
+    const response = NextResponse.json({ success: true, emailed: submission.emailed, lead: submission.lead });
+    sendMetaLead(request, response, { contact: result.data.contact, _gotcha: body._gotcha ? "1" : "" });
+    return response;
   } catch {
     console.error("Lead capture error");
     return NextResponse.json({ error: "Failed to save lead" }, { status: 500 });

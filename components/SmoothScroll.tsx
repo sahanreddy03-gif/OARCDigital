@@ -49,11 +49,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  if (blocked || !ReactLenis) return <>{children}</>;
-
+  // Lenis sits beside the page, never around it. Wrapping the page once Lenis had loaded made
+  // React rebuild the whole page, which threw people back to the top while they were reading.
+  // useLenis() finds this root instance without a wrapper.
   return (
-    <ReactLenis root options={LENIS_OPTIONS}>
+    <>
       {children}
-    </ReactLenis>
+      {!blocked && ReactLenis && <ReactLenis root options={LENIS_OPTIONS} />}
+    </>
   );
 }

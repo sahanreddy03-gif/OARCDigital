@@ -15,7 +15,7 @@ const compare = [
   { region: 'Eastern Europe', cost: '€35–60/hr', pros: 'Cheap, large talent pool', cons: 'Time-zone overlap is partial; communication friction; quality varies wildly' },
   { region: 'India / Philippines', cost: '€20–40/hr', pros: 'Cheapest hourly; large pool', cons: 'No EU time overlap; GDPR data-residency complications; senior talent harder to retain' },
   { region: 'Western Europe', cost: '€90–150/hr', pros: 'Senior, EU-clean, fluent', cons: 'Materially more expensive; harder to scale teams up and down quickly' },
-  { region: 'Malta (OARC Digital)', cost: '€65–95/hr', pros: 'EU time + GDPR + English-first + senior team + in-person available', cons: 'Smaller pool; not the cheapest option' },
+  { region: 'Malta (OARC Digital)', cost: 'Custom quote', pros: 'EU time + GDPR + English-first + senior team + in-person available', cons: 'Smaller pool; not the cheapest option' },
 ];
 
 const models = [
@@ -109,7 +109,7 @@ export default function OutsourceDevelopmentMalta({ faqs, offers }: Props) {
               {offers.map((o) => (
                 <div key={o.name} className="rounded-xl border p-6 bg-card flex flex-col">
                   <h3 className="font-bold text-lg mb-1">{o.name}</h3>
-                  <p className="text-3xl font-bold text-orange-600 mb-1">€{o.priceFrom.toLocaleString()}</p>
+                  <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">{o.unitText === 'MONTH' ? 'per month' : 'fixed project'}</p>
                   <p className="text-sm text-muted-foreground flex-1">{o.description}</p>
                 </div>
@@ -163,7 +163,7 @@ export default function OutsourceDevelopmentMalta({ faqs, offers }: Props) {
 
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Considering Malta for outsourcing?</h2>
-            <p className="text-white/90 mb-6 max-w-xl mx-auto">A 30-minute call to scope the work and understand whether OARC Digital is the right fit. No deck, no pitch, honest answers.</p>
+            <p className="text-white/90 mb-6 max-w-xl mx-auto">A consultation call to scope the work and understand whether OARC Digital is the right fit. No deck, no pitch, honest answers.</p>
             <Link href="/contact"><Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-bold">Book the call <ArrowRight className="ml-2 w-4 h-4" /></Button></Link>
           </div>
         </article>

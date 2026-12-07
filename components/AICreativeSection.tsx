@@ -3,6 +3,7 @@
 import { useSmoothCarouselDrag } from '@/hooks/useSmoothCarouselDrag';
 import Link from "next/link";
 import { useRef, useEffect } from 'react';
+import s from '@/components/AICreativeSection.module.css';
 import { serviceImages } from '@/assets/serviceImages';
 
 const services = [
@@ -309,16 +310,15 @@ export default function AICreativeSection() {
       <div className="relative container mx-auto px-6 md:px-8 lg:px-12 max-w-7xl mb-8">
         <div className="text-center">
           <h2
-            className="font-ds-display font-extrabold mb-0"
+            className={`font-ds-display font-extrabold mb-0 ${s.title}`}
             data-testid="text-ai-creative-heading"
-            style={{ fontSize: 'clamp(1.75rem, 5vw, 3.25rem)', letterSpacing: '-0.04em', lineHeight: '1.0', color: 'var(--ink)' }}
           >
             Branding, strategy, creative
             <br />
             {/* Design system v3: on paper the highlight is a black box with the yellow word */}
-            <span className="font-ds-flair italic font-normal mt-2 inline-block rounded-md bg-[#0E0E0E] px-3 pb-1 text-[#F9FF84]">&amp; design.</span>
+            <span className="font-ds-flair italic font-normal inline-block">&amp; design.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base md:text-lg" style={{ color: 'var(--ink)', opacity: 0.7 }}>
+          <p className={s.sub}>
             Ads, social, video, websites and print, made by our team in Malta.
           </p>
         </div>
@@ -345,14 +345,14 @@ export default function AICreativeSection() {
                   data-testid={`carousel-image-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                <div className={s.fade}></div>
                 {service.badge && (
-                  <div className="absolute top-3 right-3 md:top-4 md:right-4 bg-[#F9FF84] text-zinc-900 text-xs font-bold px-2.5 md:px-3 py-1 md:py-1.5 rounded-full z-10">
+                  <div className={s.new}>
                     {service.badge}
                   </div>
                 )}
                 <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
-                  <h3 className="font-ds-display text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold text-white leading-tight" style={{ letterSpacing: '-0.03em' }}>
+                  <h3 className={`font-ds-display font-bold ${s.cap}`}>
                     {service.title}
                   </h3>
                 </div>
@@ -376,12 +376,12 @@ export default function AICreativeSection() {
               <Link href={service.href} key={`left-${index}`} className="flex-shrink-0 group block">
                 <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl bg-zinc-100 shadow-lg" data-testid={`service-card-left-${index}`}>
                   <img src={service.image} alt={`${service.title} - Premium creative work`} className="w-full h-full object-cover scale-110" style={{ objectPosition: "position" in service ? service.position : undefined }} loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <div className={s.fade}></div>
                   {service.badge && (
-                    <div className="absolute top-3 right-3 bg-[#F9FF84] text-zinc-900 text-xs font-bold px-2.5 py-1 rounded-full z-10">{service.badge}</div>
+                    <div className={s.new}>{service.badge}</div>
                   )}
                   <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <h3 className="font-ds-display text-lg font-bold text-white leading-tight" style={{ letterSpacing: '-0.03em' }}>{service.title}</h3>
+                    <h3 className={`font-ds-display font-bold ${s.cap}`}>{service.title}</h3>
                   </div>
                 </div>
               </Link>
@@ -401,12 +401,12 @@ export default function AICreativeSection() {
               <Link href={service.href} key={`right-${index}`} className="flex-shrink-0 group block">
                 <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl bg-zinc-100 shadow-lg" data-testid={`service-card-right-${index}`}>
                   <img src={service.image} alt={`${service.title} - Premium creative work`} className="w-full h-full object-cover scale-110" style={{ objectPosition: "position" in service ? service.position : undefined }} loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <div className={s.fade}></div>
                   {service.badge && (
-                    <div className="absolute top-3 right-3 bg-[#F9FF84] text-zinc-900 text-xs font-bold px-2.5 py-1 rounded-full z-10">{service.badge}</div>
+                    <div className={s.new}>{service.badge}</div>
                   )}
                   <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <h3 className="font-ds-display text-lg font-bold text-white leading-tight" style={{ letterSpacing: '-0.03em' }}>{service.title}</h3>
+                    <h3 className={`font-ds-display font-bold ${s.cap}`}>{service.title}</h3>
                   </div>
                 </div>
               </Link>

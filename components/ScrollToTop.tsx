@@ -1,42 +1,41 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { scrollToPageTop } from "@/lib/scrollToPageTop";
 
+// The page that Back or Forward is going to. It listens from the moment this file loads, ahead of
+// Next's own listener: that one redraws the page at once, so any later and Back would pass for a
+// newly opened page.
+let poppedTo: string | null = null;
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => {
+    poppedTo = window.location.pathname;
+  });
+}
+
+/**
+ * A newly opened page starts at the top. It acts only when the path really changes: never on the
+ * first load and never because smooth scrolling has finished loading, as people are reading by then.
+ * Back and forward are left to the browser, which returns people to where they were.
+ */
 export default function ScrollToTop() {
   const pathname = usePathname();
-  const search = useSearchParams();
   const lenis = useLenis();
-  const isPopRef = useRef(false);
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-    const onPop = () => {
-      isPopRef.current = true;
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.location.hash) return;
-    if (isPopRef.current) {
-      isPopRef.current = false;
-      return;
-    }
-
-    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    if (nav?.type === 'back_forward') return;
+    const isBackOrForward = poppedTo === pathname;
+    poppedTo = null;
+    if (isBackOrForward || window.location.hash) return;
 
     scrollToPageTop(lenis);
     lenis?.resize();
-  }, [pathname, search, lenis]);
+  }, [pathname, lenis]);
 
   return null;
 }

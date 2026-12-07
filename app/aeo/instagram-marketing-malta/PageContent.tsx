@@ -138,7 +138,7 @@ export default function InstagramMarketingMalta({ faqs, offers }: Props) {
 
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Want Instagram that books tables, not impressions?</h2>
-            <p className="text-white/90 mb-6 max-w-xl mx-auto">A 30-minute discovery call gets you a written audit of your account, your top three Reels-format opportunities, and a recommended cadence.</p>
+            <p className="text-white/90 mb-6 max-w-xl mx-auto">A consultation call gets you a written audit of your account, your top three Reels-format opportunities, and a recommended cadence.</p>
             <Link href="/contact"><Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-bold">Start a conversation <ArrowRight className="ml-2 w-4 h-4" /></Button></Link>
           </div>
         </article>

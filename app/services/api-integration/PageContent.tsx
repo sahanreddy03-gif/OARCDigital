@@ -2,17 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { m, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Plug, Zap, Shield, BarChart3, CheckCircle2, Code2, Layers, Server, Database, Cloud, Lock, Users, ChevronRight, RefreshCw, GitBranch, Workflow, Globe, Clock, ArrowLeftRight, Box, Cpu } from 'lucide-react';
+import { ArrowRight, Plug, Zap, Shield, BarChart3, CheckCircle2, Code2, Layers, Cloud, Lock, Users, ChevronRight, RefreshCw, Workflow, ArrowLeftRight, Box, Cpu } from 'lucide-react';
 import { SiStripe, SiTwilio, SiSalesforce, SiShopify, SiZapier, SiSlack, SiHubspot, SiMailchimp } from 'react-icons/si';
 import Layout from '@/components/layout/Layout';
-import { createServiceSchema } from "@/utils/structuredData";
-import ScrollReveal from "@/components/ScrollReveal";
-import { Button } from '@/components/ui/button';
-import { AnimatedGridBackground } from '@/components/ui/animated-grid-background';
-import { GlassCard } from '@/components/ui/glass-card';
 import FAQSection, { FAQItem } from '@/components/FAQSection';
 import RelatedServices from '@/components/RelatedServices';
+import s from './api.module.css';
 
 const apiIntegrationFAQs: FAQItem[] = [
   { question: "What is API integration?", answer: "Connecting different software systems to work together seamlessly. We build bridges between your tools so data flows automatically." },
@@ -27,17 +22,25 @@ const apiIntegrationFAQs: FAQItem[] = [
 
 const heroImg = "/images/services/circuit-board-integration.webp";
 
-const ELITE_COLORS = {
-  primary: '#8b5cf6',
-  secondary: '#6366f1',
-  accent: '#f59e0b',
-  success: '#22c55e',
-};
+const hubServices = [
+  { Icon: SiStripe, name: "Stripe" },
+  { Icon: SiSalesforce, name: "Salesforce" },
+  { Icon: SiTwilio, name: "Twilio" },
+  { Icon: SiShopify, name: "Shopify" },
+  { Icon: SiSlack, name: "Slack" },
+  { Icon: SiHubspot, name: "HubSpot" },
+  { Icon: SiZapier, name: "Zapier" },
+  { Icon: SiMailchimp, name: "Mailchimp" },
+];
+
+/* The wires of the hub drawing: from each tool into "Your System". */
+const wires = [
+  "M12.5 0V42H32", "M37.5 0V32", "M62.5 0V32", "M87.5 0V42H68",
+  "M12.5 100V58H32", "M37.5 100V68", "M62.5 100V68", "M87.5 100V58H68",
+];
 
 export default function APIIntegrationServices() {
   const [activeIntegration, setActiveIntegration] = useState<number | null>(null);
-  const [hoveredService, setHoveredService] = useState<number | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +50,6 @@ export default function APIIntegrationServices() {
     {
       title: "Payment & Commerce",
       icon: Zap,
-      color: "#6366f1",
       integrations: [
         { name: "Stripe", Icon: SiStripe, desc: "Payments, subscriptions, invoicing" },
         { name: "Shopify", Icon: SiShopify, desc: "E-commerce platform sync" },
@@ -57,7 +59,6 @@ export default function APIIntegrationServices() {
     {
       title: "Communication",
       icon: Users,
-      color: "#22d3ee",
       integrations: [
         { name: "Twilio", Icon: SiTwilio, desc: "SMS, voice, video" },
         { name: "Slack", Icon: SiSlack, desc: "Team notifications" },
@@ -67,7 +68,6 @@ export default function APIIntegrationServices() {
     {
       title: "CRM & Marketing",
       icon: BarChart3,
-      color: "#f59e0b",
       integrations: [
         { name: "Salesforce", Icon: SiSalesforce, desc: "CRM & sales automation" },
         { name: "HubSpot", Icon: SiHubspot, desc: "Marketing automation" },
@@ -77,7 +77,6 @@ export default function APIIntegrationServices() {
     {
       title: "Automation",
       icon: RefreshCw,
-      color: "#22c55e",
       integrations: [
         { name: "Zapier", Icon: SiZapier, desc: "Workflow automation" },
         { name: "Mailchimp", Icon: SiMailchimp, desc: "Email marketing" },
@@ -140,486 +139,288 @@ export default function APIIntegrationServices() {
         }}
       />
 
-      {/* HERO */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-black">
-        {/* Hero photo as texture foundation layer */}
-        <div className="absolute inset-0">
-          <img
-            src={heroImg}
-            alt="Circuit board close-up — API integration and system connectivity for Malta businesses | OARC Digital"
-            fetchPriority="high"
-            width={1024}
-            height={683}
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
-        <AnimatedGridBackground 
-          intensity="high" 
-          showScanLine={true} 
-          showParticles={true}
-          showConcentricRings={true}
-          showDiagonalGrid={true}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black pointer-events-none" />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className={s.page}>
+        {/* HERO */}
+        <section className={`${s.sec} ${s.dark} ${s.hero}`}>
+          <div className={s.heroPic}>
+            <img
+              src={heroImg}
+              alt="Circuit board close-up — API integration and system connectivity for Malta businesses | OARC Digital"
+              fetchPriority="high"
+              width={1024}
+              height={683}
+            />
+          </div>
+          <div className={`${s.in} ${s.heroIn}`}>
             <div>
-              <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-3 mb-8"
-              >
-                <div className="px-5 py-2.5 bg-white/[0.05] backdrop-blur-md border border-white/15 rounded-full flex items-center gap-3">
-                  <m.div 
-                    className="w-2 h-2 bg-purple-400 rounded-full"
-                    animate={prefersReducedMotion ? {} : { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                  <span className="text-xs font-medium text-white/70 uppercase tracking-[0.2em]">
-                    Integration Services
-                  </span>
-                </div>
-              </m.div>
-              
-              <m.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.05]"
-                data-testid="heading-api-integration"
-              >
-                Connect{' '}
-                <span className="bg-gradient-to-r from-purple-400 via-indigo-400 to-amber-400 bg-clip-text text-transparent">
-                  Everything
-                </span>
-              </m.h1>
-              
-              <m.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-xl text-white/60 mb-8 leading-relaxed max-w-xl"
-              >
+              <div className={s.pill}>
+                <i aria-hidden="true" />
+                Integration Services
+              </div>
+              <h1 data-testid="heading-api-integration">
+                Connect <em>Everything</em>
+              </h1>
+              <p className={s.lede}>
                 Seamless API integrations that make your systems work together. Payment, CRM, marketing, and custom APIs—all connected.
-              </m.p>
-
-              <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex flex-wrap gap-4"
-              >
-                <Link href="/contact">
-                  <Button size="lg" className="bg-purple-500 hover:bg-purple-600 text-white font-bold text-lg px-8" data-testid="button-start-project">
-                    Start Integration
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
-                </Link>
-              </m.div>
+              </p>
+              <Link href="/contact" className={s.btn} data-testid="button-start-project">
+                Start Integration
+                <ArrowRight aria-hidden="true" />
+              </Link>
 
               {/* Quick stats */}
-              <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="grid grid-cols-3 gap-4 mt-12"
-              >
+              <div className={s.quick}>
                 {[
                   { value: "500+", label: "APIs Integrated" },
                   { value: "99.9%", label: "Uptime" },
                   { value: "<100ms", label: "Response Time" },
-                ].map((stat, i) => (
-                  <div key={i} className="text-center p-4 bg-white/[0.03] backdrop-blur-sm rounded-xl border border-white/10">
-                    <div className="text-2xl font-black text-purple-400">{stat.value}</div>
-                    <div className="text-xs text-white/50">{stat.label}</div>
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <div className={s.quickNum}>{stat.value}</div>
+                    <div className={s.quickLabel}>{stat.label}</div>
                   </div>
                 ))}
-              </m.div>
+              </div>
             </div>
 
             {/* Integration Hub Visualization */}
-            <m.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative hidden lg:block"
-            >
-              <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-amber-500/20 rounded-3xl blur-2xl" />
-              <GlassCard className="p-8" variant="strong" showCornerAccents={true}>
-                <div className="text-center mb-6">
-                  <div className="text-xs text-white/50 uppercase tracking-wider mb-2">Integration Hub</div>
-                  <div className="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-indigo-500 rounded-2xl flex items-center justify-center mb-4">
-                    <Box className="w-10 h-10 text-white" />
+            <div className={s.hub}>
+              <div className={s.mid}>
+                <svg className={s.wires} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  {wires.map((d) => <path key={d} d={d} />)}
+                  {wires.map((d) => <path key={`${d} flow`} d={d} className={s.flowing} />)}
+                </svg>
+                <div className={s.core}>
+                  <div>Integration Hub</div>
+                  <Box aria-hidden="true" />
+                  <div className={s.sys}>Your System</div>
+                </div>
+              </div>
+              <div className={s.apps}>
+                {hubServices.map(({ Icon, name }) => (
+                  <div className={s.app} key={name}>
+                    <Icon aria-hidden="true" />
+                    <div>{name}</div>
                   </div>
-                  <div className="text-white font-bold">Your System</div>
-                </div>
-
-                {/* Connected services */}
-                <div className="grid grid-cols-4 gap-4">
-                  {[
-                    { Icon: SiStripe, name: "Stripe", color: "#635BFF" },
-                    { Icon: SiSalesforce, name: "Salesforce", color: "#00A1E0" },
-                    { Icon: SiTwilio, name: "Twilio", color: "#F22F46" },
-                    { Icon: SiShopify, name: "Shopify", color: "#96BF48" },
-                    { Icon: SiSlack, name: "Slack", color: "#4A154B" },
-                    { Icon: SiHubspot, name: "HubSpot", color: "#FF7A59" },
-                    { Icon: SiZapier, name: "Zapier", color: "#FF4A00" },
-                    { Icon: SiMailchimp, name: "Mailchimp", color: "#FFE01B" },
-                  ].map((service, i) => (
-                    <m.div
-                      key={i}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.5 + i * 0.1 }}
-                      className="p-3 bg-white/[0.03] rounded-xl border border-white/10 text-center hover:border-purple-500/50 transition-colors cursor-pointer"
-                    >
-                      <service.Icon className="w-8 h-8 mx-auto mb-2" style={{ color: service.color }} />
-                      <div className="text-xs text-white/60">{service.name}</div>
-                    </m.div>
-                  ))}
-                </div>
-
-                {/* Connection lines animation */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl">
-                  {[...Array(8)].map((_, i) => (
-                    <m.div
-                      key={i}
-                      className="absolute w-px bg-gradient-to-b from-purple-500/50 to-transparent"
-                      style={{
-                        left: `${12.5 + i * 12.5}%`,
-                        top: '35%',
-                        height: '30%'
-                      }}
-                      animate={prefersReducedMotion ? {} : { opacity: [0.3, 0.8, 0.3] }}
-                      transition={{ duration: 2, delay: i * 0.2, repeat: Infinity }}
-                    />
-                  ))}
-                </div>
-              </GlassCard>
-            </m.div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTEGRATION PROCESS FLOW */}
-      <section className="py-24 px-4 bg-zinc-950 border-t border-white/10 relative overflow-hidden">
-        <AnimatedGridBackground intensity="subtle" showScanLine={false} showParticles={true} showConcentricRings={false} />
-        <div className="relative max-w-6xl mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-16">
-              <m.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="inline-flex items-center gap-3 px-5 py-2.5 bg-white/[0.05] border border-white/15 rounded-full mb-6"
-              >
-                <Workflow className="w-4 h-4 text-purple-400" />
-                <span className="text-xs text-white/70 uppercase tracking-[0.2em]">Integration Process</span>
-              </m.div>
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                How We <span className="text-purple-400">Connect</span> Systems
-              </h2>
-              <p className="text-lg text-white/60 max-w-2xl mx-auto">
-                Our proven methodology ensures reliable, maintainable integrations
-              </p>
-              <p className="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
-                Integrations are built and tested by the AI and tech team at <Link href="/" className="font-medium text-white underline underline-offset-4 hover:text-orange-400" data-testid="link-home-context">OARC Digital</Link>, a digital and AI agency in Malta.
-              </p>
+                ))}
+              </div>
             </div>
-          </ScrollReveal>
+          </div>
+        </section>
 
-          <ScrollReveal delay={0.2}>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-              {integrationFlow.map((step, i) => (
-                <m.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-4"
-                >
-                  <GlassCard className="p-6 text-center w-40" variant="strong" glowOnHover={true}>
-                    <div className="w-12 h-12 mx-auto rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
-                      <step.icon className="w-6 h-6 text-purple-400" />
-                    </div>
-                    <div className="text-white font-bold mb-1">{step.phase}</div>
-                    <div className="text-xs text-white/50">{step.desc}</div>
-                  </GlassCard>
-                  {i < integrationFlow.length - 1 && (
-                    <ChevronRight className="w-6 h-6 text-white/30 hidden md:block" />
-                  )}
-                </m.div>
+        {/* INTEGRATION PROCESS FLOW */}
+        <section className={s.sec}>
+          <div className={s.in}>
+            <div className={s.head}>
+              <div>
+                <div className={s.pill}>
+                  <Workflow aria-hidden="true" />
+                  Integration Process
+                </div>
+                <h2>
+                  How We <em>Connect</em> Systems
+                </h2>
+              </div>
+              <div className={s.say}>
+                <p>
+                  Our proven methodology ensures reliable, maintainable integrations
+                </p>
+                <p>
+                  Integrations are built and tested by the AI and tech team at <Link href="/" data-testid="link-home-context">OARC Digital</Link>, a digital and AI agency in Malta.
+                </p>
+              </div>
+            </div>
+
+            <div className={s.flow}>
+              {integrationFlow.map((step) => (
+                <div className={s.step} key={step.phase}>
+                  <span className={s.dot}><step.icon aria-hidden="true" /></span>
+                  <div className={s.stepName}>{step.phase}</div>
+                  <div className={s.stepText}>{step.desc}</div>
+                </div>
               ))}
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* INTEGRATION SERVICES */}
-      <ScrollReveal>
-        <section className="py-24 px-4 bg-black border-t border-white/10">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Integration <span className="text-purple-400">Services</span>
+        {/* INTEGRATION SERVICES */}
+        <section className={`${s.sec} ${s.sand}`}>
+          <div className={s.in}>
+            <div className={s.head}>
+              <h2>
+                Integration <em>Services</em>
               </h2>
-              <p className="text-lg text-white/60 max-w-2xl mx-auto">
+              <p className={s.say}>
                 From custom APIs to complex enterprise integrations
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className={s.two}>
               {integrationServices.map((service, i) => (
-                <m.div
-                  key={i}
-                  onHoverStart={() => setHoveredService(i)}
-                  onHoverEnd={() => setHoveredService(null)}
-                  data-testid={`service-${i}`}
-                >
-                  <GlassCard 
-                    className={`p-6 h-full transition-all ${
-                      hoveredService === i ? 'border-purple-500/50' : ''
-                    }`}
-                    variant="strong"
-                    glowOnHover={true}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
-                        <service.icon className="w-7 h-7 text-purple-400" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
-                        <p className="text-white/60 text-sm mb-4">{service.desc}</p>
-                        
-                        <div className="flex flex-wrap gap-2">
-                          {service.features.map((feature, j) => (
-                            <span key={j} className="px-3 py-1 rounded-full text-xs bg-white/5 text-white/70 border border-white/10">
-                              {feature}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </GlassCard>
-                </m.div>
+                <div className={`${s.card} ${s.rise}`} key={service.title} data-testid={`service-${i}`}>
+                  <span className={s.tile}><service.icon aria-hidden="true" /></span>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <ul className={s.chips}>
+                    {service.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
-      {/* INTEGRATION CATEGORIES */}
-      <ScrollReveal>
-        <section className="py-24 px-4 bg-zinc-950 border-t border-white/10 relative overflow-hidden">
-          <AnimatedGridBackground intensity="subtle" showScanLine={false} showParticles={true} showConcentricRings={true} />
-          <div className="relative max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Popular <span className="text-purple-400">Integrations</span>
+        {/* INTEGRATION CATEGORIES */}
+        <section className={s.sec}>
+          <div className={s.in}>
+            <div className={s.head}>
+              <h2>
+                Popular <em>Integrations</em>
               </h2>
-              <p className="text-lg text-white/60 max-w-2xl mx-auto">
+              <p className={s.say}>
                 We integrate with 500+ platforms across all categories
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className={`${s.two} ${s.cats}`}>
               {integrationCategories.map((category, i) => (
-                <m.div
-                  key={i}
+                <div
+                  key={category.title}
+                  className={`${s.cat} ${activeIntegration === i ? s.catOn : ''}`}
                   onClick={() => setActiveIntegration(activeIntegration === i ? null : i)}
                   data-testid={`category-${i}`}
                 >
-                  <GlassCard 
-                    className={`p-6 cursor-pointer transition-all ${
-                      activeIntegration === i ? 'border-purple-500/50' : ''
-                    }`}
-                    variant="strong"
-                    glowOnHover={true}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div 
-                        className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${category.color}20` }}
-                      >
-                        <category.icon className="w-7 h-7" style={{ color: category.color }} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h3 className="text-xl font-bold text-white">{category.title}</h3>
-                          <ChevronRight className={`w-4 h-4 text-white/40 transition-transform ${activeIntegration === i ? 'rotate-90' : ''}`} />
-                        </div>
-                        
-                        <div className="flex items-center gap-4 mb-4">
-                          {category.integrations.map((integration, j) => (
-                            <div key={j} className="flex items-center gap-2">
-                              <integration.Icon className="w-6 h-6" style={{ color: category.color }} />
-                              <span className="text-white/70 text-sm">{integration.name}</span>
-                            </div>
-                          ))}
-                        </div>
+                  <div className={s.catTop}>
+                    <span className={s.tile}><category.icon aria-hidden="true" /></span>
+                    {/* the click climbs up to the card, so the button needs no handler of its own */}
+                    <h3><button type="button" aria-expanded={activeIntegration === i}>{category.title}</button></h3>
+                    <ChevronRight className={s.turn} aria-hidden="true" />
+                  </div>
 
-                        {activeIntegration === i && (
-                          <m.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="pt-4 border-t border-white/10"
-                          >
-                            <div className="text-xs text-white/50 uppercase tracking-wider mb-2">Common Use Cases</div>
-                            <div className="flex flex-wrap gap-2">
-                              {category.useCases.map((useCase, j) => (
-                                <span key={j} className="px-3 py-1 rounded-full text-xs bg-white/5 text-white/70 border border-white/10">
-                                  {useCase}
-                                </span>
-                              ))}
-                            </div>
-                          </m.div>
-                        )}
+                  <div className={s.brands}>
+                    {category.integrations.map((integration) => (
+                      <div className={s.brand} key={integration.name}>
+                        <integration.Icon aria-hidden="true" />
+                        <span>{integration.name}</span>
                       </div>
+                    ))}
+                  </div>
+
+                  {activeIntegration === i && (
+                    <div className={s.uses}>
+                      <div className={s.usesTitle}>Common Use Cases</div>
+                      <ul className={s.chips}>
+                        {category.useCases.map((useCase) => (
+                          <li key={useCase}>{useCase}</li>
+                        ))}
+                      </ul>
                     </div>
-                  </GlassCard>
-                </m.div>
+                  )}
+                </div>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
-      {/* STATS */}
-      <section className="py-16 px-4 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {/* STATS */}
+        <section className={`${s.sec} ${s.dark} ${s.slim}`}>
+          <div className={`${s.in} ${s.nums}`}>
             {[
               { value: "500+", label: "APIs Integrated", icon: Plug },
               { value: "<100ms", label: "Avg Response Time", icon: Zap },
               { value: "99.9%", label: "Uptime SLA", icon: Shield },
               { value: "24/7", label: "Monitoring", icon: BarChart3 },
             ].map((stat, i) => (
-              <div key={i} data-testid={`stat-${i}`}>
-                <stat.icon className="w-8 h-8 text-white/80 mx-auto mb-3" />
-                <div className="text-3xl md:text-4xl font-black text-white">{stat.value}</div>
-                <div className="text-sm text-white/80">{stat.label}</div>
+              <div key={stat.label} data-testid={`stat-${i}`}>
+                <stat.icon aria-hidden="true" />
+                <div className={s.num}>{stat.value}</div>
+                <div className={s.numLabel}>{stat.label}</div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* WHY CUSTOM INTEGRATION */}
-      <ScrollReveal>
-        <section className="py-24 px-4 bg-black border-t border-white/10">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                Why <span className="text-purple-400">Custom</span> Integration?
+        {/* WHY CUSTOM INTEGRATION */}
+        <section className={`${s.sec} ${s.sand}`}>
+          <div className={s.in}>
+            <div className={s.head}>
+              <h2>
+                Why <em>Custom</em> Integration?
               </h2>
-              <p className="text-lg text-white/60 max-w-2xl mx-auto">
+              <p className={s.say}>
                 Off-the-shelf connectors have limits. Custom integrations give you control.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className={s.three}>
               {[
-                { 
-                  icon: Lock, 
-                  title: "Full Control", 
+                {
+                  icon: Lock,
+                  title: "Full Control",
                   desc: "Own your integration code. No vendor lock-in, no monthly fees for connectors.",
                 },
-                { 
-                  icon: Zap, 
-                  title: "Optimized Performance", 
+                {
+                  icon: Zap,
+                  title: "Optimized Performance",
                   desc: "Custom integrations are built for your specific data volumes and latency needs.",
                 },
-                { 
-                  icon: RefreshCw, 
-                  title: "Flexible & Scalable", 
+                {
+                  icon: RefreshCw,
+                  title: "Flexible & Scalable",
                   desc: "Easily modify and extend as your business requirements evolve.",
                 },
-              ].map((item, i) => (
-                <GlassCard 
-                  key={i}
-                  className="p-8"
-                  variant="strong"
-                  glowOnHover={true}
-                  showCornerAccents={true}
-                >
-                  <div className="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
-                    <item.icon className="w-7 h-7 text-purple-400" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-                  <p className="text-white/60">{item.desc}</p>
-                </GlassCard>
+              ].map((item) => (
+                <div className={`${s.card} ${s.rise}`} key={item.title}>
+                  <span className={s.tile}><item.icon aria-hidden="true" /></span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
-      <FAQSection faqs={apiIntegrationFAQs} title="Frequently Asked Questions" subtitle="Everything you need to know about API integration" schemaId="faq-api-integration" darkMode={true} />
-
-      {/* FINAL CTA */}
-      <section className="py-24 px-4 bg-zinc-950 text-white relative overflow-hidden border-t border-white/10">
-        <AnimatedGridBackground intensity="subtle" showScanLine={false} showParticles={true} showConcentricRings={true} />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <m.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black mb-6"
-          >
-            Need to <span className="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">connect</span> your systems?
-          </m.h2>
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-white/60 text-lg mb-10 max-w-2xl mx-auto"
-          >
-            Free integration assessment. We'll map your systems and propose the optimal architecture.
-          </m.p>
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <Link href="/contact">
-              <Button size="lg" className="bg-purple-500 hover:bg-purple-600 text-white font-bold text-lg px-10" data-testid="button-cta-contact">
-                Get Integration Assessment
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
-          </m.div>
-
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap gap-6 justify-center items-center mt-12"
-          >
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-              <CheckCircle2 className="w-5 h-5 text-white" />
-              <span className="text-white text-sm font-medium">Free assessment</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-              <Zap className="w-5 h-5 text-white" />
-              <span className="text-white text-sm font-medium">500+ integrations</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-              <Shield className="w-5 h-5 text-white" />
-              <span className="text-white text-sm font-medium">99.9% uptime SLA</span>
-            </div>
-          </m.div>
+        <div className={s.faq}>
+          <FAQSection faqs={apiIntegrationFAQs} title="Frequently Asked Questions" subtitle="Everything you need to know about API integration" schemaId="faq-api-integration" />
         </div>
-      </section>
 
-      <RelatedServices slug="/services/api-integration" />
+        {/* FINAL CTA */}
+        <section className={`${s.sec} ${s.dark} ${s.end}`}>
+          <div className={s.in}>
+            <h2>
+              Need to <em>connect</em> your systems?
+            </h2>
+            <p className={s.lede}>
+              Free integration assessment. We'll map your systems and propose the optimal architecture.
+            </p>
+            <Link href="/contact" className={s.btn} data-testid="button-cta-contact">
+              Get Integration Assessment
+              <ArrowRight aria-hidden="true" />
+            </Link>
+
+            <div className={s.ticks}>
+              <div>
+                <CheckCircle2 aria-hidden="true" />
+                <span>Free assessment</span>
+              </div>
+              <div>
+                <Zap aria-hidden="true" />
+                <span>500+ integrations</span>
+              </div>
+              <div>
+                <Shield aria-hidden="true" />
+                <span>99.9% uptime SLA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className={s.related}>
+          <RelatedServices slug="/services/api-integration" />
+        </div>
+      </div>
     </Layout>
   );
 }

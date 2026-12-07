@@ -27,7 +27,7 @@ export const igamingOperators: AiSystemContent = {
     h1Highlight: "your casino or sportsbook.",
     sub: "AI agents trained on your brand answer every player and collect every document. Risk signs go to a person at once, and nothing in the system pushes anyone to play more. Your compliance team makes every decision.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -356,7 +356,7 @@ export const igamingOperators: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your tools and set the whole thing up. Nothing new for your support or compliance team to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About your brands, your markets and where your team’s hours go." },
+      { when: "Today", title: "A consultation call", body: "About your brands, your markets and where your team’s hours go." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every player question answered from your own T&Cs and help pages." },
       { when: "Week 2", title: "Your checks and flags connected", body: "Verification, withdrawals, safer-gambling flags and complaints in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your rules, and the next job goes live." },
@@ -370,7 +370,7 @@ export const igamingOperators: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that eats the most hours and we automate just that.", example: "Example: answer every withdrawal question, day and night." },
       { title: "Plug into what you use", body: "Keep your platform, your helpdesk and your KYC tools. We connect to them.", example: "Example: safer-gambling flags land in your team’s inbox with the reasons." },
       { title: "The full system", body: "Everything on this page, built around your brand, customised and looked after by us.", example: "Example: support, checks, safer gambling, complaints and reports in one place." },
-      { title: "Not sure yet?", body: "Most operators aren’t. We look at your week and show you where the hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most operators aren’t. We look at your week and show you where the hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -379,7 +379,7 @@ export const igamingOperators: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the questions answered, the checks prepared and the hours it gives back on your own brand first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own players and tickets before you decide." },
@@ -448,7 +448,7 @@ export const igamingOperators: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

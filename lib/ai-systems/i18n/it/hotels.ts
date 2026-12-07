@@ -30,7 +30,7 @@ const hotels: AiSystemContent = {
     h1Highlight: "al tuo hotel.",
     sub: "Agenti di intelligenza artificiale (AI) addestrati sul tuo hotel a Malta rispondono a ogni ospite, giorno e notte, e lo fanno prenotare da te. Il sistema prepara i preventivi per i gruppi, organizza gli arrivi e cura le tue recensioni. Tariffe, rimborsi ed eccezioni restano al tuo direttore.",
     primaryCta: "Richiedi il tuo mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     note: "Primo mese gratuito. Configurato e gestito dal team di OARC a Malta.",
   },
 
@@ -358,7 +358,7 @@ const hotels: AiSystemContent = {
     h2Em: "72 ore.",
     body: "Veniamo noi, colleghiamo i tuoi sistemi e configuriamo tutto. Niente di nuovo da imparare per il tuo team.",
     steps: [
-      { when: "Oggi", title: "Una chiamata di 20 minuti", body: "Su come lavora il tuo hotel e dove si perdono prenotazioni e ore." },
+      { when: "Oggi", title: "Una chiamata di consulenza", body: "Su come lavora il tuo hotel e dove si perdono prenotazioni e ore." },
       { when: "72 ore", title: "Il tuo primo sistema è attivo", body: "Di solito: ogni richiesta su WhatsApp, email e sito web riceve risposta, giorno e notte." },
       { when: "Settimana 2", title: "I tuoi sistemi collegati", body: "Camere, tariffe, prenotazioni e messaggi degli ospiti in un unico posto." },
       { when: "Ogni settimana", title: "Cresce con te", body: "Impara il tuo hotel e parte il compito successivo." },
@@ -372,7 +372,7 @@ const hotels: AiSystemContent = {
       { title: "Sistema una cosa sola", body: "Scegli la cosa che ti costa di più e automatizziamo solo quella.", example: "Esempio: rispondere di notte a ogni richiesta su WhatsApp e sul sito web." },
       { title: "Collegati a quello che usi", body: "Tieni PMS, channel manager e booking engine. Ci colleghiamo noi.", example: "Esempio: le prenotazioni dirette entrano nel tuo PMS con la caparra annotata." },
       { title: "Il sistema completo", body: "Tutto quello che vedi in questa pagina, costruito intorno al tuo hotel, personalizzato e seguito da noi.", example: "Esempio: richieste, gruppi, arrivi, recensioni e back office in un unico posto." },
-      { title: "Non sei ancora sicuro?", body: "Quasi nessun hotel lo è. Guardiamo la tua settimana e ti mostriamo dove si perdono prenotazioni e ore.", example: "Gratis. Bastano 20 minuti." },
+      { title: "Non sei ancora sicuro?", body: "Quasi nessun hotel lo è. Guardiamo la tua settimana e ti mostriamo dove si perdono prenotazioni e ore.", example: "Chiamata di consulenza gratuita." },
     ],
   },
 
@@ -381,7 +381,7 @@ const hotels: AiSystemContent = {
     title: "Il tuo primo mese è gratuito.",
     body: "Lo configuriamo in 72 ore e lo gestiamo con te per un mese. Prima vedi, nel tuo hotel, gli ospiti che ricevono risposta, le prenotazioni dirette e le ore che ti restituisce.",
     cta: "Richiedi il tuo mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     listLabel: "Cosa ottieni",
     items: [
       { strong: "Primo mese gratuito.", rest: "Guardalo lavorare con i tuoi ospiti prima di decidere." },
@@ -450,7 +450,7 @@ const hotels: AiSystemContent = {
     titleEm: "E le commissioni.",
     body: "Richiedi il tuo primo mese gratuito. Lo configuriamo noi per te in 72 ore.",
     button: "Richiedi il tuo mese gratuito",
-    secondary: "Prenota una chiamata di 20 minuti",
+    secondary: "Prenota una chiamata di consulenza",
   },
 
   sources: [

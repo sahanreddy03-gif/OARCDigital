@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceClient from "@/components/services/RevenueServiceClient";
 import DeepContent from "./PageContent";
+import css from "./funnel.module.css";
 import RouteSchema from "@/components/RouteSchema";
 import { getHreflangAlternates, SpeakableJsonLd } from "@/lib/seo/discoveryTags";
 import { SERVICE_SCHEMA_EXTRAS } from "@/lib/seo/serviceSchemaExtras";
@@ -40,7 +41,9 @@ export default function Page() {
           offers={schema.offers}
           faqs={schema.faqs}
         />
-        <ServiceClient slug="funnel-automation" extraSeoContent={<DeepContent />} />
+        <div className={css.shell}>
+          <ServiceClient slug="funnel-automation" extraSeoContent={<DeepContent />} />
+        </div>
       </>
     );
   }

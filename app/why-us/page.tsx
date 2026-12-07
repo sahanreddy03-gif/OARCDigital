@@ -3,6 +3,7 @@ import RouteSchema from "@/components/RouteSchema";
 import { getHreflangAlternates, SpeakableJsonLd } from "@/lib/seo/discoveryTags";
 import { SUPPORTING_PAGE_SCHEMAS } from "@/lib/seo/supportingPagesSchema";
 import PageContent from "./PageContent";
+import s from "./whyus.module.css";
 import ApprovedQuotes from "@/components/ApprovedQuotes";
 import { whyOarcQuotes } from "@/lib/reviews/approvedQuotes";
 
@@ -50,7 +51,9 @@ export default function Page() {
           faqs={SUPPORTING_PAGE_SCHEMAS["/why-us"].faqs}
         />
       <PageContent />
-      <ApprovedQuotes quotes={whyOarcQuotes} />
+      <div className={s.quotes}>
+        <ApprovedQuotes quotes={whyOarcQuotes} />
+      </div>
     </>
   );
 }

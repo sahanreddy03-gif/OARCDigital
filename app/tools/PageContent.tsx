@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import Layout from "@/components/layout/Layout";
 import FAQSection, { FAQItem } from "@/components/FAQSection";
+import s from "./tools.module.css";
 const toolsHeroBg = "/images/optimized/tools-hero-bg.webp";
 
 type ToolCategory = 
@@ -1159,51 +1160,43 @@ export default function PageContent() {
 
   return (
     <Layout>
-      
+      <div className={s.page}>
 
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+      <section className={s.hero}>
         {/* Background Image */}
         <img 
           src={toolsHeroBg} 
           alt="" 
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-60"
+          className={s.photo}
           loading="eager"
         />
         {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
-        {/* Subtle color accent overlay */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(99,102,241,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(139,92,246,0.1) 0%, transparent 50%)'
-          }} />
-        </div>
-        
-        <div className="relative z-10 container mx-auto px-4 py-20 text-center">
-          <Badge className="mb-6 bg-white/10 text-gray-300 border-white/20">
+        <div className={s.fade} />
+        <div className={`${s.wrap} ${s.heroIn}`}>
+          <Badge className={s.tag}>
             <Sparkles className="w-3 h-3 mr-1" />
             80+ Tools Curated
           </Badge>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+          <h1>
             Our AI-powered tech stack — means, not the strategy
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-10">
+          <p>
             The complete directory of AI sales tools, marketing automation, and creative software 
             we use to deliver exceptional results for our clients.
           </p>
 
           {/* Search Bar */}
-          <div className="max-w-xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+          <div className={s.search}>
+            <Search />
             <Input
               type="text"
               placeholder="Search tools..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 h-14 bg-white/5 border-white/10 text-white placeholder:text-gray-500 text-lg rounded-full focus:border-indigo-500/50"
               data-testid="input-search-tools"
             />
           </div>
@@ -1211,136 +1204,104 @@ export default function PageContent() {
       </section>
 
       {/* Enterprise Workflow Systems Section */}
-      <section className="py-20 bg-gradient-to-b from-[#0a0a0a] via-[#0c0c14] to-[#0a0a0a] relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 1px)`,
-          backgroundSize: '32px 32px'
-        }} />
-        
-        <div className="container mx-auto px-4 relative z-10">
+      <section className={s.flows}>
+        <div className={s.wrap}>
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <Badge className="mb-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border-indigo-500/30">
+          <div className={s.flowHead}>
+            <Badge className={s.tag}>
               <Workflow className="w-3 h-3 mr-1" />
               Enterprise Systems
             </Badge>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-              Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Workflow Systems</span>
+            <h2>
+              Premium <em>Workflow Systems</em>
             </h2>
-            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+            <p>
               Multi-tier enterprise automation that can't be replicated with basic tools. 
               These systems combine 20+ tools with custom AI and proprietary integrations.
             </p>
-            <p className="mt-4 text-lg text-gray-400 max-w-3xl mx-auto">
-              Each system is built and run by <Link href="/" className="font-medium text-white underline underline-offset-4 hover:text-orange-400" data-testid="link-home-context">OARC Digital</Link>, a digital and AI agency in Malta.
+            <p>
+              Each system is built and run by <Link href="/" data-testid="link-home-context">OARC Digital</Link>, a digital and AI agency in Malta.
             </p>
           </div>
 
           {/* Workflow Cards */}
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className={s.flowGrid}>
             {enterpriseWorkflows.map((workflow) => {
               const Icon = workflow.icon;
               return (
                 <div 
                   key={workflow.id}
-                  className="group relative bg-gradient-to-br from-white/[0.04] to-white/[0.01] rounded-2xl border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-500"
+                  className={s.flow}
                   data-testid={`card-workflow-${workflow.id}`}
                 >
-                  {/* Glow Effect */}
-                  <div 
-                    className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"
-                    style={{ backgroundColor: workflow.iconColor }}
-                  />
-                  
                   {/* Header */}
-                  <div className="p-6 pb-4 border-b border-white/5">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center"
-                        style={{ backgroundColor: `${workflow.iconColor}20` }}
-                      >
-                        <Icon className="w-6 h-6" style={{ color: workflow.iconColor }} />
+                  <div>
+                    <div className={s.flowTop}>
+                      <div className={s.icon}>
+                        <Icon />
                       </div>
                       <div className="flex-1">
-                        <h3 className="text-lg font-bold text-white mb-1">{workflow.title}</h3>
-                        <p className="text-sm text-gray-500">{workflow.subtitle}</p>
+                        <h3>{workflow.title}</h3>
+                        <p>{workflow.subtitle}</p>
                       </div>
                     </div>
                     
                     {/* Complexity Bar */}
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-xs text-gray-500 uppercase tracking-wider">Complexity</span>
-                      <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div className={s.bar}>
+                      <span>Complexity</span>
+                      <div className={s.track}>
                         <div 
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{ 
-                            width: `${workflow.complexityLevel * 10}%`,
-                            background: `linear-gradient(90deg, ${workflow.iconColor}60, ${workflow.iconColor})`
-                          }}
+                          className={s.fill}
+                          style={{ width: `${workflow.complexityLevel * 10}%` }}
                         />
                       </div>
-                      <span className="text-xs font-mono text-gray-400">{workflow.complexityLevel}/10</span>
+                      <span>{workflow.complexityLevel}/10</span>
                     </div>
                     
                     {/* Stats Row */}
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="bg-white/[0.03] rounded-lg p-2 text-center">
-                        <div className="text-lg font-bold text-white">{workflow.toolsIntegrated}</div>
-                        <div className="text-[10px] text-gray-500 uppercase">Tools</div>
+                    <div className={s.stats}>
+                      <div>
+                        <div className={s.stat}>{workflow.toolsIntegrated}</div>
+                        <div className={s.statName}>Tools</div>
                       </div>
-                      <div className="bg-white/[0.03] rounded-lg p-2 text-center">
-                        <div className="text-lg font-bold text-white">{workflow.proprietaryComponents}</div>
-                        <div className="text-[10px] text-gray-500 uppercase">Custom</div>
+                      <div>
+                        <div className={s.stat}>{workflow.proprietaryComponents}</div>
+                        <div className={s.statName}>Custom</div>
                       </div>
-                      <div className="bg-white/[0.03] rounded-lg p-2 text-center">
-                        <div className="text-lg font-bold text-white">{workflow.setupTime.split('-')[0]}</div>
-                        <div className="text-[10px] text-gray-500 uppercase">Weeks</div>
+                      <div>
+                        <div className={s.stat}>{workflow.setupTime.split('-')[0]}</div>
+                        <div className={s.statName}>Weeks</div>
                       </div>
                     </div>
                   </div>
                   
                   {/* Tier Visualization */}
-                  <div className="p-4 space-y-2">
+                  <div className={s.tiers}>
                     {workflow.tiers.map((tier, tierIndex) => (
-                      <div key={tier.name} className="relative">
-                        {/* Connector Line */}
-                        {tierIndex < workflow.tiers.length - 1 && (
-                          <div className="absolute left-4 top-full w-[2px] h-2 bg-gradient-to-b from-white/20 to-transparent" />
-                        )}
-                        
-                        <div className="flex items-start gap-3">
+                      <div key={tier.name}>
+                        <div className={s.tier}>
                           {/* Tier Number */}
-                          <div 
-                            className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0"
-                            style={{ 
-                              backgroundColor: tier.name.includes("Proprietary") ? `${workflow.iconColor}30` : 'rgba(255,255,255,0.05)',
-                              color: tier.name.includes("Proprietary") ? workflow.iconColor : 'rgba(255,255,255,0.5)'
-                            }}
-                          >
+                          <div className={tier.name.includes("Proprietary") ? `${s.tierNo} ${s.tierOwn}` : s.tierNo}>
                             {tierIndex + 1}
                           </div>
                           
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-xs font-medium text-white">{tier.name}</span>
+                            <div className={s.tierName}>
+                              <span>{tier.name}</span>
                               {tier.name.includes("Proprietary") && (
-                                <Badge className="text-[9px] px-1.5 py-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30">
+                                <Badge className={s.ip}>
                                   OARC IP
                                 </Badge>
                               )}
                             </div>
-                            <div className="flex flex-wrap gap-1">
+                            <div className={s.chips}>
                               {tier.tools.slice(0, 3).map((tool) => (
-                                <span 
-                                  key={tool} 
-                                  className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/5"
-                                >
+                                <span key={tool}>
                                   {tool}
                                 </span>
                               ))}
                               {tier.tools.length > 3 && (
-                                <span className="text-[10px] px-2 py-0.5 text-gray-500">
+                                <span>
                                   +{tier.tools.length - 3}
                                 </span>
                               )}
@@ -1352,17 +1313,17 @@ export default function PageContent() {
                   </div>
                   
                   {/* Results */}
-                  <div className="px-4 pb-4">
-                    <div className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 rounded-xl p-4 border border-emerald-500/20">
-                      <div className="flex items-center gap-2 mb-3">
-                        <BarChart3 className="w-4 h-4 text-emerald-400" />
-                        <span className="text-xs font-medium text-emerald-400 uppercase tracking-wider">Results</span>
+                  <div>
+                    <div className={s.results}>
+                      <div className={s.subhead}>
+                        <BarChart3 />
+                        <span>Results</span>
                       </div>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className={s.resGrid}>
                         {workflow.results.map((result) => (
                           <div key={result.label}>
-                            <div className="text-lg font-bold text-white">{result.value}</div>
-                            <div className="text-[10px] text-gray-500">{result.label}</div>
+                            <div className={s.resNum} data-long={result.value.length > 8 || undefined}>{result.value}</div>
+                            <div className={s.resName}>{result.label}</div>
                           </div>
                         ))}
                       </div>
@@ -1370,18 +1331,15 @@ export default function PageContent() {
                   </div>
                   
                   {/* Barriers */}
-                  <div className="px-4 pb-4">
-                    <div className="bg-white/[0.02] rounded-xl p-4 border border-white/5">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Shield className="w-4 h-4 text-gray-500" />
-                        <span className="text-[10px] font-medium text-gray-500 uppercase tracking-wider">Why It Can't Be Replicated</span>
+                  <div>
+                    <div className={s.why}>
+                      <div className={s.subhead}>
+                        <Shield />
+                        <span>Why It Can't Be Replicated</span>
                       </div>
-                      <div className="flex flex-wrap gap-1">
+                      <div className={s.whyList}>
                         {workflow.barriers.map((barrier) => (
-                          <span 
-                            key={barrier} 
-                            className="text-[10px] px-2 py-1 rounded-full bg-red-500/10 text-red-400/80 border border-red-500/20"
-                          >
+                          <span key={barrier}>
                             {barrier}
                           </span>
                         ))}
@@ -1390,15 +1348,15 @@ export default function PageContent() {
                   </div>
                   
                   {/* Footer */}
-                  <div className="p-4 pt-2 border-t border-white/5 flex items-center justify-between">
+                  <div className={s.flowEnd}>
                     <div>
-                      <div className="text-xs text-gray-500">Monthly Investment</div>
-                      <div className="text-xl font-bold text-white">{workflow.monthlyInvestment}</div>
+                      <div className={s.fee}>Monthly Investment</div>
+                      <div className={s.price}>{workflow.monthlyInvestment}</div>
                     </div>
                     <Link href="/contact">
                       <Button 
                         size="sm" 
-                        className="bg-white/10 hover:bg-white/20 text-white border border-white/10"
+                        className={s.btn}
                         data-testid={`button-request-${workflow.id}`}
                       >
                         Request Demo
@@ -1412,13 +1370,13 @@ export default function PageContent() {
           </div>
           
           {/* Bottom CTA */}
-          <div className="mt-12 text-center">
-            <p className="text-gray-500 mb-4">
-              These enterprise systems require specialized expertise. <span className="text-white">We build them, you benefit.</span>
+          <div className={s.flowCta}>
+            <p>
+              These enterprise systems require specialized expertise. <span>We build them, you benefit.</span>
             </p>
             <Link href="/contact">
               <Button 
-                className="bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white px-8"
+                className={`${s.btn} ${s.yellow}`}
                 data-testid="button-request-custom-workflow"
               >
                 Request Custom Workflow
@@ -1430,23 +1388,19 @@ export default function PageContent() {
       </section>
 
       {/* Category Filter */}
-      <section className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/5">
-        <div className="container mx-auto px-4">
-          <div className="flex overflow-x-auto gap-2 py-4 scrollbar-hide">
+      <section className={s.filter}>
+        <div className={s.wrap}>
+          <div>
             {categories.map((cat) => {
               const Icon = cat.icon;
               return (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap transition-all text-sm font-medium ${
-                    activeCategory === cat.id
-                      ? "bg-white text-black shadow-lg"
-                      : "bg-white/5 text-gray-400 hover:bg-white/10 hover:text-gray-200"
-                  }`}
+                  className={activeCategory === cat.id ? `${s.pill} ${s.on}` : s.pill}
                   data-testid={`button-category-${cat.id}`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon />
                   {cat.label}
                 </button>
               );
@@ -1457,50 +1411,50 @@ export default function PageContent() {
 
       {/* OARC Built - Proprietary Tools */}
       {activeCategory === "all" && !searchQuery && (
-        <section className="py-12 bg-gradient-to-b from-[#0a0a0a] to-[#0d0d0d]">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center gap-3 mb-6">
-              <Badge className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30 px-3 py-1">
+        <section className={s.block}>
+          <div className={s.wrap}>
+            <div className={s.built}>
+              <Badge className={`${s.tag} ${s.dark}`}>
                 OARC Built
               </Badge>
-              <span className="text-sm text-gray-500">Our proprietary tools</span>
+              <span>Our proprietary tools</span>
             </div>
             
             <Link href="/diagnostics">
               <div 
-                className="group relative bg-gradient-to-br from-[#c4ff4d]/5 via-transparent to-amber-500/5 rounded-2xl p-6 border border-[#c4ff4d]/20 hover:border-[#c4ff4d]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#c4ff4d]/10 cursor-pointer max-w-2xl"
+                className={s.cortex}
                 data-testid="card-oarc-cortex"
               >
-                <div className="flex items-start gap-5">
-                  <div className="w-14 h-14 rounded-xl bg-[#c4ff4d]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#c4ff4d]/20 transition-colors">
-                    <Brain className="w-7 h-7 text-[#c4ff4d]" />
+                <div className={s.cortexIn}>
+                  <div className={s.brain}>
+                    <Brain />
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-xl font-bold text-white group-hover:text-[#c4ff4d] transition-colors">OARC Cortex</h3>
-                      <Badge className="bg-[#c4ff4d]/10 text-[#c4ff4d] border-[#c4ff4d]/30 text-[10px]">
+                  <div>
+                    <div className={s.name}>
+                      <h3>OARC Cortex</h3>
+                      <Badge className={`${s.tag} ${s.dark}`}>
                         Live Demo
                       </Badge>
                     </div>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                    <p>
                       AI-powered business diagnostics that identifies revenue leakage across 8 industries. Get psychology-backed insights on why problems occur and actionable solutions with impact metrics.
                     </p>
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
-                      <span className="flex items-center gap-1.5">
-                        <Zap className="w-3.5 h-3.5 text-[#c4ff4d]" />
+                    <div className={s.facts}>
+                      <span>
+                        <Zap />
                         8 Industries
                       </span>
-                      <span className="flex items-center gap-1.5">
-                        <Target className="w-3.5 h-3.5 text-[#c4ff4d]" />
+                      <span>
+                        <Target />
                         40+ Problems
                       </span>
-                      <span className="flex items-center gap-1.5">
-                        <TrendingUp className="w-3.5 h-3.5 text-[#c4ff4d]" />
+                      <span>
+                        <TrendingUp />
                         120+ Solutions
                       </span>
                     </div>
                   </div>
-                  <ArrowRight className="w-5 h-5 text-gray-500 group-hover:text-[#c4ff4d] group-hover:translate-x-1 transition-all flex-shrink-0" />
+                  <ArrowRight className={s.arrow} />
                 </div>
               </div>
             </Link>
@@ -1510,53 +1464,53 @@ export default function PageContent() {
 
       {/* Featured Tools */}
       {activeCategory === "all" && !searchQuery && (
-        <section className="py-16 bg-gradient-to-b from-[#0d0d0d] to-[#0f0f0f]">
-          <div className="container mx-auto px-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">
+        <section className={s.block}>
+          <div className={s.wrap}>
+            <h2>
               Featured Tools
             </h2>
             
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={s.featGrid}>
               {featuredTools.slice(0, 6).map((tool) => (
                 <a
                   key={tool.id}
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative bg-white/[0.03] rounded-2xl p-6 border border-white/5 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/5"
+                  className={s.feat}
                   data-testid={`card-featured-tool-${tool.id}`}
                 >
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 shadow-lg">
+                  <div className={s.featTop}>
+                    <div className={s.logo}>
                       <ToolLogo name={tool.name} color={tool.color} domain={tool.domain} />
                     </div>
                     <div className="flex-1">
-                      <div className="flex items-center gap-2">
+                      <div className={s.nameRow}>
                         {tool.ranking && (
-                          <span className="text-lg">{getRankingEmoji(tool.ranking)}</span>
+                          <span>{getRankingEmoji(tool.ranking)}</span>
                         )}
-                        <h3 className="text-xl font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                        <h3>
                           {tool.name}
                         </h3>
                       </div>
-                      <div className="flex flex-wrap gap-1 mt-1">
+                      <div className={s.cats}>
                         {tool.category.slice(0, 2).map((cat) => (
-                          <Badge key={cat} variant="outline" className="text-xs text-gray-500 border-gray-700/50 bg-transparent">
+                          <Badge key={cat} variant="outline" className={s.catTag}>
                             {categories.find(c => c.id === cat)?.label}
                           </Badge>
                         ))}
                       </div>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-indigo-400 transition-colors" />
+                    <ExternalLink className={s.out} />
                   </div>
                   
-                  <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+                  <p className={s.desc}>
                     {tool.description}
                   </p>
                   
-                  <div className="pt-4 border-t border-white/5">
-                    <p className="text-xs text-gray-500">
-                      <strong className="text-gray-400">How we use it:</strong> {tool.oarcUse}
+                  <div className={s.use}>
+                    <p>
+                      <strong>How we use it:</strong> {tool.oarcUse}
                     </p>
                   </div>
                 </a>
@@ -1567,49 +1521,49 @@ export default function PageContent() {
       )}
 
       {/* All Tools Grid */}
-      <section className="py-16 bg-[#0f0f0f]">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white">
+      <section className={`${s.block} ${s.last}`}>
+        <div className={s.wrap}>
+          <div>
+            <h2>
               {activeCategory === "all" ? "All Tools" : categories.find(c => c.id === activeCategory)?.label}
-              <span className="ml-3 text-lg font-normal text-gray-500">
+              <span className={s.count}>
                 ({displayTools.length} tools)
               </span>
             </h2>
           </div>
           
           {displayTools.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-gray-500 text-lg">No tools found matching your search.</p>
+            <div className={s.none}>
+              <p>No tools found matching your search.</p>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className={s.list}>
               {displayTools.map((tool) => (
                 <a
                   key={tool.id}
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 bg-white/[0.02] rounded-xl p-4 border border-white/5 hover:border-white/20 transition-all duration-200 hover:bg-white/[0.05] hover:shadow-lg hover:shadow-black/20"
+                  className={s.tool}
                   data-testid={`card-tool-${tool.id}`}
                 >
-                  <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 shadow-md">
+                  <div className={s.logo}>
                     <ToolLogo name={tool.name} color={tool.color} domain={tool.domain} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
+                  <div>
+                    <div className={s.nameRow}>
                       {tool.ranking && (
-                        <span className="text-sm">{getRankingEmoji(tool.ranking)}</span>
+                        <span>{getRankingEmoji(tool.ranking)}</span>
                       )}
-                      <h3 className="font-semibold text-white group-hover:text-indigo-300 transition-colors truncate">
+                      <h3>
                         {tool.name}
                       </h3>
                     </div>
-                    <p className="text-gray-500 text-xs line-clamp-1 mt-0.5">
+                    <p>
                       {tool.description}
                     </p>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-indigo-400 transition-colors flex-shrink-0" />
+                  <ExternalLink className={s.out} />
                 </a>
               ))}
             </div>
@@ -1618,39 +1572,42 @@ export default function PageContent() {
       </section>
 
       {/* FAQ Section */}
+      <div className={s.faq}>
       <FAQSection 
         faqs={toolsFAQs}
         title="Frequently Asked Questions"
         subtitle="Everything you need to know about our tech stack"
         schemaId="faq-tools"
-        darkMode={true}
+        darkMode={false}
       />
+      </div>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#0a0a0a]">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Want Us to Deploy These Tools for <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Your Business</span>?
+      <section className={s.cta}>
+        <div className={s.wrap}>
+          <h2>
+            Want Us to Deploy These Tools for <em>Your Business</em>?
           </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+          <p>
             Skip the learning curve. We implement, configure, and manage these tools 
             to deliver results—not just software access.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className={s.btns}>
             <Link href="/contact">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8" data-testid="button-cta-contact">
+              <Button size="lg" className={`${s.btn} ${s.yellow}`} data-testid="button-cta-contact">
                 Get Started
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link href="/services">
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10" data-testid="button-cta-services">
+              <Button size="lg" variant="outline" className={`${s.btn} ${s.line}`} data-testid="button-cta-services">
                 Explore Our Services
               </Button>
             </Link>
           </div>
         </div>
       </section>
+      </div>
     </Layout>
   );
 }

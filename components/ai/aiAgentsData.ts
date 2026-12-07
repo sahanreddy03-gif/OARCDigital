@@ -50,7 +50,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'What can an AI sales agent do for my Malta business?',
-        answer: 'Atlas qualifies every inbound lead instantly, books demos directly into your calendar, and sends personalised follow-up sequences — all without human intervention. Malta businesses using Atlas report a 3x lift in conversion rates because no lead ever falls through the cracks.'
+        answer: 'Atlas qualifies every inbound lead instantly, books demos directly into your calendar, and sends personalised follow-up sequences — all without human intervention. No lead falls through the cracks.'
       },
       {
         question: 'How does Atlas qualify leads automatically?',
@@ -58,7 +58,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'How long does it take to deploy an AI sales agent?',
-        answer: 'Most OARC Digital clients have Atlas live and handling leads within 7 to 14 days. Our team configures Atlas to your sales playbook, integrates it with your existing CRM, and trains it on your products or services before go-live.'
+        answer: 'Atlas is set up in 72 hours. Our team configures Atlas to your sales playbook, integrates it with your existing CRM, and trains it on your products or services before go-live.'
       },
       {
         question: 'Can Atlas integrate with my existing CRM?',
@@ -76,7 +76,7 @@ export const aiTeamMembers: AITeamMember[] = [
     role: 'Support Agent',
     pillar: 'Support',
     icon: HeadphonesIcon,
-    description: 'Nova resolves 80-95% of common queries instantly, escalating complex issues with full context. Customer satisfaction, guaranteed.',
+    description: 'Nova answers common questions in seconds, on every channel, and passes the hard ones to your team with full context.',
     metric: '90% auto-resolution',
     capabilities: ['Ticket resolution', 'Knowledge lookup', 'Smart escalation', 'Multi-channel'],
     avatarImage: supportAgentAvatar,
@@ -87,8 +87,8 @@ export const aiTeamMembers: AITeamMember[] = [
         answer: 'Nova uses your knowledge base, product documentation, and past support tickets to answer customer questions instantly. It understands natural language, so customers can ask questions in their own words and receive accurate, helpful responses within seconds — any time of day.'
       },
       {
-        question: 'What percentage of queries can Nova resolve without a human?',
-        answer: 'Nova auto-resolves between 80 and 95 percent of common support queries, including order status checks, refund requests, FAQs, and account-related questions. Complex or sensitive issues are escalated to a human agent with full conversation context already attached.'
+        question: 'How much can Nova handle without a human?',
+        answer: 'Nova handles the common questions by itself, including order status checks, refund requests, FAQs, and account-related questions. Complex or sensitive issues are escalated to a human agent with full conversation context already attached.'
       },
       {
         question: 'Is Nova available outside business hours?',
@@ -118,7 +118,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI bookings agent reduce no-shows?',
-        answer: 'Aria sends automated confirmation messages immediately after booking and follows up with timely reminders via WhatsApp, SMS, or email. Clients can confirm, reschedule, or cancel directly from the reminder message, which reduces no-shows by an average of 20 percent for Malta businesses.'
+        answer: 'Aria sends automated confirmation messages immediately after booking and follows up with timely reminders via WhatsApp, SMS, or email. Clients can confirm, reschedule, or cancel directly from the reminder message, so fewer people forget to come.'
       },
       {
         question: 'Can Aria sync with my existing calendar system?',
@@ -152,7 +152,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'What operational tasks can an AI operations agent automate?',
-        answer: 'Orion automates repetitive workflows such as task assignment, system status updates, inter-department handoffs, and data synchronisation across platforms. Malta businesses use Orion to reclaim up to 50 percent of time previously spent on manual administrative processes.'
+        answer: 'Orion automates repetitive workflows such as task assignment, system status updates, inter-department handoffs, and data synchronisation across platforms. It gives your team back the hours they spend on manual admin.'
       },
       {
         question: 'How does Orion route tasks to the right team members?',
@@ -164,7 +164,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'How quickly can Orion update multiple systems simultaneously?',
-        answer: 'Orion executes cross-system updates in under two seconds. When a task status changes, a ticket is resolved, or a project milestone is reached, all connected platforms are updated instantly and relevant stakeholders are notified automatically.'
+        answer: 'Orion updates all your systems in seconds. When a task status changes, a ticket is resolved, or a project milestone is reached, all connected platforms are updated instantly and relevant stakeholders are notified automatically.'
       },
       {
         question: 'Is an AI operations agent suitable for small businesses in Malta?',
@@ -190,7 +190,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'Can Echo personalise outreach messages at scale?',
-        answer: 'Yes. Echo pulls data from your CRM — such as the lead\'s name, company, previous interactions, and interests — to craft messages that feel individually written. This level of personalisation at scale is what drives Echo\'s 10x improvement in outreach velocity for Malta businesses.'
+        answer: 'Yes. Echo pulls data from your CRM — such as the lead\'s name, company, previous interactions, and interests — to craft messages that feel individually written. That is why people answer.'
       },
       {
         question: 'How many leads can Echo follow up with simultaneously?',
@@ -220,7 +220,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI marketing agent optimise my campaigns?',
-        answer: 'Luna continuously analyses campaign performance data — click-through rates, conversion rates, cost per acquisition, and audience engagement — and makes real-time adjustments to bids, targeting, and creative allocation. This ongoing optimisation is what drives a 40 percent improvement in ROI for Malta businesses.'
+        answer: 'Luna continuously analyses campaign performance data — click-through rates, conversion rates, cost per acquisition, and audience engagement — and makes real-time adjustments to bids, targeting, and creative allocation. More of your budget goes to what works.'
       },
       {
         question: 'Can Luna run A/B tests automatically without my involvement?',
@@ -236,7 +236,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'How quickly will I see improved marketing ROI with Luna?',
-        answer: 'Most OARC Digital clients see measurable improvements within the first 2 to 4 weeks of deployment as Luna collects performance data and begins optimising. Full campaign optimisation with statistically significant results typically takes 60 to 90 days.'
+        answer: 'Luna starts improving your campaigns as soon as it has data to learn from. The clearest results usually take two to three months, because good tests need time.'
       }
     ]
   },
@@ -254,7 +254,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI SEO agent improve my search rankings in Malta?',
-        answer: 'Pixel audits your website, identifies technical SEO issues, researches high-opportunity keywords relevant to the Malta market, and optimises your existing content for better visibility. Clients typically double their organic traffic within 6 months of deploying Pixel.'
+        answer: 'Pixel audits your website, identifies technical SEO issues, researches high-opportunity keywords relevant to the Malta market, and optimises your existing content for better visibility.'
       },
       {
         question: 'What does Pixel do for keyword research specific to Malta?',
@@ -288,7 +288,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI sales manager create effective cold call scripts?',
-        answer: 'Summit analyses your best-performing sales conversations, your product value propositions, and your target customer personas to craft cold call scripts that speak directly to pain points and buying motivations. Scripts are continuously refined based on conversion data, improving close rates by an average of 35 percent.'
+        answer: 'Summit analyses your best-performing sales conversations, your product value propositions, and your target customer personas to craft cold call scripts that speak directly to pain points and buying motivations. Scripts are continuously refined based on conversion data.'
       },
       {
         question: 'Can Summit forecast my sales pipeline accurately?',
@@ -326,7 +326,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'Can Harmony handle emotionally sensitive customer complaints?',
-        answer: 'Yes. Harmony is designed to recognise frustration and distress in customer messages and responds with empathy and understanding before addressing the practical issue. This approach de-escalates difficult situations and maintains customer relationships even during negative experiences, contributing to a 95 percent satisfaction rate.'
+        answer: 'Yes. Harmony is designed to recognise frustration and distress in customer messages and responds with empathy and understanding before addressing the practical issue. This approach de-escalates difficult situations and maintains customer relationships even during negative experiences.'
       },
       {
         question: 'What types of customer issues can Harmony resolve?',
@@ -364,7 +364,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'How many leads can Maverick generate per month?',
-        answer: 'Maverick consistently generates 50 or more qualified leads per month for Malta businesses through a combination of automated prospecting, social selling, and targeted outreach campaigns. Lead quality is prioritised over volume, ensuring your sales team\'s time is spent on high-potential opportunities.'
+        answer: 'It depends on your market and who you want to reach. Maverick looks for new companies every day through prospecting, social selling, and targeted outreach. Lead quality is prioritised over volume, ensuring your sales team\'s time is spent on high-potential opportunities.'
       },
       {
         question: 'What kind of market analysis can Maverick provide?',
@@ -390,11 +390,11 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI HR agent speed up the hiring process?',
-        answer: 'Sage screens incoming applications within minutes rather than days, schedules interviews automatically, and handles all candidate communications throughout the hiring process. Malta businesses using Sage reduce their average time-to-hire by 60 percent, allowing them to secure top candidates before competitors.'
+        answer: 'Sage screens incoming applications within minutes rather than days, schedules interviews automatically, and handles all candidate communications throughout the hiring process. That helps you reach good candidates before your competitors do.'
       },
       {
         question: 'Can Sage screen hundreds of resumes accurately and fairly?',
-        answer: 'Yes. Sage evaluates resumes against your job requirements, scoring candidates on skills match, experience relevance, and qualifications. It applies consistent criteria to every application, eliminating unconscious bias and ensuring a fair, thorough review process regardless of application volume.'
+        answer: 'Yes. Sage evaluates resumes against your job requirements, scoring candidates on skills match, experience relevance, and qualifications. It applies the same criteria to every application, and a person on your team makes every hiring decision.'
       },
       {
         question: 'How does Sage schedule interviews without manual coordination?',
@@ -424,7 +424,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI finance agent process invoices?',
-        answer: 'Vault extracts invoice data automatically from emails, PDFs, and accounting platforms, matches invoices to purchase orders, flags discrepancies, and routes approved invoices for payment. This eliminates manual data entry and reduces processing time by up to 80 percent for Malta businesses.'
+        answer: 'Vault extracts invoice data automatically from emails, PDFs, and accounting platforms, matches invoices to purchase orders, flags discrepancies, and routes approved invoices for payment. This eliminates manual data entry and saves your team hours of typing.'
       },
       {
         question: 'Can Vault track business expenses in real time?',
@@ -458,7 +458,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI analytics agent turn raw data into actionable insights?',
-        answer: 'Cipher connects to your data sources — CRM, website analytics, advertising platforms, and sales databases — and applies statistical analysis and machine learning to surface patterns and trends you\'d never find manually. It translates complex data into plain-language insights with clear recommendations, delivering results 10x faster than traditional analysis.'
+        answer: 'Cipher connects to your data sources — CRM, website analytics, advertising platforms, and sales databases — and applies statistical analysis and machine learning to surface patterns and trends you\'d never find manually. It translates complex data into plain-language insights with clear recommendations.'
       },
       {
         question: 'What kind of dashboards can Cipher create for my Malta business?',
@@ -492,7 +492,7 @@ export const aiTeamMembers: AITeamMember[] = [
     faqs: [
       {
         question: 'How does an AI content agent create high-quality blog posts?',
-        answer: 'Quill researches your topic using up-to-date sources, structures the article for maximum readability and SEO impact, and writes in your brand voice. A typical 1,500-word blog post is ready for review within minutes, enabling Malta businesses to publish 5x more content without increasing headcount.'
+        answer: 'Quill researches your topic using up-to-date sources, structures the article for maximum readability and SEO impact, and writes in your brand voice. A typical 1,500-word blog post is ready for review within minutes, so you can publish far more often.'
       },
       {
         question: 'Can Quill write social media content that matches my brand voice?',
@@ -530,7 +530,7 @@ export const aiTeamMembers: AITeamMember[] = [
       },
       {
         question: 'How can Pulse improve my email open rates?',
-        answer: 'Pulse tests subject lines, sender names, and send times to identify the combinations that resonate most with your audience. By applying these learnings continuously, Malta businesses using Pulse see average open rate improvements of 25 percent within the first 90 days of deployment.'
+        answer: 'Pulse tests subject lines, sender names, and send times to identify the combinations that resonate most with your audience. Then it keeps doing more of what your readers open.'
       },
       {
         question: 'How does Pulse personalise emails for large subscriber lists?',

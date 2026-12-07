@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import Link from "next/link";
+import s from "@/components/homeLower.module.css";
 
 const faqs = [
   {
@@ -41,25 +42,25 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className={`${s.faq} py-20 md:py-28 bg-background`}>
       <div className="max-w-4xl mx-auto px-6 md:px-12">
         <div className="text-center mb-12 md:mb-16">
-          <p className="text-sm text-muted-foreground italic mb-3">
+          <p className={s.soft}>
             Perché la trasparenza fa parte del nostro metodo.
           </p>
-          <p className="text-xs uppercase tracking-wider font-bold text-primary mb-4">
+          <p className={s.tag}>
             Domande frequenti
           </p>
-          <h2 className="font-bold font-display mb-4" style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', letterSpacing: '-0.03em', lineHeight: '1.15' }}>
+          <h2 className="font-bold font-display">
             Le domande dei nostri <span className="italic font-bold">clienti e partner</span>
           </h2>
-          <p className="text-base text-muted-foreground">
+          <p className={s.sub}>
             Tutto quello che devi sapere per lavorare con OARC Digital
           </p>
         </div>
 
         <p
-          className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-3xl mx-auto text-center"
+          className={s.about}
           data-testid="home-entity-sentence"
           data-speakable
         >
@@ -72,33 +73,33 @@ export default function FAQ() {
               key={index}
               value={`item-${index}`}
               data-testid={`faq-item-${index}`}
-              className="border border-border/50 rounded-lg px-6 hover-elevate hover:border-primary/60 hover:shadow-[0_0_15px_rgba(0,255,156,0.15)] transition-all duration-300"
+              className={s.item}
             >
-              <AccordionTrigger className="text-left text-base md:text-lg font-bold hover:no-underline py-4">
+              <AccordionTrigger className={`${s.q} hover:no-underline`}>
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed pb-4">
+              <AccordionContent className={s.a}>
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
 
-        <p className="mt-10 text-sm text-muted-foreground text-center" data-testid="home-money-links">
+        <p className={s.links} data-testid="home-money-links">
           Esplora:{" "}
-          <Link href="/creative" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Creatività</Link>
+          <Link href="/creative" hrefLang="en">Creatività</Link>
           {" · "}
-          <Link href="/ai-agents" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Agenti AI</Link>
+          <Link href="/ai-agents" hrefLang="en">Agenti AI</Link>
           {" · "}
-          <Link href="/agent-economy" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Economia degli agenti</Link>
+          <Link href="/agent-economy" hrefLang="en">Economia degli agenti</Link>
           {" · "}
-          <Link href="/solutions" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Soluzioni</Link>
+          <Link href="/solutions" hrefLang="en">Soluzioni</Link>
           {" · "}
-          <Link href="/voice-ai-worker" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Voice AI Worker</Link>
+          <Link href="/voice-ai-worker" hrefLang="en">Voice AI Worker</Link>
           {" · "}
-          <Link href="/h360" className="text-primary underline-offset-2 hover:underline">H360</Link>
+          <Link href="/h360">H360</Link>
           {" · "}
-          <Link href="/why-oarc" hrefLang="en" className="text-primary underline-offset-2 hover:underline">Perché OARC</Link>
+          <Link href="/why-oarc" hrefLang="en">Perché OARC</Link>
         </p>
       </div>
     </section>

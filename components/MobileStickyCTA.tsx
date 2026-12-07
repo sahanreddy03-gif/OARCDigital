@@ -1,51 +1,37 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AnimatePresence, m } from "framer-motion";
 import { SiWhatsapp } from "react-icons/si";
 import { whatsappUrl } from "@/lib/utm";
-import { useHomepageFloatingControlsVisibility } from "@/components/useHomepageFloatingControlsVisibility";
 
+/**
+ * The round WhatsApp button, bottom left on every page.
+ * Plain CSS on purpose: this sits outside <Providers> in app/layout.tsx, where
+ * framer-motion's `m` has no features loaded, so a fade-in never ran and the
+ * button stayed invisible.
+ */
 export default function MobileStickyCTA() {
   const pathname = usePathname() ?? "/";
-  const showFloatingControls = useHomepageFloatingControlsVisibility();
-  if (
-    pathname.startsWith("/h360") ||
-    pathname.startsWith("/our-work") ||
-    pathname.startsWith("/new-work") ||
-    pathname.startsWith("/aeo/digital-marketing-agency-malta") ||
-    // The offer page twins draw their own WhatsApp + Call bar on phones.
-    pathname.startsWith("/it/aeo/digital-marketing-agency-malta") ||
-    pathname.startsWith("/mt/aeo/digital-marketing-agency-malta")
-  ) return null;
-  const wa = whatsappUrl(pathname);
+  // The same page in Italian or Maltese follows the same rules.
+  const page = pathname.replace(/^\/(it|mt)(?=\/|$)/, "");
+  // The offer page and the Contact page draw their own WhatsApp buttons, and /pdf pages are for printing.
+  if (page.startsWith("/aeo/digital-marketing-agency-malta") || page === "/contact" || page.startsWith("/pdf")) return null;
+  // These pages keep a bar along the bottom, so the button sits above it.
+  const aboveBar = page.startsWith("/h360") || page.startsWith("/ai/");
+  // Pricing shows its own "Chat with us" button on bigger screens.
+  const phonesOnly = page === "/pricing";
 
   return (
-    <AnimatePresence>
-      {showFloatingControls && (
-        <m.a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          data-testid="link-mobile-whatsapp"
-          initial={{ opacity: 0, y: 12, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 12, scale: 0.9 }}
-          transition={{ duration: 0.24, ease: "easeOut" }}
-          className="fixed bottom-6 left-6 z-[9997]"
-        >
-          {/* Pulse ring */}
-          <div
-            className="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-20"
-            style={{ animationDuration: "2s" }}
-          />
-          {/* Circle */}
-          <div className="relative w-14 h-14 bg-emerald-600 rounded-full flex items-center justify-center border border-white/20 shadow-2xl">
-            <SiWhatsapp className="w-7 h-7 text-white" aria-hidden="true" />
-          </div>
-        </m.a>
-      )}
-    </AnimatePresence>
+    <a
+      href={whatsappUrl(pathname)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      data-testid="link-mobile-whatsapp"
+      data-lifted={page.startsWith("/ai/") || undefined}
+      className={`fixed ${aboveBar ? "bottom-28" : "bottom-6"} left-6 z-[9997] flex ${phonesOnly ? "sm:hidden " : ""}h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-emerald-600 shadow-2xl transition-transform hover:scale-105`}
+    >
+      <SiWhatsapp className="h-7 w-7 text-white" aria-hidden="true" />
+    </a>
   );
 }

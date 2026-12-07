@@ -136,6 +136,7 @@ const jetbrainsMono = localFont({
 const interTight = localFont({
   src: [
     { path: "./fonts/inter-tight.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-tight.woff2", weight: "500", style: "normal" },
     { path: "./fonts/inter-tight.woff2", weight: "600", style: "normal" },
   ],
   display: "swap",

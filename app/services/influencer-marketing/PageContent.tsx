@@ -10,6 +10,7 @@ import { revenueServicesSEO } from "@/data/seoMetadata";
 import { createServiceSchema } from "@/utils/structuredData";
 import { Users, TrendingUp, Heart, Zap, Target, BarChart3, ArrowRight, CheckCircle2 } from "lucide-react";
 import RelatedServices from "@/components/RelatedServices";
+import s from "../immersive-3d-ar/page.module.css";
 const heroImage = "/attached_assets/influencer-marketing-optimized.jpg";
 const influencerImg1 = "/attached_assets/stock_images/influencer_marketing_e096cc44.jpg";
 const influencerImg2 = "/attached_assets/stock_images/influencer_marketing_47b0ede7.jpg";
@@ -33,28 +34,29 @@ export default function InfluencerMarketing() {
 
   return (
     <Layout>
+      <div className={`${s.page} ${s.peach}`}>
       {/* Hero Section with Real Image */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
+      <section className={`${s.hero} ${s.centered}`}>
+        <div className={s.heroPic}>
           <img 
             src={heroImage}
             alt="Influencer content creation"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/50"></div>
+          <div className={s.fade}></div>
         </div>
-        <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            Influencer campaigns that <span className="italic bg-gradient-to-r from-[#c4ff4d] to-[#23AACA] text-transparent bg-clip-text">actually convert</span>
+        <div className={s.heroCopy}>
+          <h1 className={s.h1}>
+            Influencer campaigns that <span className={`${s.em} ${s.hi}`}>actually convert</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
+          <p className={s.lede}>
             We find the perfect creators, negotiate the deals, manage the campaigns, and prove the ROI. Full-service influencer marketing from micro to mega.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-            <Button size="lg" className="bg-white text-[#23AACA] hover:bg-white/90" data-testid="button-get-started">
+          <div className={s.ctas}>
+            <Button size="lg" className={`${s.btn} no-default-hover-elevate no-default-active-elevate`} data-testid="button-get-started">
               Launch Your Campaign
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white bg-white/10 backdrop-blur-sm hover:bg-white/20" data-testid="button-view-case-studies">
+            <Button size="lg" variant="outline" className={`${s.btn2} no-default-hover-elevate no-default-active-elevate`} data-testid="button-view-case-studies">
               View Case Studies
             </Button>
           </div>
@@ -62,29 +64,29 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* Trusted By */}
-      <section className="py-12 px-4 bg-[#f5f0e6] border-b border-[#1a2e29]/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center text-sm uppercase tracking-wider text-muted-foreground mb-8">
+      <section className={s.strip}>
+        <div>
+          <div className={s.cap}>
             Powering growth for leading brands
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-60">
+          <div className={s.names}>
             {['Beauty & Skincare Brands', 'Fashion E-commerce', 'Gaming Companies', 'Health & Wellness Apps', 'Food Delivery Services', 'Travel Booking Platforms'].map((type, i) => (
-              <div key={i} className="text-base md:text-lg font-bold text-foreground">{type}</div>
+              <div key={i}>{type}</div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f5f0e6] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 mb-12">
-          <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-4">FULL-SERVICE INFLUENCER CAMPAIGNS</div>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Every step. <span className="italic bg-gradient-to-r from-[#c4ff4d] to-orange-500 text-transparent bg-clip-text">Every platform.</span>
+      <section className={s.services}>
+        <div className={s.head}>
+          <div className={s.tag}>FULL-SERVICE INFLUENCER CAMPAIGNS</div>
+          <h2 className={s.h2}>
+            Every step. <span className={s.em}>Every platform.</span>
           </h2>
         </div>
 
-        <div className="relative">
-          <ScrollableCards>
+        <div className={s.carousel}>
+          <ScrollableCards className={s.track}>
             {[
               { name: "Influencer Discovery & Vetting", desc: "Find creators who align with your brand values and audience. Vet for engagement quality, audience authenticity, and brand safety.", icon: Users },
               { name: "Campaign Strategy & Planning", desc: "Define goals, KPIs, messaging, content guidelines. Build campaigns that ladder up to your marketing objectives.", icon: Target },
@@ -95,12 +97,12 @@ export default function InfluencerMarketing() {
             ].map((service, i) => (
               <div 
                 key={i} 
-                className="flex-none w-[320px] md:min-w-[400px] p-8 bg-white rounded-2xl border border-border hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                className={`${s.slide} ${s.card2}`}
                 data-testid={`service-${i}`}
               >
-                <service.icon className="w-12 h-12 text-[#23AACA] mb-4" />
-                <h3 className="text-2xl font-bold mb-3">{service.name}</h3>
-                <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
+                <service.icon />
+                <h3>{service.name}</h3>
+                <p>{service.desc}</p>
               </div>
             ))}
           </ScrollableCards>
@@ -108,16 +110,16 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* Case Studies */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">SUCCESS STORIES</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+      <section className={`${s.sec} ${s.dark}`}>
+        <div>
+          <div className={`${s.head} ${s.center}`}>
+            <div className={s.tag}>SUCCESS STORIES</div>
+            <h2 className={s.h2}>
               Creator partnerships that deliver
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className={s.stories}>
             {[
               {
                 title: "Beauty Brand Drives 450% ROI with Micro-Influencer Strategy",
@@ -168,27 +170,27 @@ export default function InfluencerMarketing() {
                 ]
               },
             ].map((study, i) => (
-              <div key={i} className="p-8 bg-white rounded-2xl border border-border hover:shadow-xl transition-all duration-300" data-testid={`case-study-${i}`}>
-                <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-2">{study.industry}</div>
-                <h3 className="text-2xl font-bold mb-4">{study.title}</h3>
+              <div key={i} className={s.story} data-testid={`case-study-${i}`}>
+                <div className={s.tag}>{study.industry}</div>
+                <h3>{study.title}</h3>
                 
-                <div className="mb-4">
-                  <div className="text-sm font-semibold text-foreground mb-1">Challenge</div>
-                  <p className="text-sm text-muted-foreground">{study.challenge}</p>
-                </div>
-
-                <div className="mb-4">
-                  <div className="text-sm font-semibold text-foreground mb-1">Solution</div>
-                  <p className="text-sm text-muted-foreground">{study.solution}</p>
+                <div>
+                  <div className={s.lab}>Challenge</div>
+                  <p>{study.challenge}</p>
                 </div>
 
                 <div>
-                  <div className="text-sm font-semibold text-foreground mb-2">Results</div>
-                  <ul className="space-y-2">
+                  <div className={s.lab}>Solution</div>
+                  <p>{study.solution}</p>
+                </div>
+
+                <div className={s.out}>
+                  <div className={s.lab}>Results</div>
+                  <ul>
                     {study.results.map((result, j) => (
-                      <li key={j} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#23AACA] mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-muted-foreground">{result}</span>
+                      <li key={j}>
+                        <CheckCircle2 />
+                        <span>{result}</span>
                       </li>
                     ))}
                   </ul>
@@ -200,16 +202,16 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-3">OUR PROCESS</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+      <section className={s.sec}>
+        <div>
+          <div className={`${s.head} ${s.center}`}>
+            <div className={s.tag}>OUR PROCESS</div>
+            <h2 className={s.h2}>
               From discovery to reporting
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className={s.steps3}>
             {[
               {
                 step: "01",
@@ -227,12 +229,12 @@ export default function InfluencerMarketing() {
                 description: "Track impressions, engagement, conversions, and earned media value. Prove business impact with comprehensive analytics and reporting."
               },
             ].map((item, i) => (
-              <div key={i} className="text-center" data-testid={`step-${i}`}>
-                <div className="inline-block text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#c4ff4d] to-orange-500 text-transparent bg-clip-text mb-4">
+              <div key={i} className={s.step3} data-testid={`step-${i}`}>
+                <div className={s.num3}>
                   {item.step}
                 </div>
-                <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -240,137 +242,137 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* Who This Service Is For */}
-      <section className="py-20 px-4 bg-[#f5f0e6]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-4">WHO THIS IS FOR</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Perfect for <span className="italic bg-gradient-to-r from-[#c4ff4d] to-orange-500 text-transparent bg-clip-text">brands ready to scale</span>
+      <section className={`${s.sec} ${s.tint}`}>
+        <div>
+          <div className={`${s.head} ${s.center}`}>
+            <div className={s.tag}>WHO THIS IS FOR</div>
+            <h2 className={s.h2}>
+              Perfect for <span className={s.em}>brands ready to scale</span>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-ecommerce">
-              <h3 className="text-xl font-bold mb-4">E-commerce Brands</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+          <div className={s.grid3}>
+            <div className={s.tile} data-testid="use-case-ecommerce">
+              <h3>E-commerce Brands</h3>
+              <p>
                 Launch products with creator partnerships. Drive awareness, build social proof, and generate sales through authentic influencer content.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Product launch campaigns</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Unboxing & review content</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Affiliate & discount code campaigns</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-dtc">
-              <h3 className="text-xl font-bold mb-4">DTC Brands</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+            <div className={s.tile} data-testid="use-case-dtc">
+              <h3>DTC Brands</h3>
+              <p>
                 Build brand awareness and social credibility through creator partnerships. Overcome the cold start problem with authentic endorsements.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Brand awareness campaigns</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Trust & credibility building</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Founder-story collaborations</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-beauty">
-              <h3 className="text-xl font-bold mb-4">Beauty & Personal Care</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+            <div className={s.tile} data-testid="use-case-beauty">
+              <h3>Beauty & Personal Care</h3>
+              <p>
                 Drive product trials and build loyal communities through beauty creator partnerships. Tutorials, reviews, and before-after content.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Tutorial & how-to content</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Before/after transformations</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Product comparison & reviews</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-saas">
-              <h3 className="text-xl font-bold mb-4">SaaS & Tech Products</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+            <div className={s.tile} data-testid="use-case-saas">
+              <h3>SaaS & Tech Products</h3>
+              <p>
                 Educate prospects through tech influencer partnerships. Build trust with product demos, use-case content, and expert endorsements.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Product demo & walkthrough content</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Use-case & solution campaigns</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Expert & thought leader partnerships</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-wellness">
-              <h3 className="text-xl font-bold mb-4">Health & Wellness</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+            <div className={s.tile} data-testid="use-case-wellness">
+              <h3>Health & Wellness</h3>
+              <p>
                 Build trust through authentic wellness creator partnerships. Share transformation stories and build credible health-focused communities.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Transformation story campaigns</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Wellness routine content</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Expert endorsement partnerships</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#f5f0e6] rounded-xl p-8 border border-[#1a2e29]/10" data-testid="use-case-lifestyle">
-              <h3 className="text-xl font-bold mb-4">Lifestyle & Home</h3>
-              <p className="text-[#1a2e29]/70 mb-4">
+            <div className={s.tile} data-testid="use-case-lifestyle">
+              <h3>Lifestyle & Home</h3>
+              <p>
                 Showcase products in real-life settings through lifestyle creator partnerships. Drive aspirational content and shopping behavior.
               </p>
-              <ul className="space-y-2 text-sm text-[#1a2e29]/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+              <ul className={s.ticks}>
+                <li>
+                  <CheckCircle2 />
                   <span>Lifestyle integration content</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Home tour & styling features</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#23AACA] flex-shrink-0 mt-0.5" />
+                <li>
+                  <CheckCircle2 />
                   <span>Seasonal & trend campaigns</span>
                 </li>
               </ul>
@@ -380,50 +382,50 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* Related Services */}
-      <section className="py-20 px-4 bg-zinc-950">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-wider text-[#23AACA] mb-4">MAXIMIZE IMPACT</div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-              Amplify with <span className="italic text-[#c4ff4d]">related services</span>
+      <section className={`${s.sec} ${s.dark}`}>
+        <div>
+          <div className={`${s.head} ${s.center}`}>
+            <div className={s.tag}>MAXIMIZE IMPACT</div>
+            <h2 className={s.h2}>
+              Amplify with <span className={`${s.em} ${s.hi}`}>related services</span>
             </h2>
-            <p className="text-lg text-white/70 max-w-3xl mx-auto">
+            <p className={s.p}>
               Influencer marketing works best when combined with paid amplification and creative production.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className={s.links3}>
             <Link href="/services/paid-advertising">
-              <div className="group p-8 bg-zinc-900 rounded-xl border border-zinc-800 hover:border-[#23AACA] transition-all duration-300 cursor-pointer" data-testid="related-service-paid">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#c4ff4d] transition-colors">Paid Advertising</h3>
-                  <ArrowRight className="h-5 w-5 text-[#c4ff4d] group-hover:translate-x-1 transition-transform" />
+              <div className={s.linkCard} data-testid="related-service-paid">
+                <div className={s.linkTop}>
+                  <h3>Paid Advertising</h3>
+                  <ArrowRight />
                 </div>
-                <p className="text-white/70 mb-4">
+                <p>
                   Amplify your influencer content with paid media. Turn organic creator content into high-performing ads.
                 </p>
               </div>
             </Link>
 
             <Link href="/services/social-media-creative-management">
-              <div className="group p-8 bg-zinc-900 rounded-xl border border-zinc-800 hover:border-[#23AACA] transition-all duration-300 cursor-pointer" data-testid="related-service-creative-pillar">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#c4ff4d] transition-colors">Social Creative Production</h3>
-                  <ArrowRight className="h-5 w-5 text-[#c4ff4d] group-hover:translate-x-1 transition-transform" />
+              <div className={s.linkCard} data-testid="related-service-creative-pillar">
+                <div className={s.linkTop}>
+                  <h3>Social Creative Production</h3>
+                  <ArrowRight />
                 </div>
-                <p className="text-white/70 mb-4">
+                <p>
                   Professional content creation to complement influencer campaigns. UGC-style creative that converts.
                 </p>
               </div>
             </Link>
 
             <Link href="/services/social-media-creative-management">
-              <div className="group p-8 bg-zinc-900 rounded-xl border border-zinc-800 hover:border-[#23AACA] transition-all duration-300 cursor-pointer" data-testid="related-service-management">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#c4ff4d] transition-colors">Social Media Management</h3>
-                  <ArrowRight className="h-5 w-5 text-[#c4ff4d] group-hover:translate-x-1 transition-transform" />
+              <div className={s.linkCard} data-testid="related-service-management">
+                <div className={s.linkTop}>
+                  <h3>Social Media Management</h3>
+                  <ArrowRight />
                 </div>
-                <p className="text-white/70 mb-4">
+                <p>
                   Maximize influencer ROI with daily community management. Keep the conversation going beyond campaigns.
                 </p>
               </div>
@@ -433,30 +435,35 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* FAQ Section */}
+      <div className={s.faq}>
       <FAQSection 
         faqs={influencerFAQs} 
         title="Frequently Asked Questions" 
         subtitle="Everything you need to know about influencer marketing" 
         schemaId="faq-influencer-marketing" 
       />
+      </div>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-[#23AACA] text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+      <section className={s.end}>
+        <div>
+          <h2>
             Ready to launch your influencer campaign?
           </h2>
-          <p className="text-xl mb-8 text-white/90">
+          <p>
             We'll find the creators, negotiate the deals, and prove the ROI. Let's talk.
           </p>
-          <Button size="lg" className="bg-[#c4ff4d] text-[#1a2e29] hover:bg-[#c4ff4d]/90" data-testid="button-cta">
+          <Button size="lg" className={`${s.btn} no-default-hover-elevate no-default-active-elevate`} data-testid="button-cta">
             Start Your Campaign
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
         </div>
       </section>
 
-      <RelatedServices slug="/services/influencer-marketing" />
+      <div className={s.related}>
+        <RelatedServices slug="/services/influencer-marketing" />
+      </div>
+      </div>
     </Layout>
   );
 }

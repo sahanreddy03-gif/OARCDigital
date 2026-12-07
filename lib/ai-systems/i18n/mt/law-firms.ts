@@ -29,7 +29,7 @@ const lawFirms: AiSystemContent = {
     h1Highlight: "id-ditta legali tiegħek.",
     sub: "Aġenti tal-intelliġenza artifiċjali (AI) imħarrġa fuq id-ditta tiegħek iwieġbu lill-klijenti ġodda, jiġbru kull dokument u jżommu għajnejhom fuq kull skadenza. Is-sistema tabbozza mit-templates tiegħek u tirreġistra l-ħin tiegħek. Xejn ma joħroġ mid-ditta mingħajr l-iva ta' avukat.",
     primaryCta: "Ikseb ix-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     note: "L-ewwel xahar b'xejn. Imwaqqfa u mmexxija mit-tim ta' OARC f'Malta.",
   },
 
@@ -357,7 +357,7 @@ const lawFirms: AiSystemContent = {
     h2Em: "72 siegħa.",
     body: "Niġu għandek, inqabbdu l-għodod tiegħek u nwaqqfu kollox. Xejn ġdid x'jitgħallmu l-avukati tiegħek.",
     steps: [
-      { when: "Illum", title: "Telefonata ta' 20 minuta", body: "Dwar kif taħdem id-ditta tiegħek u fejn imorru s-sigħat." },
+      { when: "Illum", title: "Telefonata ta' konsultazzjoni", body: "Dwar kif taħdem id-ditta tiegħek u fejn imorru s-sigħat." },
       { when: "72 siegħa", title: "L-ewwel sistema tiegħek tkun qed taħdem", body: "Normalment: kull talba ġdida mwieġba u kull dokument li jidħol iffajljat." },
       { when: "Ġimgħa 2", title: "Il-fajls tiegħek imqabbda", body: "Klijenti, każijiet, templates u skadenzi f'post wieħed." },
       { when: "Kull ġimgħa", title: "Tikber miegħek", body: "Issir taf id-ditta tiegħek, u tibda taħdem il-biċċa xogħol li jmiss." },
@@ -371,7 +371,7 @@ const lawFirms: AiSystemContent = {
       { title: "Solvi biċċa xogħol waħda", body: "Agħżel il-ħaġa li tiekollok l-aktar sigħat u aħna nawtomatizzaw dik biss.", example: "Eżempju: tiġbor u tiffajlja kull dokument tal-klijenti." },
       { title: "Qabbadha ma' dak li tuża", body: "Żomm is-software tad-ditta, Outlook u l-pakkett tal-kontijiet. Aħna nqabbduha magħhom.", example: "Eżempju: il-ħin irreġistrat jidħol fis-software tal-fatturi tiegħek." },
       { title: "Is-sistema sħiħa", body: "Dak kollu li hemm f'din il-paġna, mibni madwar id-ditta tiegħek, personalizzat u mieħud ħsiebu minna.", example: "Eżempju: l-ewwel kuntatt, dokumenti, skadenzi, abbozzi u kontijiet f'post wieħed." },
-      { title: "Għadek m'intix ċert?", body: "Il-biċċa l-kbira tad-ditti mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn imorru s-sigħat.", example: "B'xejn. Tieħu 20 minuta." },
+      { title: "Għadek m'intix ċert?", body: "Il-biċċa l-kbira tad-ditti mhumiex. Inħarsu lejn il-ġimgħa tiegħek u nuruk fejn imorru s-sigħat.", example: "Telefonata ta' konsultazzjoni b'xejn." },
     ],
   },
 
@@ -380,7 +380,7 @@ const lawFirms: AiSystemContent = {
     title: "L-ewwel xahar tiegħek b'xejn.",
     body: "Inwaqqfuha fi 72 siegħa u nħaddmuha miegħek għal xahar. L-ewwel tara fuq id-ditta tiegħek stess id-dokumenti ffajljati, l-iskadenzi maqbuda fil-ħin u s-sigħat li tagħtik lura.",
     cta: "Ikseb ix-xahar b'xejn tiegħek",
-    secondaryCta: "Ibbukkja telefonata ta' 20 minuta",
+    secondaryCta: "Ibbukkja telefonata ta' konsultazzjoni",
     listLabel: "X'tieħu",
     items: [
       { strong: "L-ewwel xahar b'xejn.", rest: "Taraha taħdem fuq il-fajls tiegħek stess qabel ma tiddeċiedi." },
@@ -448,7 +448,7 @@ const lawFirms: AiSystemContent = {
     titleEm: "Minn din il-ġimgħa.",
     body: "Ikseb l-ewwel xahar b'xejn tiegħek. Inwaqqfuha għalik fi 72 siegħa.",
     button: "Ikseb ix-xahar b'xejn tiegħek",
-    secondary: "Ibbukkja telefonata ta' 20 minuta",
+    secondary: "Ibbukkja telefonata ta' konsultazzjoni",
   },
 
   sources: [

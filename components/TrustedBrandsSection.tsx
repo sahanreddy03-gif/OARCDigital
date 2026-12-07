@@ -2,42 +2,43 @@
 
 type Logo = {
   name: string;
-  src: string;
+  /** Left out where the picture file is blurred, broken or shows another brand: the name is set in type. */
+  src?: string;
   opticalScale?: number;
 };
 
 const MIXED_LOGOS: Logo[] = [
-  { name: "Kreta", src: "/brand-logos/recreated/kreta.svg" },
+  { name: "Kreta", src: "/brand-logos/recreated/kreta.svg", opticalScale: 1.5 },
   { name: "BrewDog", src: "/brand-logos/normalized/brewdog.png", opticalScale: 1.08 },
   { name: "32Red", src: "/brand-logos/normalized/32red.png", opticalScale: 1.06 },
-  { name: "The Alchemist", src: "/brand-logos/recreated/alchemist.svg" },
+  { name: "The Alchemist" },
   { name: "Palino", src: "/brand-logos/normalized/palino.png", opticalScale: 1.02 },
-  { name: "Cafe del Mar", src: "/brand-logos/recreated/cafe-del-mar.svg" },
+  { name: "Cafe del Mar", src: "/brand-logos/recreated/cafe-del-mar.svg", opticalScale: 1.5 },
   { name: "Betsson", src: "/brand-logos/normalized/betsson.png" },
   { name: "Dirty Martini", src: "/brand-logos/normalized/dirtymartini.png", opticalScale: 1.06 },
-  { name: "Louisiana Mama", src: "/brand-logos/recreated/louisiana-mama.svg" },
+  { name: "Louisiana Mama" },
   { name: "Dishoom", src: "/brand-logos/normalized/dishoom.png" },
-  { name: "BetVictor", src: "/brand-logos/recreated/betvictor.svg" },
-  { name: "Festival Republic", src: "/brand-logos/normalized/festivalrepublic.png", opticalScale: 1.02 },
-  { name: "JA Resorts", src: "/brand-logos/normalized/jaresorts.png", opticalScale: 1.02 },
-  { name: "Kilimanjaro Live", src: "/brand-logos/normalized/kilimanjaro.png", opticalScale: 0.96 },
-  { name: "LEON", src: "/brand-logos/normalized/leon.png", opticalScale: 1.05 },
-  { name: "eCabs", src: "/brand-logos/normalized/ecabs.png" },
-  { name: "Premier Inn", src: "/brand-logos/recreated/premier-inn.svg" },
+  { name: "BetVictor", src: "/brand-logos/recreated/betvictor.svg", opticalScale: 1.5 },
+  { name: "Festival Republic" },
+  { name: "JA Resorts" },
+  { name: "Kilimanjaro Live" },
+  { name: "LEON" },
+  { name: "eCabs" },
+  { name: "Premier Inn", src: "/brand-logos/recreated/premier-inn.svg", opticalScale: 1.5 },
   { name: "Malmaison", src: "/brand-logos/normalized/malmaison.png", opticalScale: 1.05 },
-  { name: "LeoVegas", src: "/brand-logos/normalized/leovegas.png" },
-  { name: "Slug & Lettuce", src: "/brand-logos/normalized/sluglettuce.png", opticalScale: 0.94 },
+  { name: "LeoVegas" },
+  { name: "Slug & Lettuce" },
   { name: "Nero", src: "/brand-logos/normalized/nero.png", opticalScale: 1.04 },
-  { name: "TONI&GUY", src: "/brand-logos/normalized/toniguy.png" },
-  { name: "The Hoxton", src: "/brand-logos/recreated/the-hoxton.svg" },
+  { name: "TONI&GUY" },
+  { name: "The Hoxton", src: "/brand-logos/recreated/the-hoxton.svg", opticalScale: 1.5 },
   { name: "Skyscanner", src: "/brand-logos/normalized/skyscanner.png" },
   { name: "Turtle Bay", src: "/brand-logos/normalized/turtlebay.png", opticalScale: 1.02 },
-  { name: "SumUp", src: "/brand-logos/normalized/sumup.png", opticalScale: 1.04 },
+  { name: "SumUp" },
   { name: "Wahaca", src: "/brand-logos/normalized/wahaca.png", opticalScale: 1.02 },
-  { name: "tabby", src: "/brand-logos/recreated/tabby.svg" },
-  { name: "Zizzi", src: "/brand-logos/normalized/zizzi.png", opticalScale: 1.04 },
+  { name: "tabby", src: "/brand-logos/recreated/tabby.svg", opticalScale: 1.5 },
+  { name: "Zizzi" },
   { name: "talabat", src: "/brand-logos/normalized/talabat.png" },
-  { name: "Unibet", src: "/brand-logos/recreated/unibet.svg" },
+  { name: "Unibet", src: "/brand-logos/recreated/unibet.svg", opticalScale: 1.5 },
   { name: "Wise", src: "/brand-logos/normalized/wise.png", opticalScale: 1.06 },
 ];
 
@@ -49,15 +50,19 @@ const LOGO_ROWS = [
 function LogoMark({ logo, logoIndex }: { logo: Logo; logoIndex: number }) {
   return (
     <span className="brand-wall-logo" key={`${logo.name}-${logoIndex}`}>
-      <img
-        className="brand-wall-mark"
-        src={logo.src}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        decoding="async"
-        style={{ "--brand-optical-scale": logo.opticalScale ?? 1 } as React.CSSProperties}
-      />
+      {logo.src ? (
+        <img
+          className="brand-wall-mark"
+          src={logo.src}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          style={{ "--brand-optical-scale": logo.opticalScale ?? 1 } as React.CSSProperties}
+        />
+      ) : (
+        <span className="brand-wall-word">{logo.name}</span>
+      )}
     </span>
   );
 }
@@ -117,7 +122,7 @@ export default function TrustedBrandsSection() {
               width:100%;
               max-width:100%;
               overflow-x:hidden;
-              background:#0B0C0D;
+              background:#0A211F;
               padding:clamp(12px,1.7vw,22px) 0;
               border-top:1px solid rgba(245,245,243,.08);
               border-bottom:1px solid rgba(245,245,243,.08);
@@ -149,20 +154,21 @@ export default function TrustedBrandsSection() {
               display:flex;
               width:max-content;
               align-items:center;
-              gap:clamp(22px,3vw,46px);
               will-change:transform;
             }
             .brand-wall-track-forward{
-              animation:brand-wall-forward 58s linear infinite;
+              animation:brand-wall-forward 40s linear infinite;
             }
             .brand-wall-track-reverse{
-              animation:brand-wall-reverse 62s linear infinite;
+              animation:brand-wall-reverse 44s linear infinite;
             }
             .brand-wall-logo{
               display:flex;
               flex:0 0 clamp(190px,16vw,248px);
               width:clamp(190px,16vw,248px);
               height:clamp(66px,6vw,82px);
+              /* a margin, not a track gap: both halves are then equal and the loop never jumps */
+              margin-right:clamp(22px,3vw,46px);
               align-items:center;
               justify-content:center;
               padding:0 clamp(16px,1.5vw,22px);
@@ -175,12 +181,13 @@ export default function TrustedBrandsSection() {
               object-fit:contain;
               transform:scale(var(--brand-optical-scale,1));
               transform-origin:center;
-              opacity:.72;
               filter:brightness(0) grayscale(1) invert(1);
-              transition:opacity .25s ease;
             }
-            .brand-wall-logo:hover .brand-wall-mark{
-              opacity:.96;
+            .brand-wall-word{
+              color:#fff;
+              font:600 clamp(24px,2.1vw,30px)/1 var(--font-inter-tight),Inter,Arial,sans-serif;
+              letter-spacing:-.03em;
+              white-space:nowrap;
             }
             @keyframes brand-wall-forward{
               from{transform:translate3d(-50%,0,0)}
@@ -192,8 +199,7 @@ export default function TrustedBrandsSection() {
             }
             @media(prefers-reduced-motion:reduce){
               .brand-wall-track{
-                animation:none;
-                transform:none;
+                animation-duration:120s;
               }
             }
             @media(max-width:640px){
@@ -207,13 +213,11 @@ export default function TrustedBrandsSection() {
               .brand-wall-viewport{
                 padding:10px 0;
               }
-              .brand-wall-track{
-                gap:16px;
-              }
               .brand-wall-logo{
                 flex-basis:174px;
                 width:174px;
                 height:60px;
+                margin-right:16px;
                 padding:0 14px;
               }
               .brand-wall-mark{

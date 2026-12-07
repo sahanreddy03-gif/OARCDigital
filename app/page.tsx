@@ -70,6 +70,13 @@ import FAQ from "@/components/FAQ";
 import RouteSchema from "@/components/RouteSchema";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 
+const HOME_COLOURS = {
+  "--paper": "#F7F9F2",
+  "--ink": "#0A211F",
+  "--background": "77 37% 96%",
+  "--primary": "175 53% 8%",
+} as React.CSSProperties;
+
 export default function Page() {
   const pillar = pillarMeta;
   const heroVideoJsonLd = {
@@ -84,7 +91,7 @@ export default function Page() {
   };
 
   return (
-    <Layout>
+    <Layout showNavLogo={false}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoJsonLd) }}
@@ -102,9 +109,11 @@ export default function Page() {
           blank white page. Each section manages its own overflow internally. */}
       <div>
         <HeroSection />
+        {/* Homepage colours (Superside-style): paper ground, ink words. */}
+        <div style={HOME_COLOURS}>
 
         {/* What do you need? — five plain choices (replaced Shift Happens + 16 departments) */}
-        <div style={{ background: "#F2EFE9" }}>
+        <div style={{ background: "#F7F9F2" }}>
           <div
             id="homepage-floating-controls-trigger"
             aria-hidden="true"
@@ -120,18 +129,19 @@ export default function Page() {
         <AICreativeSection />
 
 
+        {/* AI Services Pillars - Dark Premium Zone */}
+        <HomepageAIStaff />
+
         {/* Our Difference */}
         <Section5 />
 
-        {/* Why OARC Digital — answer-first facts (replaced the AI-only comparison table) */}
-        <HomepageWhyOarc />
-
-        {/* AI Services Pillars - Dark Premium Zone */}
-        <HomepageAIStaff />
 
 
         {/* One authoritative work record */}
         <HomepageOurWork />
+
+        {/* Why OARC Digital — answer-first facts (replaced the AI-only comparison table) */}
+        <HomepageWhyOarc />
 
 
         {/* Blog preview */}
@@ -146,6 +156,7 @@ export default function Page() {
         {/* Top-30 internal-link funnel */}
         <MostPopularServices />
         <FAQ />
+        </div>
       </div>
       <LanguageSwitch current="en" path="/" />
     </Layout>

@@ -10,6 +10,10 @@ import { useHomepageFloatingControlsVisibility } from "@/components/useHomepageF
 
 const PHONE_NUMBER = NAP.phoneE164;
 
+// Phones, upright or sideways. WhatsApp and ARC are the only two things that float there,
+// and ARC opens by tap only: its bubble used to open by itself over the words being read.
+const PHONE_SCREEN = '(max-width: 767px), (max-height: 500px)';
+
 // Italian and Maltese pages (/it/..., /mt/...) follow the rules of their English twin, and
 // do not show the floating launcher: its chat opens in English, and those pages use WhatsApp.
 const LOCALE_PREFIX = /^\/(it|mt)(?=\/|$)/;
@@ -23,6 +27,7 @@ export function ARCWidget() {
   const [showPopup, setShowPopup] = useState(false);
   const [popupDismissed, setPopupDismissed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isPhone, setIsPhone] = useState(true);
   const [initialPrompt, setInitialPrompt] = useState<string | null>(null);
   const [contextMode, setContextMode] = useState<'default' | 'h360'>('default');
   const showFloatingControls = useHomepageFloatingControlsVisibility();
@@ -62,14 +67,17 @@ export function ARCWidget() {
   }, []);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+      setIsPhone(window.matchMedia(PHONE_SCREEN).matches);
+    };
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   useEffect(() => {
-    if (isOpen || popupDismissed || !showFloatingControls) return;
+    if (isOpen || popupDismissed || isPhone || !showFloatingControls) return;
     
     const hasSeenPopup = sessionStorage.getItem('arc-popup-seen-v2');
     if (hasSeenPopup) return;
@@ -79,7 +87,7 @@ export function ARCWidget() {
     }, 5000);
 
     return () => clearTimeout(showTimer);
-  }, [isOpen, popupDismissed, showFloatingControls]);
+  }, [isOpen, popupDismissed, isPhone, showFloatingControls]);
 
   useEffect(() => {
     if (!showFloatingControls) setShowPopup(false);
@@ -126,6 +134,7 @@ export function ARCWidget() {
   const isH360 = location.startsWith('/h360');
   const isNewWork = location.startsWith('/our-work') || location.startsWith('/new-work');
   const hideFloatingButton = location === '/contact' || isH360 || isNewWork || isTranslatedPage;
+  const showCallButton = isLandingPage && !(isPhone && !hideFloatingButton);
 
   return (
     <>
@@ -142,7 +151,7 @@ export function ARCWidget() {
 
       {/* Call Button - Above ARC - Only on landing pages */}
       <AnimatePresence>
-        {!isOpen && isLandingPage && showFloatingControls && (
+        {!isOpen && showCallButton && showFloatingControls && (
           <m.a
             href={`tel:${PHONE_NUMBER}`}
             initial={{ scale: 0, opacity: 0 }}
@@ -177,7 +186,7 @@ export function ARCWidget() {
           >
             {/* Proactive Popup */}
             <AnimatePresence>
-              {showPopup && (
+              {showPopup && !isPhone && (
                 <m.div
                   initial={{ opacity: 0, y: 10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react';
 import { m, useInView, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { GlassCard } from '@/components/ui/glass-card';
 import { AnimatedGridBackground } from '@/components/ui/animated-grid-background';
 import FAQSection, { FAQItem } from '@/components/FAQSection';
 import Footer from '@/components/Footer';
@@ -19,6 +18,7 @@ import {
   Layers, GitBranch, Shield, Rocket, Target, Sparkles,
   Building2, CreditCard, Package, Phone
 } from 'lucide-react';
+import s from './pillar.module.css';
 import { SiWhatsapp, SiReact, SiNodedotjs, SiPython, SiPostgresql, SiDocker, SiAmazon } from 'react-icons/si';
 
 const fadeInUp = {
@@ -244,12 +244,12 @@ export default function PageContent() {
         })}</script>
 </>
 
-      <MinimalNav theme="dark" />
+      <MinimalNav theme="dark" showMobileTrigger />
 
-      <main className="bg-black min-h-screen overflow-x-hidden">
+      <main className={`${s.page} ${s.sky}`}>
         
         {/* ========== HERO SECTION - Premium Dark with Grid ========== */}
-        <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <section ref={heroRef} className={s.hero}>
           <AnimatedGridBackground 
             intensity="medium" 
             showScanLine={true} 
@@ -257,43 +257,31 @@ export default function PageContent() {
             showConcentricRings={true}
             showDiagonalGrid={false}
           />
-          
-          {/* Gradient Orbs */}
-          <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-[#c4ff4d]/5 blur-[150px]" />
-          <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-[120px]" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 py-24">
+          <div className={s.heroIn}>
             <m.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8 }}
-              className="text-center mb-16"
+              
             >
               {/* Eyebrow */}
               <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8"
+                className={s.pill}
               >
-                <Sparkles className="w-4 h-4 text-[#c4ff4d]" />
-                <span className="text-sm text-white/70">Automation + Software Development</span>
+                <Sparkles />
+                <span>Automation + Software Development</span>
               </m.div>
 
               <h1 
-                className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-6"
-                style={{ fontFamily: 'var(--font-swarsh)' }}
+                className={s.h1}
                 data-testid="text-hero-headline"
                 data-speakable
               >
                 One Team.<br />
-                <span className="text-[#c4ff4d]">Complete</span> Digital<br />
+                <span className={s.hi}>Complete</span> Digital<br />
                 Transformation.
               </h1>
               
               <p 
-                className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto mb-10 leading-relaxed"
-                style={{ fontFamily: 'var(--font-halfre)' }}
+                className={s.lede}
                 data-speakable
               >
                 We automate your operations AND build custom software to solve your unique challenges.
@@ -301,7 +289,7 @@ export default function PageContent() {
               </p>
 
               {/* Dual CTA */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className={s.ctas}>
                 <a
                   href={`https://wa.me/${NAP.whatsappNumber}?text=Hi%20OARC%2C%20I%27d%20like%20to%20explore%20solutions%20for%20my%20business`}
                   target="_blank"
@@ -309,7 +297,7 @@ export default function PageContent() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#c4ff4d] text-black hover:bg-[#c4ff4d]/90 rounded-full px-8 py-6 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn}
                     data-testid="button-hero-whatsapp"
                   >
                     <SiWhatsapp className="w-5 h-5" />
@@ -320,7 +308,7 @@ export default function PageContent() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white/20 text-white hover:bg-white/5 rounded-full px-8 py-6 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn2}
                     data-testid="button-hero-call"
                   >
                     <Phone className="w-5 h-5" />
@@ -331,30 +319,24 @@ export default function PageContent() {
             </m.div>
 
             {/* Two Pillars Visual */}
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className={s.pillars}>
               {solutionPillars.map((pillar, index) => (
                 <m.div
                   key={pillar.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.4 + index * 0.15 }}
                 >
-                  <GlassCard
-                    className="p-8 cursor-pointer h-full"
-                    glowOnHover={true}
-                    liftOnHover={true}
+                  <div
+                    className={s.pillar}
                     onClick={() => setActivePillar(activePillar === pillar.id ? null : pillar.id)}
                   >
                     <div 
-                      className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
-                      style={{ backgroundColor: `${pillar.color}15` }}
+                      className={s.tile}
                     >
-                      <pillar.icon className="w-8 h-8" style={{ color: pillar.color }} />
+                      <pillar.icon />
                     </div>
                     
-                    <h3 className="text-2xl font-bold text-white mb-1">{pillar.title}</h3>
-                    <p className="text-sm mb-4" style={{ color: pillar.color }}>{pillar.subtitle}</p>
-                    <p className="text-white/60 text-sm leading-relaxed mb-6">{pillar.description}</p>
+                    <h3>{pillar.title}</h3>
+                    <p className={s.sub}>{pillar.subtitle}</p>
+                    <p>{pillar.description}</p>
                     
                     <AnimatePresence>
                       {activePillar === pillar.id && (
@@ -362,18 +344,17 @@ export default function PageContent() {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="border-t border-white/10 pt-4 mt-4"
+                          className={s.more}
                         >
-                          <ul className="space-y-2">
+                          <ul>
                             {pillar.features.map((feature, i) => (
                               <m.li 
                                 key={i}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: i * 0.05 }}
-                                className="flex items-center gap-2 text-sm text-white/70"
                               >
-                                <Check className="w-4 h-4 flex-shrink-0" style={{ color: pillar.color }} />
+                                <Check />
                                 {feature}
                               </m.li>
                             ))}
@@ -382,14 +363,14 @@ export default function PageContent() {
                       )}
                     </AnimatePresence>
 
-                    <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+                    <div className={s.metric}>
                       <div>
-                        <span className="text-3xl font-bold" style={{ color: pillar.color }}>{pillar.metrics.value}</span>
-                        <span className="text-white/50 text-sm ml-2">{pillar.metrics.label}</span>
+                        <span className={s.big}>{pillar.metrics.value}</span>
+                        <span>{pillar.metrics.label}</span>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-white/40" />
+                      <ChevronRight className={`${s.chev} ${activePillar === pillar.id ? s.open : ''}`} />
                     </div>
-                  </GlassCard>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -397,58 +378,47 @@ export default function PageContent() {
         </section>
 
         {/* ========== TECH STACK MARQUEE ========== */}
-        <section className="py-8 border-y border-white/5 bg-black/50 backdrop-blur-sm overflow-hidden">
+        <section className={s.strip}>
           <div className="flex animate-marquee">
             {[...techStack, ...techStack, ...techStack].map((tech, i) => (
-              <div key={i} className="flex items-center gap-3 px-8 py-2">
-                <tech.icon className="w-6 h-6" style={{ color: tech.color }} />
-                <span className="text-white/40 font-medium whitespace-nowrap">{tech.name}</span>
+              <div key={i} className={s.tech}>
+                <tech.icon />
+                <span>{tech.name}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* ========== AUTOMATION SERVICES GRID ========== */}
-        <section className="py-24 px-6 relative">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#c4ff4d]/5 rounded-full blur-[150px]" />
-          </div>
-          
-          <div className="max-w-6xl mx-auto relative z-10">
+        <section className={s.sec}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <div className="inline-flex items-center gap-2 bg-[#c4ff4d]/10 border border-[#c4ff4d]/20 rounded-full px-4 py-2 mb-6">
-                <Workflow className="w-4 h-4 text-[#c4ff4d]" />
-                <span className="text-sm text-[#c4ff4d]">Automation Services</span>
+              <div className={s.pill}>
+                <Workflow />
+                <span>Automation Services</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Automate Your Operations
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 Your tools working together. Manual tasks eliminated. More time for what matters.
               </p>
             </m.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className={s.grid4}>
               {automationServices.map((service, i) => (
                 <m.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
                 >
-                  <GlassCard className="p-6 h-full" variant="default">
-                    <div className="w-12 h-12 rounded-xl bg-[#c4ff4d]/10 flex items-center justify-center mb-4">
-                      <service.icon className="w-6 h-6 text-[#c4ff4d]" />
+                  <div className={s.card}>
+                    <div className={s.tile}>
+                      <service.icon />
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{service.title}</h3>
-                    <p className="text-white/50 text-sm leading-relaxed">{service.description}</p>
-                  </GlassCard>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -456,46 +426,35 @@ export default function PageContent() {
         </section>
 
         {/* ========== SOFTWARE SERVICES GRID ========== */}
-        <section className="py-24 px-6 relative border-t border-white/5">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[150px]" />
-          </div>
-          
-          <div className="max-w-6xl mx-auto relative z-10">
+        <section className={`${s.sec} ${s.tint}`}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <div className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-2 mb-6">
-                <Code className="w-4 h-4 text-purple-400" />
-                <span className="text-sm text-purple-400">Software Development</span>
+              <div className={s.pill}>
+                <Code />
+                <span>Software Development</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Custom Software That Scales
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 Purpose-built applications for your unique challenges. From idea to production.
               </p>
             </m.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className={s.grid4}>
               {softwareServices.map((service, i) => (
                 <m.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
                 >
-                  <GlassCard className="p-6 h-full" variant="default">
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
-                      <service.icon className="w-6 h-6 text-purple-400" />
+                  <div className={s.card}>
+                    <div className={s.tile}>
+                      <service.icon />
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{service.title}</h3>
-                    <p className="text-white/50 text-sm leading-relaxed">{service.description}</p>
-                  </GlassCard>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -503,7 +462,7 @@ export default function PageContent() {
         </section>
 
         {/* ========== INTERACTIVE PROCESS TIMELINE ========== */}
-        <section className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+        <section className={`${s.sec} ${s.dark}`}>
           <AnimatedGridBackground 
             intensity="subtle" 
             showScanLine={false} 
@@ -512,52 +471,39 @@ export default function PageContent() {
             showDiagonalGrid={false}
           />
           
-          <div className="max-w-6xl mx-auto relative z-10">
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Our Process
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 From discovery to deployment - transparent, iterative, collaborative.
               </p>
             </m.div>
 
             {/* Desktop Timeline */}
             <div className="hidden lg:block">
-              <div className="flex gap-4">
+              <div className={s.steps}>
                 {processPhases.map((phase, i) => (
                   <m.div
                     key={i}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
                     className="flex-1"
                   >
-                    <GlassCard 
-                      className="p-6 h-full cursor-pointer"
-                      glowOnHover={true}
+                    <div
+                      className={`${s.step} ${activePhase === i ? s.on : ''}`}
                       onClick={() => setActivePhase(i)}
-                      style={{
-                        borderColor: activePhase === i ? phase.color : undefined,
-                        borderWidth: activePhase === i ? '2px' : '1px'
-                      }}
                     >
                       <div 
-                        className="text-4xl font-bold mb-4"
-                        style={{ color: phase.color }}
+                        className={s.num}
                       >
                         {phase.phase}
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-1">{phase.title}</h3>
-                      <p className="text-sm text-white/40 mb-4">{phase.duration}</p>
-                      <p className="text-white/60 text-sm leading-relaxed">{phase.description}</p>
-                    </GlassCard>
+                      <h3>{phase.title}</h3>
+                      <p className={s.when}>{phase.duration}</p>
+                      <p className={s.what}>{phase.description}</p>
+                    </div>
                   </m.div>
                 ))}
               </div>
@@ -565,120 +511,105 @@ export default function PageContent() {
 
             {/* Mobile Carousel */}
             <div className="lg:hidden">
-              <GlassCard className="p-8">
+              <div className={`${s.step} ${s.on}`}>
                 <div 
-                  className="text-5xl font-bold mb-4"
-                  style={{ color: processPhases[activePhase].color }}
+                  className={s.num}
                 >
                   {processPhases[activePhase].phase}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">{processPhases[activePhase].title}</h3>
-                <p className="text-white/40 mb-4">{processPhases[activePhase].duration}</p>
-                <p className="text-white/70 leading-relaxed mb-6">{processPhases[activePhase].description}</p>
+                <h3>{processPhases[activePhase].title}</h3>
+                <p className={s.when}>{processPhases[activePhase].duration}</p>
+                <p className={s.what}>{processPhases[activePhase].description}</p>
                 
-                <div className="flex gap-2">
+                <div className={s.dots}>
                   {processPhases.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setActivePhase(i)}
-                      className="w-3 h-3 rounded-full transition-colors"
-                      style={{
-                        backgroundColor: activePhase === i ? processPhases[i].color : 'rgba(255,255,255,0.2)'
-                      }}
+                      className={activePhase === i ? s.dotOn : ''}
                     />
                   ))}
                 </div>
-              </GlassCard>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ========== COMBINED VALUE PROP ========== */}
-        <section className="py-24 px-6 border-t border-white/5">
-          <div className="max-w-4xl mx-auto">
+        <section className={s.sec}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
-              <GlassCard className="p-8 md:p-12 relative overflow-hidden" variant="strong">
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#c4ff4d]/10 via-transparent to-purple-600/10" />
+              <div className={`${s.both} ${s.rise}`}>
                 
-                <div className="relative z-10 text-center">
-                  <div className="flex items-center justify-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#c4ff4d]/10 flex items-center justify-center">
-                      <Workflow className="w-6 h-6 text-[#c4ff4d]" />
+                <div>
+                  <div className={s.pair}>
+                    <div className={s.tile}>
+                      <Workflow />
                     </div>
-                    <span className="text-white/40 text-2xl">+</span>
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-                      <Code className="w-6 h-6 text-purple-400" />
+                    <span>+</span>
+                    <div className={s.tile}>
+                      <Code />
                     </div>
                   </div>
                   
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
+                  <h3>
                     Why Choose Both?
                   </h3>
-                  <p className="text-white/60 text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-                    Most businesses need automation <span className="text-[#c4ff4d]">AND</span> custom software.
+                  <p>
+                    Most businesses need automation <span className={s.mark}>AND</span> custom software.
                     Having one team handle both means tight integration, faster delivery,
                     and a partner who understands your entire digital ecosystem.
                   </p>
                   
-                  <div className="grid sm:grid-cols-3 gap-6 text-center">
+                  <div className={s.nums}>
                     <div>
-                      <div className="text-3xl font-bold text-[#c4ff4d] mb-1">1</div>
-                      <p className="text-white/50 text-sm">Team, Complete Stack</p>
+                      <div>1</div>
+                      <p>Team, Complete Stack</p>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold text-purple-400 mb-1">50%</div>
-                      <p className="text-white/50 text-sm">Faster Integration</p>
+                      <div>50%</div>
+                      <p>Faster Integration</p>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold text-white mb-1">∞</div>
-                      <p className="text-white/50 text-sm">Scalability</p>
+                      <div>∞</div>
+                      <p>Scalability</p>
                     </div>
                   </div>
                 </div>
-              </GlassCard>
+              </div>
             </m.div>
           </div>
         </section>
 
-        <ApprovedQuotes quotes={automationQuotes} tone="dark" />
+        <div className={s.quotes}>
+          <ApprovedQuotes quotes={automationQuotes} />
+        </div>
 
         {/* ========== FAQ SECTION ========== */}
-        <div className="border-t border-white/5">
+        <div className={s.faq}>
           <FAQSection 
             emitJsonLd={false}
             faqs={faqItems}
-            darkMode={true}
             schemaId="solutions-faq"
           />
         </div>
 
         {/* ========== FINAL CTA ========== */}
-        <section className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#c4ff4d]/5 rounded-full blur-[200px]" />
-          </div>
-          
-          <div className="max-w-3xl mx-auto text-center relative z-10">
+        <section className={`${s.sec} ${s.end}`}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+              <h2 className={s.h2}>
                 Ready to Transform<br />
                 Your Business?
               </h2>
-              <p className="text-white/50 text-lg mb-10 max-w-xl mx-auto">
+              <p className={s.p}>
                 Whether you need automation, custom software, or both — 
                 let's discuss how we can help you achieve your goals.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className={s.ctas}>
                 <a
                   href={`https://wa.me/${NAP.whatsappNumber}?text=Hi%20OARC%2C%20I%27d%20like%20to%20discuss%20solutions%20for%20my%20business`}
                   target="_blank"
@@ -686,7 +617,7 @@ export default function PageContent() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#c4ff4d] text-black hover:bg-[#c4ff4d]/90 rounded-full px-10 py-7 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn}
                     data-testid="button-final-whatsapp"
                   >
                     <SiWhatsapp className="w-6 h-6" />
@@ -697,7 +628,7 @@ export default function PageContent() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white/20 text-white hover:bg-white/5 rounded-full px-10 py-7 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn2}
                     data-testid="button-final-call"
                   >
                     <Phone className="w-6 h-6" />
@@ -706,7 +637,7 @@ export default function PageContent() {
                 </a>
               </div>
               
-              <p className="text-white/30 text-sm mt-8">
+              <p className={s.note}>
                 Average response time: 2 hours during business hours
               </p>
             </m.div>

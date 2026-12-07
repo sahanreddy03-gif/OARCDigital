@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { aiTeamMembers } from '@/components/ai/aiAgentsData';
 import { createServiceSchema } from '@/utils/structuredData';
 import { createBreadcrumbSchema } from '@/utils/advancedSchema';
-import AIAgentDetailClient from './AIAgentDetailClient';
+import AgentPage from '@/components/studio/AgentPage';
 
 type AgentParams = { agentId: string };
 
@@ -69,7 +69,7 @@ export default async function AIAgentDetailPage({ params }: { params: Promise<Ag
   return (
     <>
       <JsonLd id={`agent-schemas-${agent.id}`} data={schemas} />
-      <AIAgentDetailClient agentId={agent.id} />
+      <AgentPage agent={agent} />
     </>
   );
 }

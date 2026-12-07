@@ -322,7 +322,7 @@ export default function LeadGeneration() {
             {[
               {
                 name: "Lead Gen Pilot",
-                price: "€2,900/mo",
+                price: "Custom quote",
                 target: "25–35 qualified meetings/month",
                 desc: "Single-channel programme — cold email or LinkedIn. AI qualification. Ideal for first engagements and proof-of-concept.",
                 items: ["One primary channel", "AI-powered prospect qualification", "Weekly meeting-volume reporting", "Monthly strategy review"],
@@ -330,7 +330,7 @@ export default function LeadGeneration() {
               },
               {
                 name: "Multi-Channel Lead Gen",
-                price: "€5,900/mo",
+                price: "Custom quote",
                 target: "60+ qualified meetings/month",
                 desc: "Cold email + LinkedIn + targeted paid inbound. AI qualification across all channels. CRM routing to your closer.",
                 items: ["Three channels in parallel", "AI qualification on every reply", "CRM integration + pre-call briefs", "Weekly reporting + bi-weekly calls"],
@@ -339,7 +339,7 @@ export default function LeadGeneration() {
               },
               {
                 name: "Lead Gen Engine Build",
-                price: "€18,000",
+                price: "Custom quote",
                 target: "Permanent system, handed to your team",
                 desc: "12-week project to build your lead gen engine: infrastructure, copy playbook, qualification agent, reporting stack — then we hand it over.",
                 items: ["Full infrastructure build", "Copywriting + qualification playbook", "Dashboard + reporting setup", "Team handover + 30-day support"],
@@ -503,7 +503,7 @@ export default function LeadGeneration() {
             <span className="text-[#c4ff4d] italic">calendar?</span>
           </h2>
           <p className="text-lg text-white/70 mb-8">
-            Book a 30-minute discovery call. We will map your ICP, propose a channel mix, and give you a realistic meeting-volume range before any contract is signed.
+            Book a consultation call. We will map your ICP, propose a channel mix, and give you a realistic meeting-volume range before any contract is signed.
           </p>
           <Link href="/contact">
             <Button size="lg" className="bg-[#c4ff4d] text-[#1a2e29] hover:bg-[#c4ff4d]/90 font-bold text-lg px-10" data-testid="button-final-cta">

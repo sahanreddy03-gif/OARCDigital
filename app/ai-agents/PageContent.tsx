@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiWhatsapp } from "react-icons/si";
 import MinimalNav from "@/components/MinimalNav";
 import Footer from "@/components/Footer";
+import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import IntelligenceShowcase from "@/components/ai/IntelligenceShowcase";
 import AiAgentsSchema from "@/components/studio/AiAgentsSchema";
 import IndustryPicker, { type Industry } from "@/components/studio/IndustryPicker";
@@ -124,8 +125,8 @@ export default function PageContent() {
   return (
     <>
       <AiAgentsSchema />
-      <MinimalNav theme="dark" />
-      <main className={`${s.page} ${s.super}`}>
+      <div className={a.nav}><MinimalNav theme="dark" showMobileTrigger /></div>
+      <main className={`${s.page} ${s.super} ${a.read}`}>
         <section className={a.hero}>
           <video autoPlay loop muted playsInline preload="auto" poster={AI_AGENTS_HERO_POSTER} aria-hidden="true"><source src={AI_AGENTS_HERO_VIDEO} type="video/mp4" /></video>
           <div className={a.heroIn}>
@@ -164,7 +165,10 @@ export default function PageContent() {
           <div className={s.wrap}>
             <div className={s.pair}>
               <h2 className={a.big} data-speakable>Your next 15 hires never sleep.</h2>
-              <p className={s.lead}>Take one. Take five. Take the whole team. Each one is trained on your business, your prices and your way of talking.</p>
+              <div>
+                <p className={s.lead}>Take one. Take five. Take the whole team. Each one is trained on your business, your prices and your way of talking.</p>
+                <a className={s.btn} href="#industries">Or pick your industry</a>
+              </div>
             </div>
             <div className={a.team}>
               {team.map(([img, job, text, href]) => (
@@ -186,7 +190,20 @@ export default function PageContent() {
           </div>
         </section>
 
-        <section className={`${s.section} ${s.dark}`} data-testid="section-tom">
+        <section className={s.section} id="industries" data-testid="section-ai-industries">
+          <div className={s.wrap}>
+            <div className={s.pair}>
+              <h2 className={a.big}>AI built for every industry.</h2>
+              <div>
+                <p className={s.lead}>Not one robot for everyone. {industries.length} complete systems, each built for how that business really works. Pick yours.</p>
+                <Link className={s.btn} href="/ai">See all AI systems</Link>
+              </div>
+            </div>
+            <IndustryPicker items={industries} />
+          </div>
+        </section>
+
+        <section className={`${s.section} ${s.dark} ${a.night}`} data-testid="section-tom">
           <div className={s.wrap}>
             <div className={a.tom}>
               <div>
@@ -214,19 +231,6 @@ export default function PageContent() {
             <div className={a.shift}>
               {shift.map(([time, what, done]) => (<div key={time}><b>{time}</b><p>{what}</p><p>{done}</p></div>))}
             </div>
-          </div>
-        </section>
-
-        <section className={s.section} id="industries" data-testid="section-ai-industries">
-          <div className={s.wrap}>
-            <div className={s.pair}>
-              <h2 className={a.big}>AI built for every industry.</h2>
-              <div>
-                <p className={s.lead}>Not one robot for everyone. {industries.length} complete systems, each built for how that business really works. Pick yours.</p>
-                <Link className={s.btn} href="/ai">See all AI systems</Link>
-              </div>
-            </div>
-            <IndustryPicker items={industries} />
           </div>
         </section>
 
@@ -289,7 +293,7 @@ export default function PageContent() {
           </div>
         </section>
 
-        <section className={`${s.section} ${s.dark} ${s.end}`}>
+        <section className={`${s.section} ${s.dark} ${a.night} ${s.end}`}>
           <div className={s.wrap}>
             <h2 className={a.big}>Your first month is free.</h2>
             <p className={s.lead}>Limited-time offer. Send us your business name. We set up your first AI employee in 72 hours.</p>
@@ -308,6 +312,7 @@ export default function PageContent() {
           </div>
         </div>
       </main>
+      <LanguageSwitch current="en" path="/ai-agents" />
       <Footer hideGetInTouch />
     </>
   );

@@ -7,7 +7,7 @@ import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
 
 const TITLE = "Digital Transformation Malta | Automate the Busywork | OARC";
 const DESCRIPTION =
-  "Digital transformation for Malta businesses — AI agents, workflows, CRM and custom software in one Birkirkara team. 90-day pilots from €1,500.";
+  "Digital transformation for Malta businesses — AI agents, workflows, CRM and custom software in one Birkirkara team. Custom-priced 90-day pilots.";
 const URL = "https://oarcdigital.com/aeo/digital-transformation-malta";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ const faqs = [
   {
     question: "How much does digital transformation cost in Malta?",
     answer:
-      "OARC Digital pilots start at €1,500 for a 90-day scoped engagement covering one workflow. Mid-size programmes run €3,000 to €8,000 per month and replace multiple back-office functions. Pricing is fixed up-front; no hidden change-orders.",
+      "OARC Digital prices every project to the job. A pilot is a 90-day scoped engagement covering one workflow. Mid-size programmes cover multiple back-office functions. Pricing is fixed up-front; no hidden change-orders.",
   },
   {
     question: "Where do most Malta digital transformation projects go wrong?",

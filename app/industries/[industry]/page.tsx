@@ -827,7 +827,7 @@ export default async function IndustryHubPage({ params }: { params: Promise<Indu
               Ready to Grow Your {data.name} Business?
             </h2>
             <p className="text-xl mb-8 text-white/90">
-              Book a free 30-minute strategy call. No obligation — just a straight conversation about what's possible for your business.
+              Book a free consultation call. No obligation — just a straight conversation about what's possible for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={`https://wa.me/${NAP.whatsappNumber}`} target="_blank" rel="noopener noreferrer">

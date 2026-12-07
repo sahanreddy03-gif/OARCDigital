@@ -59,7 +59,7 @@ const malteseCreatorFAQs: FAQItem[] = [
   {
     question: "What is the minimum campaign size?",
     answer:
-      "The Local Launch Campaign at €3,900 is the floor. Below that, contract management, payments and reporting eat too much of the brief to leave anything meaningful for the creators themselves.",
+      "The Local Launch Campaign, custom-priced, is the floor. Below that, contract management, payments and reporting eat too much of the brief to leave anything meaningful for the creators themselves.",
   },
   {
     question: "Who owns the content after the campaign ends?",

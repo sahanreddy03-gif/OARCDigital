@@ -30,7 +30,7 @@ const realEstateIt: AiSystemContent = {
     h1Highlight: "alla tua agenzia immobiliare.",
     sub: "Agenti di intelligenza artificiale (AI) formati sulla tua agenzia rispondono, chiamano e ricontattano ogni cliente interessato. Il sistema segue ogni contratto d'affitto, trova proprietari pronti a vendere o affittare e si occupa dei documenti. I tuoi agenti mostrano le case e chiudono gli affari.",
     primaryCta: "Richiedi il tuo mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     note: "Primo mese gratuito. Configurato e gestito dal team OARC a Malta.",
   },
 
@@ -337,7 +337,7 @@ const realEstateIt: AiSystemContent = {
     h2Em: "72 ore.",
     body: "Arriviamo, colleghiamo i tuoi strumenti e configuriamo tutto. Per i tuoi agenti, niente di nuovo da imparare.",
     steps: [
-      { when: "Oggi", title: "Una chiamata di 20 minuti", body: "Su come lavora la tua agenzia e dove perde tempo e affari." },
+      { when: "Oggi", title: "Una chiamata di consulenza", body: "Su come lavora la tua agenzia e dove perde tempo e affari." },
       { when: "72 ore", title: "Il tuo primo sistema è attivo", body: "Ogni richiesta su WhatsApp e sito web ha risposta, 24/7." },
       { when: "Settimana 2", title: "Tutti i tuoi dati collegati", body: "Contratti, annunci, proprietari e clienti in un solo posto." },
       { when: "Ogni settimana", title: "Cresce con te", body: "Impara di più, e parte il compito successivo." },
@@ -351,7 +351,7 @@ const realEstateIt: AiSystemContent = {
       { title: "Sistema un compito", body: "Scegli la cosa che ti costa di più e automatizziamo solo quella.", example: "Esempio: rispondere di notte a ogni richiesta su WhatsApp." },
       { title: "Collegalo a ciò che usi", body: "Tieni il tuo CRM, i tuoi portali e il tuo sito web. Ci colleghiamo noi.", example: "Esempio: i nuovi contatti dai portali entrano nel tuo CRM, già qualificati." },
       { title: "Il sistema completo", body: "Tutto quello che vedi in questa pagina, costruito intorno alla tua agenzia, personalizzato e seguito da noi.", example: "Esempio: richieste, contratti, proprietari, canoni e report in un solo posto." },
-      { title: "Non sei ancora sicuro?", body: "Quasi nessuna agenzia lo è. Guardiamo la tua settimana e ti mostriamo dove perdi soldi.", example: "Gratis. Bastano 20 minuti." },
+      { title: "Non sei ancora sicuro?", body: "Quasi nessuna agenzia lo è. Guardiamo la tua settimana e ti mostriamo dove perdi soldi.", example: "Chiamata di consulenza gratuita." },
     ],
   },
 
@@ -360,7 +360,7 @@ const realEstateIt: AiSystemContent = {
     title: "Il primo mese è gratuito.",
     body: "Lo configuriamo in 72 ore e lo gestiamo con te per un mese. Prima vedi sulla tua agenzia i contatti, le visite e le ore che fa risparmiare.",
     cta: "Richiedi il tuo mese gratuito",
-    secondaryCta: "Prenota una chiamata di 20 minuti",
+    secondaryCta: "Prenota una chiamata di consulenza",
     listLabel: "Cosa ottieni",
     items: [
       { strong: "Primo mese gratuito.", rest: "Lo vedi lavorare sui tuoi contatti prima di decidere." },
@@ -429,7 +429,7 @@ const realEstateIt: AiSystemContent = {
     titleEm: "Fatti trovare con un agente pronto.",
     body: "Richiedi il tuo primo mese gratuito. Lo configuriamo noi per te in 72 ore.",
     button: "Richiedi il tuo mese gratuito",
-    secondary: "Prenota una chiamata di 20 minuti",
+    secondary: "Prenota una chiamata di consulenza",
   },
 
   sources: [

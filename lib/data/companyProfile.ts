@@ -6,7 +6,7 @@ export const companyInfo = {
   fullName: "Optimised AI Revenue Creativity",
   location: "Malta",
   website: "www.oarcdigital.com",
-  founded: "2024",
+  founded: "2023",
   email: NAP.email,
   phone: NAP.phoneDisplay
 };

@@ -848,7 +848,7 @@ export default function MVPSoftwareDevelopment() {
             </h2>
             
             <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-              Book a free 30-minute consultation with our software development team. We'll discuss your idea, tech requirements, and how we can help you launch fast.
+              Book a free consultation call with our software development team. We'll discuss your idea, tech requirements, and how we can help you launch fast.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">

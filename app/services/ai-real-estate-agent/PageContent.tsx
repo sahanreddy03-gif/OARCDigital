@@ -493,9 +493,9 @@ export default function PageContent() {
             </p>
             <div className="p-6 rounded-xl border bg-card">
               <h3 className="text-base font-semibold text-foreground mb-3">Is your brokerage a fit?</h3>
-              <p className="text-sm text-foreground/70 leading-relaxed mb-4">The AI Real Estate Agent is best suited to Malta brokerages handling more than 50 portal enquiries per month and operating in at least two languages. Below that volume, a human can manage the inbox manually. Above it, the maths on the agent changes materially. Book a 30-minute scoping call to find out whether your enquiry volume and language mix make the investment obvious.</p>
+              <p className="text-sm text-foreground/70 leading-relaxed mb-4">The AI Real Estate Agent is best suited to Malta brokerages handling more than 50 portal enquiries per month and operating in at least two languages. Below that volume, a human can manage the inbox manually. Above it, the maths on the agent changes materially. Book a consultation call to find out whether your enquiry volume and language mix make the investment obvious.</p>
               <Link href="/contact" className="inline-flex items-center gap-2 text-orange-600 font-medium text-sm hover:text-orange-700">
-                Book a 30-minute scoping call <ArrowRight className="w-4 h-4" />
+                Book a consultation call <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

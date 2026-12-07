@@ -232,7 +232,7 @@ export default function CaseStudyPage({
         <p>{story.closeText}</p>
         <div className="cs-cta">
           <a href={bookingUrl(`/our-work/${slug}`)} target="_blank" rel="noopener noreferrer">
-            Book a 20-minute call <ArrowUpRight size={16} />
+            Book a consultation call <ArrowUpRight size={16} />
           </a>
           <a
             className="cs-cta-alt"

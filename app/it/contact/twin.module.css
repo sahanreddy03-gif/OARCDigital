@@ -1,0 +1,10 @@
+/* Small extras for the Italian and Maltese contact pages only.
+   The look itself comes from components/contact/contact-page.module.css. */
+
+/* Maltese joins words with a hyphen (l-istudjo): keep them on one line in big titles. */
+.keep { white-space: nowrap; }
+
+/* On phones the fixed WhatsApp / Call bar would cover the last line of the translated footer. */
+@media (max-width: 899px) {
+  :global(body):has(.root) :global([data-testid="footer-lang"]) { padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important; }
+}

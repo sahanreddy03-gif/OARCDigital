@@ -28,7 +28,7 @@ export const lawFirms: AiSystemContent = {
     h1Highlight: "your law firm.",
     sub: "AI agents trained on your firm answer new clients, collect every document and watch every deadline. The system drafts from your templates and records your time. Nothing leaves the firm without an advocate’s yes.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -356,7 +356,7 @@ export const lawFirms: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your tools and set the whole thing up. Nothing new for your lawyers to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About how your firm works and where the hours go." },
+      { when: "Today", title: "A consultation call", body: "About how your firm works and where the hours go." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every new enquiry answered and every incoming document filed." },
       { when: "Week 2", title: "Your files connected", body: "Clients, matters, templates and deadlines in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your firm, and the next job goes live." },
@@ -370,7 +370,7 @@ export const lawFirms: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that eats the most hours and we automate just that.", example: "Example: collect and file every client document." },
       { title: "Plug into what you use", body: "Keep your practice software, Outlook and accounts package. We connect to them.", example: "Example: recorded time lands in your billing software." },
       { title: "The full system", body: "Everything on this page, built around your firm, customised and looked after by us.", example: "Example: intake, documents, deadlines, drafts and billing in one place." },
-      { title: "Not sure yet?", body: "Most firms aren’t. We look at your week and show you where the hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most firms aren’t. We look at your week and show you where the hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -379,7 +379,7 @@ export const lawFirms: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the documents filed, the deadlines caught and the hours it gives back on your own firm first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own files before you decide." },
@@ -447,7 +447,7 @@ export const lawFirms: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

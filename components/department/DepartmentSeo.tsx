@@ -163,7 +163,7 @@ function PhoneMock({ dept }: { dept: string }) {
 
 /** What happens after they contact us: the whole journey in 4 short steps. */
 const NEXT: [string, string][] = [
-  ["You book the free check.", "20 minutes, on a call. No preparation needed."],
+  ["You book the free check.", "One consultation call. No preparation needed."],
   ["We show you what to fix.", "You get a 1-page scorecard and 3 fixes you can do yourself."],
   ["You get one clear price.", "In writing, before anything starts. No surprises."],
   ["We do the work.", "One team. Every month you see the result. You can leave any month."],
@@ -356,7 +356,7 @@ export function DeptBottom({ data }: { data: DeptSeo }) {
       <section aria-labelledby="dept-cta" className="bg-[#0E0E0E] px-5 py-16 text-[#F5F3EE] md:py-24">
         <div className="mx-auto max-w-[860px]">
           <h2 id="dept-cta" className={H2} style={serif}>
-            20 minutes. Free. You keep the scorecard.
+            A free consultation call. You keep the scorecard.
           </h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed">
             Book {check}. We look at your business, show you where you are losing customers or time, and what we would

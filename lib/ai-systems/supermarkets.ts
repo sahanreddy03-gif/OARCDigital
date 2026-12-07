@@ -27,7 +27,7 @@ export const supermarkets: AiSystemContent = {
     h1Highlight: "your supermarket.",
     sub: "AI agents trained on your stores answer every shopper, look after every online order and talk to your suppliers. The system watches rivals’ prices every morning, orders before shelves run empty, checks every invoice and runs your offers, ads and social media. Your buyers make every call that matters.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Marketing included for a limited time. Set up and run by OARC’s team in Malta.",
   },
 
@@ -353,7 +353,7 @@ export const supermarkets: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your phone lines, messages, till and stock data, and set the first part up. Nothing new for your staff to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About your stores, your suppliers and where time and money slip away." },
+      { when: "Today", title: "A consultation call", body: "About your stores, your suppliers and where time and money slip away." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every shopper answered, and rivals’ prices checked every morning." },
       { when: "Week 2", title: "Suppliers and stock connected", body: "Orders, invoices, price lists and stock from every store in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your stores, and the next job goes live." },
@@ -367,7 +367,7 @@ export const supermarkets: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs you most and we automate just that.", example: "Example: check every supplier invoice against the delivery." },
       { title: "Plug into what you use", body: "Keep your till, your stock system, your accounts and your online shop. We connect to them.", example: "Example: rivals’ prices land next to yours every morning." },
       { title: "The full system", body: "Everything on this page, built around your stores, customised and looked after by us.", example: "Example: suppliers, stock, prices, shoppers and marketing in one place." },
-      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the money and hours go.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most owners aren’t. We look at your week and show you where the money and hours go.", example: "Free consultation call." },
     ],
   },
 
@@ -376,7 +376,7 @@ export const supermarkets: AiSystemContent = {
     title: "Your first month is free. Marketing included.",
     body: "We set it up in 72 hours and run it with you for a month. For a limited time, we also run your social media and product ads with it, at no extra cost. You see the results in your own stores first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own stores, suppliers and shoppers before you decide." },
@@ -444,7 +444,7 @@ export const supermarkets: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month, with marketing included for a limited time. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

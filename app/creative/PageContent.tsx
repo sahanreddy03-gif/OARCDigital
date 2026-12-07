@@ -28,6 +28,7 @@ import type { IconType } from 'react-icons';
 import ApprovedQuotes from '@/components/ApprovedQuotes';
 import { creativeQuotes } from '@/lib/reviews/approvedQuotes';
 import s from '@/components/studio/studio.module.css';
+import c from './creative.module.css';
 import MinimalNav from '@/components/MinimalNav';
 import Footer from '@/components/Footer';
 import { NAP } from "@/lib/seo/nap";
@@ -91,6 +92,8 @@ const platformVideos = [
     label: 'Total Views'
   },
 ];
+
+const versusColumns = ['AI Enhanced', 'SEO Included', 'Competitor Intel', 'Speed', 'Cost-Effective'];
 
 const comparisonData = [
   { traditional: 'Social media posts', oarc: 'Social media + AI optimization + AI responder' },
@@ -1003,7 +1006,7 @@ function WhatsAppCTASection() {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left">
           <div>
-            <h3 className="text-3xl md:text-5xl font-normal tracking-tight text-[#0A211F]">
+            <h3 className="text-3xl md:text-5xl font-medium tracking-tight text-[#0A211F]">
               Ready to talk? Let's chat.
             </h3>
           </div>
@@ -1189,7 +1192,7 @@ export default function PageContent() {
         })}</script>
 </>
 
-      <MinimalNav theme="dark" />
+      <MinimalNav theme="dark" showMobileTrigger />
       
       <main className="bg-[#F0FFF4]">
         {/* ========== HERO SECTION - VAYNERMEDIA STYLE ========== */}
@@ -1219,8 +1222,8 @@ export default function PageContent() {
           {/* Hero Content */}
           <div className="relative z-10 h-full flex items-center justify-center pt-16 pb-20">
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              animate={{ y: 0 }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="text-center px-6"
             >
@@ -1241,10 +1244,7 @@ export default function PageContent() {
           </div>
           
           {/* Scroll indicator */}
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
+          <div
             className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
           >
             <m.div
@@ -1254,7 +1254,7 @@ export default function PageContent() {
             >
               <ChevronDown className="w-6 h-6" />
             </m.div>
-          </m.div>
+          </div>
         </section>
 
         <div className={`${s.page} ${s.super}`}>
@@ -1276,7 +1276,7 @@ export default function PageContent() {
               {[...Array(10)].map((_, i) => (
                 <span 
                   key={i} 
-                  className="text-[#0A211F] font-bold uppercase text-sm md:text-base tracking-wider mx-8"
+                  className="text-[#0A211F] font-bold uppercase text-base tracking-wider mx-8"
                   style={{ letterSpacing: '0.1em' }}
                 >
                   WE PUT SOCIAL AT THE CENTER OF EVERYTHING WE DO.
@@ -1291,13 +1291,13 @@ export default function PageContent() {
           <div className="container mx-auto px-6 lg:px-12">
             {/* Section Header - Superside Typography Style */}
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
               <h2
-                className="font-normal uppercase mb-6"
+                className="font-medium uppercase mb-6"
                 style={{ fontFamily: 'inherit', fontSize: 'clamp(2.5rem, 6vw, 5.25rem)', lineHeight: '0.95', letterSpacing: '-0.035em', color: '#0A211F' }}
               >
                 Scroll stopping campaigns
@@ -1388,7 +1388,7 @@ export default function PageContent() {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                             <div className="absolute bottom-3 left-3 right-3">
-                              <p className="text-white font-medium text-sm">{service.title}</p>
+                              <p className="text-white font-medium text-base">{service.title}</p>
                             </div>
                           </div>
                         </Link>
@@ -1413,7 +1413,7 @@ export default function PageContent() {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                             <div className="absolute bottom-3 left-3 right-3">
-                              <p className="text-white font-medium text-sm">{service.title}</p>
+                              <p className="text-white font-medium text-base">{service.title}</p>
                             </div>
                           </div>
                         </Link>
@@ -1452,8 +1452,8 @@ export default function PageContent() {
                 { Icon: SiZapier, name: "Zapier" },
               ].map((tool, index) => (
                 <div key={`${setIndex}-${index}`} className="flex-shrink-0 flex items-center gap-2">
-                  <tool.Icon className="w-6 h-6 text-white opacity-80" />
-                  <span className="text-white font-semibold text-sm opacity-80 whitespace-nowrap">{tool.name}</span>
+                  <tool.Icon className="w-6 h-6 text-white" />
+                  <span className="text-white font-semibold text-base whitespace-nowrap">{tool.name}</span>
                 </div>
               )))}
             </m.div>
@@ -1493,8 +1493,8 @@ export default function PageContent() {
             
             {/* Part 1: Checkmark Comparison Grid */}
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-16"
             >
@@ -1503,17 +1503,17 @@ export default function PageContent() {
 
             {/* Superside-style Checkmark Grid */}
             <m.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="max-w-5xl mx-auto"
             >
               <div>
                 {/* Header Row */}
-                <div className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 px-4 md:gap-2 mb-3">
-                  <div className="col-span-1"></div>
-                  {['AI Enhanced', 'SEO Included', 'Competitor Intel', 'Speed', 'Cost-Effective'].map((header) => (
-                    <div key={header} className="mx-auto self-end text-left text-[13px] font-medium [writing-mode:vertical-rl] rotate-180 md:rotate-0 md:text-center md:text-sm md:[writing-mode:horizontal-tb]" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                <div className={c.headRow}>
+                  <div></div>
+                  {versusColumns.map((header) => (
+                    <div key={header}>
                       {header}
                     </div>
                   ))}
@@ -1521,14 +1521,13 @@ export default function PageContent() {
                 
                 {/* OARC Row - Highlighted */}
                 <m.div 
-                  className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 md:gap-2 items-center rounded-xl py-5 px-4 mb-3"
-                  style={{ backgroundColor: '#C0E2FF' }}
+                  className={c.rowOarc}
                   whileHover={{ scale: 1.01 }}
                 >
-                  <div className="font-medium text-sm md:text-base" style={{ color: '#0A211F' }}>OARC Digital</div>
-                  {[true, true, true, true, true].map((checked, i) => (
-                    <div key={i} className="flex justify-center">
-                      <Check className="w-5 h-5 md:w-6 md:h-6" style={{ color: '#0A211F' }} />
+                  <div className={c.name}>OARC Digital</div>
+                  {versusColumns.map((header) => (
+                    <div key={header} className={c.cell} data-label={header}>
+                      <Check />
                     </div>
                   ))}
                 </m.div>
@@ -1542,17 +1541,12 @@ export default function PageContent() {
                 ].map((row, rowIndex) => (
                   <div 
                     key={rowIndex}
-                    className="grid grid-cols-[1.7fr_repeat(5,minmax(0,1fr))] gap-1 md:gap-2 items-center py-4 px-4 border-b"
-                    style={{ borderColor: 'rgba(255,255,255,0.1)' }}
+                    className={c.rowOther}
                   >
-                    <div className="text-sm md:text-base" style={{ color: 'rgba(255,255,255,0.8)' }}>{row.name}</div>
+                    <div className={c.name}>{row.name}</div>
                     {row.checks.map((checked, i) => (
-                      <div key={i} className="flex justify-center">
-                        {checked ? (
-                          <Check className="w-5 h-5 md:w-6 md:h-6" style={{ color: 'rgba(255,255,255,0.6)' }} />
-                        ) : (
-                          <X className="w-5 h-5 md:w-6 md:h-6" style={{ color: 'rgba(255,255,255,0.3)' }} />
-                        )}
+                      <div key={i} className={checked ? c.cell : `${c.cell} ${c.no}`} data-label={versusColumns[i]}>
+                        {checked ? <Check /> : <X />}
                       </div>
                     ))}
                   </div>
@@ -1567,30 +1561,30 @@ export default function PageContent() {
         <section className="py-16 md:py-20" style={{ backgroundColor: '#F7F9F2' }}>
           <div className="container mx-auto px-6 lg:px-12">
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
             >
               <h2 className={`${s.h2} mb-4`}>Same deliverables. 10X more value.</h2>
-              <p style={{ color: '#4A5568' }} className="text-lg">
+              <p className="text-lg">
                 Every service comes with AI enhancement at no extra cost.
               </p>
             </m.div>
 
             <m.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="max-w-4xl mx-auto"
             >
               <div className="rounded-2xl overflow-hidden bg-white " style={{ border: '1px solid #E2E8F0' }}>
                 {/* Table Header */}
-                <div className="grid grid-cols-2">
-                  <div className="p-5 font-medium text-center text-sm md:text-base" style={{ backgroundColor: '#F1F5F9', color: '#64748B', borderRight: '1px solid #E2E8F0' }}>
+                <div className={`${c.value} ${c.valueHead}`}>
+                  <div>
                     Traditional Agency
                   </div>
-                  <div className="p-5 font-medium text-center text-sm md:text-base" style={{ background: '#C0E2FF', color: '#0A211F' }}>
+                  <div>
                     OARC Digital
                   </div>
                 </div>
@@ -1598,17 +1592,16 @@ export default function PageContent() {
                 {comparisonData.map((row, index) => (
                   <m.div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ x: -10 }}
+                    whileInView={{ x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.05 }}
-                    className="grid grid-cols-2"
-                    style={{ borderTop: '1px solid #E2E8F0' }}
+                    className={c.value}
                   >
-                    <div className="p-4 md:p-5 text-sm" style={{ color: '#64748B', borderRight: '1px solid #E2E8F0' }}>
+                    <div>
                       {row.traditional}
                     </div>
-                    <div className="p-4 md:p-5 text-sm font-medium flex items-center" style={{ color: '#0A211F', backgroundColor: '#FFFFFF' }}>
+                    <div>
                       <Check className="w-4 h-4 mr-3 flex-shrink-0" style={{ color: '#0A211F' }} />
                       {row.oarc}
                     </div>
@@ -1625,8 +1618,8 @@ export default function PageContent() {
 
             {/* Part 3: Value Cards with Stats */}
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
             >
@@ -1637,8 +1630,8 @@ export default function PageContent() {
               {valuePillars.map((pillar, index) => (
                 <m.div
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 30 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ y: -5, scale: 1.02 }}
@@ -1650,7 +1643,7 @@ export default function PageContent() {
                     <p className="mb-5 text-base leading-relaxed">{pillar.headline}. {pillar.description}</p>
                     <div className="border-t border-black/15 pt-4">
                       <span className="block text-4xl tracking-tight">{pillar.stat}</span>
-                      <span className="text-sm">{pillar.statLabel}</span>
+                      <span className="text-base">{pillar.statLabel}</span>
                     </div>
                   </div>
                 </m.div>
@@ -1717,7 +1710,7 @@ export default function PageContent() {
             <p className="text-base md:text-lg leading-relaxed" data-speakable>
               OARC Digital is a Birkirkara creative agency for Malta owners who need brand, social, and video that sell—and the same team can connect that creative to AI agents, Voice AI Worker, and automation so demand gets answered.
             </p>
-            <p className="mt-6 text-sm " data-testid="creative-money-links">
+            <p className="mt-6 text-base " data-testid="creative-money-links">
               Explore:{" "}
               <Link href="/" className="underline-offset-2 hover:underline">Home</Link>
               {" · "}
@@ -1737,7 +1730,7 @@ export default function PageContent() {
               {" · "}
               <Link href="/malta" className="underline-offset-2 hover:underline">Malta hubs</Link>
             </p>
-            <p className="mt-3 text-sm " data-testid="creative-malta-location-links">
+            <p className="mt-3 text-base " data-testid="creative-malta-location-links">
               Malta markets:{" "}
               <Link href="/malta/valletta" className="underline-offset-2 hover:underline">Valletta</Link>
               {" · "}
@@ -1814,13 +1807,13 @@ export default function PageContent() {
         <section className="py-24 md:py-32" style={{ backgroundColor: '#0A211F' }}>
           <div className="container mx-auto px-6 text-center">
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
             >
               {/* Bold Headline - GET IN TOUCH Style */}
               <h2 
-                className="font-normal mb-12"
+                className="font-medium mb-12"
                 style={{ 
                   fontSize: 'clamp(2.5rem, 8vw, 5rem)',
                   lineHeight: '1',
@@ -1837,7 +1830,7 @@ export default function PageContent() {
               
               {/* Subtitle Lines */}
               <div className="space-y-3 mb-12 max-w-lg mx-auto">
-                <p style={{ color: 'rgba(255,255,255,0.6)' }} className="text-base md:text-lg">
+                <p className={c.endText}>
                   Get a customised package recommendation and see exactly how we can help your brand grow.
                 </p>
               </div>
@@ -1855,14 +1848,14 @@ export default function PageContent() {
               </Link>
               
               {/* Free Audit Line */}
-              <p style={{ color: 'rgba(255,255,255,0.5)' }} className="text-sm mb-6">
+              <p className={`${c.endNote} mb-6`}>
                 Includes a <span style={{ color: '#C0E2FF' }} className="font-semibold">free Creative Audit</span> for Malta-based brands.
               </p>
               
               {/* Limited Notice */}
-              <div className="inline-flex items-center gap-2 text-sm px-5 py-3 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.5)' }}>
+              <div className={c.endNotice}>
                 <Clock className="w-4 h-4" />
-                <span><strong style={{ color: 'rgba(255,255,255,0.8)' }}>January onboarding is limited.</strong> Small number of new clients accepted monthly.</span>
+                <span><strong>January onboarding is limited.</strong> Small number of new clients accepted monthly.</span>
               </div>
             </m.div>
           </div>

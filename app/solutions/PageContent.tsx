@@ -4,7 +4,6 @@ import { useState, useRef } from 'react';
 import Link from "next/link";
 import { m, useInView, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { GlassCard } from '@/components/ui/glass-card';
 import { AnimatedGridBackground } from '@/components/ui/animated-grid-background';
 import FAQSection, { FAQItem } from '@/components/FAQSection';
 import Footer from '@/components/Footer';
@@ -20,6 +19,7 @@ import {
   Layers, GitBranch, Shield, Rocket, Target, Sparkles,
   Building2, CreditCard, Package, Phone
 } from 'lucide-react';
+import s from '../automation/pillar.module.css';
 import { SiWhatsapp, SiReact, SiNodedotjs, SiPython, SiPostgresql, SiDocker, SiAmazon } from 'react-icons/si';
 
 const fadeInUp = {
@@ -246,12 +246,12 @@ export default function PageContent() {
         })}</script>
 </>
 
-      <MinimalNav theme="dark" />
+      <MinimalNav theme="dark" showMobileTrigger />
 
-      <main className="bg-black min-h-screen overflow-x-hidden">
+      <main className={`${s.page} ${s.sand}`}>
         
         {/* ========== HERO SECTION - Premium Dark with Grid ========== */}
-        <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <section ref={heroRef} className={s.hero}>
           <AnimatedGridBackground 
             intensity="medium" 
             showScanLine={true} 
@@ -259,49 +259,37 @@ export default function PageContent() {
             showConcentricRings={true}
             showDiagonalGrid={false}
           />
-          
-          {/* Gradient Orbs */}
-          <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-[#c4ff4d]/5 blur-[150px]" />
-          <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-[120px]" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 py-24">
+          <div className={s.heroIn}>
             <m.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8 }}
-              className="text-center mb-16"
+              
             >
               {/* Eyebrow */}
               <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8"
+                className={s.pill}
               >
-                <Sparkles className="w-4 h-4 text-[#c4ff4d]" />
-                <span className="text-sm text-white/70">Automation + Software Development</span>
+                <Sparkles />
+                <span>Automation + Software Development</span>
               </m.div>
 
               <h1 
-                className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-6"
-                style={{ fontFamily: 'var(--font-swarsh)' }}
+                className={s.h1}
                 data-testid="text-hero-headline"
               >
                 Business solutions Malta —<br />
-                <span className="text-[#c4ff4d]">creative, AI staff,</span><br />
+                <span className={s.hi}>creative, AI staff,</span><br />
                 and systems that run.
               </h1>
               
               <p 
-                className="text-lg md:text-xl text-white/60 max-w-3xl mx-auto mb-10 leading-relaxed"
-                style={{ fontFamily: 'var(--font-halfre)' }}
+                className={s.lede}
               >
                 We automate your operations AND build custom software to solve your unique challenges.
                 Stop juggling vendors — get one partner for your entire digital strategy.
               </p>
 
               {/* Dual CTA */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className={s.ctas}>
                 <a
                   href={`https://wa.me/${NAP.whatsappNumber}?text=Hi%20OARC%2C%20I%27d%20like%20to%20explore%20solutions%20for%20my%20business`}
                   target="_blank"
@@ -309,7 +297,7 @@ export default function PageContent() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#c4ff4d] text-black hover:bg-[#c4ff4d]/90 rounded-full px-8 py-6 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn}
                     data-testid="button-hero-whatsapp"
                   >
                     <SiWhatsapp className="w-5 h-5" />
@@ -320,7 +308,7 @@ export default function PageContent() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white/20 text-white hover:bg-white/5 rounded-full px-8 py-6 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn2}
                     data-testid="button-hero-call"
                   >
                     <Phone className="w-5 h-5" />
@@ -331,30 +319,24 @@ export default function PageContent() {
             </m.div>
 
             {/* Two Pillars Visual */}
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className={s.pillars}>
               {solutionPillars.map((pillar, index) => (
                 <m.div
                   key={pillar.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.4 + index * 0.15 }}
                 >
-                  <GlassCard
-                    className="p-8 cursor-pointer h-full"
-                    glowOnHover={true}
-                    liftOnHover={true}
+                  <div
+                    className={s.pillar}
                     onClick={() => setActivePillar(activePillar === pillar.id ? null : pillar.id)}
                   >
                     <div 
-                      className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
-                      style={{ backgroundColor: `${pillar.color}15` }}
+                      className={s.tile}
                     >
-                      <pillar.icon className="w-8 h-8" style={{ color: pillar.color }} />
+                      <pillar.icon />
                     </div>
                     
-                    <h3 className="text-2xl font-bold text-white mb-1">{pillar.title}</h3>
-                    <p className="text-sm mb-4" style={{ color: pillar.color }}>{pillar.subtitle}</p>
-                    <p className="text-white/60 text-sm leading-relaxed mb-6">{pillar.description}</p>
+                    <h3>{pillar.title}</h3>
+                    <p className={s.sub}>{pillar.subtitle}</p>
+                    <p>{pillar.description}</p>
                     
                     <AnimatePresence>
                       {activePillar === pillar.id && (
@@ -362,18 +344,17 @@ export default function PageContent() {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="border-t border-white/10 pt-4 mt-4"
+                          className={s.more}
                         >
-                          <ul className="space-y-2">
+                          <ul>
                             {pillar.features.map((feature, i) => (
                               <m.li 
                                 key={i}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: i * 0.05 }}
-                                className="flex items-center gap-2 text-sm text-white/70"
                               >
-                                <Check className="w-4 h-4 flex-shrink-0" style={{ color: pillar.color }} />
+                                <Check />
                                 {feature}
                               </m.li>
                             ))}
@@ -382,14 +363,14 @@ export default function PageContent() {
                       )}
                     </AnimatePresence>
 
-                    <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+                    <div className={s.metric}>
                       <div>
-                        <span className="text-3xl font-bold" style={{ color: pillar.color }}>{pillar.metrics.value}</span>
-                        <span className="text-white/50 text-sm ml-2">{pillar.metrics.label}</span>
+                        <span className={s.big}>{pillar.metrics.value}</span>
+                        <span>{pillar.metrics.label}</span>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-white/40" />
+                      <ChevronRight className={`${s.chev} ${activePillar === pillar.id ? s.open : ''}`} />
                     </div>
-                  </GlassCard>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -397,61 +378,50 @@ export default function PageContent() {
         </section>
 
         {/* ========== TECH STACK MARQUEE ========== */}
-        <section className="py-8 border-y border-white/5 bg-black/50 backdrop-blur-sm overflow-hidden">
+        <section className={s.strip}>
           <div className="flex animate-marquee">
             {[...techStack, ...techStack, ...techStack].map((tech, i) => (
-              <div key={i} className="flex items-center gap-3 px-8 py-2">
-                <tech.icon className="w-6 h-6" style={{ color: tech.color }} />
-                <span className="text-white/40 font-medium whitespace-nowrap">{tech.name}</span>
+              <div key={i} className={s.tech}>
+                <tech.icon />
+                <span>{tech.name}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* ========== AUTOMATION SERVICES GRID ========== */}
-        <section className="py-24 px-6 relative">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#c4ff4d]/5 rounded-full blur-[150px]" />
-          </div>
-          
-          <div className="max-w-6xl mx-auto relative z-10">
+        <section className={s.sec}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <div className="inline-flex items-center gap-2 bg-[#c4ff4d]/10 border border-[#c4ff4d]/20 rounded-full px-4 py-2 mb-6">
-                <Workflow className="w-4 h-4 text-[#c4ff4d]" />
-                <span className="text-sm text-[#c4ff4d]">Automation Services</span>
+              <div className={s.pill}>
+                <Workflow />
+                <span>Automation Services</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Automate Your Operations
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 Your tools working together. Manual tasks eliminated. More time for what matters.
               </p>
-              <p className="mt-4 text-white/50 text-lg max-w-2xl mx-auto">
-                Automation and custom software are built by the AI and tech team at our <Link href="/" className="font-medium text-white underline underline-offset-4 hover:text-orange-400" data-testid="link-home-context">digital and AI agency in Malta</Link>.
+              <p className={s.p}>
+                Automation and custom software are built by the AI and tech team at our <Link href="/" data-testid="link-home-context">digital and AI agency in Malta</Link>.
               </p>
             </m.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className={s.grid4}>
               {automationServices.map((service, i) => (
                 <m.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
                 >
-                  <GlassCard className="p-6 h-full" variant="default">
-                    <div className="w-12 h-12 rounded-xl bg-[#c4ff4d]/10 flex items-center justify-center mb-4">
-                      <service.icon className="w-6 h-6 text-[#c4ff4d]" />
+                  <div className={s.card}>
+                    <div className={s.tile}>
+                      <service.icon />
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{service.title}</h3>
-                    <p className="text-white/50 text-sm leading-relaxed">{service.description}</p>
-                  </GlassCard>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -459,46 +429,35 @@ export default function PageContent() {
         </section>
 
         {/* ========== SOFTWARE SERVICES GRID ========== */}
-        <section className="py-24 px-6 relative border-t border-white/5">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[150px]" />
-          </div>
-          
-          <div className="max-w-6xl mx-auto relative z-10">
+        <section className={`${s.sec} ${s.tint}`}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <div className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-2 mb-6">
-                <Code className="w-4 h-4 text-purple-400" />
-                <span className="text-sm text-purple-400">Software Development</span>
+              <div className={s.pill}>
+                <Code />
+                <span>Software Development</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Custom Software That Scales
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 Purpose-built applications for your unique challenges. From idea to production.
               </p>
             </m.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className={s.grid4}>
               {softwareServices.map((service, i) => (
                 <m.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
                 >
-                  <GlassCard className="p-6 h-full" variant="default">
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
-                      <service.icon className="w-6 h-6 text-purple-400" />
+                  <div className={s.card}>
+                    <div className={s.tile}>
+                      <service.icon />
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{service.title}</h3>
-                    <p className="text-white/50 text-sm leading-relaxed">{service.description}</p>
-                  </GlassCard>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
                 </m.div>
               ))}
             </div>
@@ -506,7 +465,7 @@ export default function PageContent() {
         </section>
 
         {/* ========== INTERACTIVE PROCESS TIMELINE ========== */}
-        <section className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+        <section className={`${s.sec} ${s.dark}`}>
           <AnimatedGridBackground 
             intensity="subtle" 
             showScanLine={false} 
@@ -515,52 +474,39 @@ export default function PageContent() {
             showDiagonalGrid={false}
           />
           
-          <div className="max-w-6xl mx-auto relative z-10">
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className={s.head}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Our Process
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+              <p className={s.p}>
                 From discovery to deployment - transparent, iterative, collaborative.
               </p>
             </m.div>
 
             {/* Desktop Timeline */}
             <div className="hidden lg:block">
-              <div className="flex gap-4">
+              <div className={s.steps}>
                 {processPhases.map((phase, i) => (
                   <m.div
                     key={i}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
                     className="flex-1"
                   >
-                    <GlassCard 
-                      className="p-6 h-full cursor-pointer"
-                      glowOnHover={true}
+                    <div
+                      className={`${s.step} ${activePhase === i ? s.on : ''}`}
                       onClick={() => setActivePhase(i)}
-                      style={{
-                        borderColor: activePhase === i ? phase.color : undefined,
-                        borderWidth: activePhase === i ? '2px' : '1px'
-                      }}
                     >
                       <div 
-                        className="text-4xl font-bold mb-4"
-                        style={{ color: phase.color }}
+                        className={s.num}
                       >
                         {phase.phase}
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-1">{phase.title}</h3>
-                      <p className="text-sm text-white/40 mb-4">{phase.duration}</p>
-                      <p className="text-white/60 text-sm leading-relaxed">{phase.description}</p>
-                    </GlassCard>
+                      <h3>{phase.title}</h3>
+                      <p className={s.when}>{phase.duration}</p>
+                      <p className={s.what}>{phase.description}</p>
+                    </div>
                   </m.div>
                 ))}
               </div>
@@ -568,187 +514,185 @@ export default function PageContent() {
 
             {/* Mobile Carousel */}
             <div className="lg:hidden">
-              <GlassCard className="p-8">
+              <div className={`${s.step} ${s.on}`}>
                 <div 
-                  className="text-5xl font-bold mb-4"
-                  style={{ color: processPhases[activePhase].color }}
+                  className={s.num}
                 >
                   {processPhases[activePhase].phase}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">{processPhases[activePhase].title}</h3>
-                <p className="text-white/40 mb-4">{processPhases[activePhase].duration}</p>
-                <p className="text-white/70 leading-relaxed mb-6">{processPhases[activePhase].description}</p>
+                <h3>{processPhases[activePhase].title}</h3>
+                <p className={s.when}>{processPhases[activePhase].duration}</p>
+                <p className={s.what}>{processPhases[activePhase].description}</p>
                 
-                <div className="flex gap-2">
+                <div className={s.dots}>
                   {processPhases.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setActivePhase(i)}
-                      className="w-3 h-3 rounded-full transition-colors"
-                      style={{
-                        backgroundColor: activePhase === i ? processPhases[i].color : 'rgba(255,255,255,0.2)'
-                      }}
+                      className={activePhase === i ? s.dotOn : ''}
                     />
                   ))}
                 </div>
-              </GlassCard>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ========== COMBINED VALUE PROP ========== */}
-        <section className="py-24 px-6 border-t border-white/5">
-          <div className="max-w-4xl mx-auto">
+        <section className={s.sec}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
-              <GlassCard className="p-8 md:p-12 relative overflow-hidden" variant="strong">
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#c4ff4d]/10 via-transparent to-purple-600/10" />
+              <div className={`${s.both} ${s.rise}`}>
                 
-                <div className="relative z-10 text-center">
-                  <div className="flex items-center justify-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#c4ff4d]/10 flex items-center justify-center">
-                      <Workflow className="w-6 h-6 text-[#c4ff4d]" />
+                <div>
+                  <div className={s.pair}>
+                    <div className={s.tile}>
+                      <Workflow />
                     </div>
-                    <span className="text-white/40 text-2xl">+</span>
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-                      <Code className="w-6 h-6 text-purple-400" />
+                    <span>+</span>
+                    <div className={s.tile}>
+                      <Code />
                     </div>
                   </div>
                   
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
+                  <h3>
                     Why Choose Both?
                   </h3>
-                  <p className="text-white/60 text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-                    Most businesses need automation <span className="text-[#c4ff4d]">AND</span> custom software.
+                  <p>
+                    Most businesses need automation <span className={s.mark}>AND</span> custom software.
                     Having one team handle both means faster delivery, fewer handoff gaps,
                     and a partner who understands your entire digital ecosystem.
                   </p>
                   
-                  <div className="grid sm:grid-cols-3 gap-6 text-center">
+                  <div className={s.nums}>
                     <div>
-                      <div className="text-3xl font-bold text-[#c4ff4d] mb-1">1</div>
-                      <p className="text-white/50 text-sm">Team, Complete Stack</p>
+                      <div>1</div>
+                      <p>Team, Complete Stack</p>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold text-purple-400 mb-1">50%</div>
-                      <p className="text-white/50 text-sm">Faster Integration</p>
+                      <div>50%</div>
+                      <p>Faster Integration</p>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold text-white mb-1">∞</div>
-                      <p className="text-white/50 text-sm">Scalability</p>
+                      <div>∞</div>
+                      <p>Scalability</p>
                     </div>
                   </div>
                 </div>
-              </GlassCard>
-            </m.div>
-          </div>
-        </section>
-
-        {/* ========== REVENUE LEAKAGE PROSE — Where Revenue Disappears ========== */}
-        <section className="py-24 px-6 border-t border-white/5 bg-black" data-testid="section-solutions-prose">
-          <div className="max-w-3xl mx-auto">
-            <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-8" data-speakable>
-                Where Revenue Disappears in a Malta Business
-              </h2>
-
-              <div className="space-y-6 text-white/65 leading-relaxed text-base sm:text-lg">
-                <p>
-                  Most Malta businesses do not have a growth problem. They have a compounding
-                  inefficiency problem that looks like a growth problem from the inside. The
-                  symptoms are familiar: the sales pipeline is inconsistent, the team is stretched,
-                  and nobody can give you a clear number on which activity is actually generating
-                  revenue versus which is generating busy-ness.
-                </p>
-
-                <p>
-                  The pattern shows up across every sector. A hospitality operator cannot tell you
-                  which booking channel is profitable at the table-type level, so marketing spend
-                  goes to the channel that looks busiest rather than the one that fills the most
-                  covers. A Malta-based financial advisory firm has qualified prospects sitting in
-                  the pipeline for three months because nobody has a structured follow-up process
-                  — the advisor meant to send that email but the week ran away. A professional
-                  services practice spends two weeks on new client onboarding because it runs
-                  entirely through email threads where critical information gets buried and tasks
-                  fall through the gaps.
-                </p>
-
-                <p>
-                  The problem in each case is not effort. Everyone is working. The problem is
-                  that the business is running on disconnected systems — a CRM that nobody
-                  updates consistently, a booking platform that does not talk to the marketing
-                  stack, an inbox that doubles as a project management tool. The gaps between
-                  those systems are where revenue disappears. A lead that arrives at 11pm does
-                  not get a response until 9am the next morning, by which point they have already
-                  contacted two competitors. An invoice sent with no automated follow-up sits
-                  unpaid for 45 days. A customer asks a question on WhatsApp, gets no response,
-                  and leaves a review explaining why they chose someone else.
-                </p>
-
-                <p>
-                  The OARC solutions stack is designed around the specific topology of that gap.
-                  The AI workforce layer — AI SDR agent, AI support specialist, AI admin agent
-                  — closes the response-time and coverage gaps that the human team cannot fill
-                  because the human team is already at capacity. The automation layer — revenue
-                  automation, marketing automation suite, funnel automation — wires the disconnected
-                  systems together so handoffs happen automatically rather than depending on someone
-                  remembering to update a field. The intelligence layer — AI data analyst reporting
-                  daily in plain English — gives the owner or commercial director a reliable picture
-                  of what is actually working and what is not.
-                </p>
-
-                <p>
-                  This is not a technology transformation project. It is a revenue operations
-                  project. The question we ask at the start of every engagement is not what
-                  technology do you want, but where is your revenue leaking? The answer to that
-                  question shapes the deployment roadmap, the order in which we build, and the
-                  metrics we measure against in the first 90 days.
-                </p>
-
-                <p>
-                  For an iGaming operator, the answer is typically: player acquisition costs are
-                  rising because acquisition and CRM are managed by separate teams with separate
-                  tools and no shared attribution model. For a Malta restaurant group, it is
-                  missed cover capacity during shoulder hours because reservation follow-up
-                  is manual. For a law firm, it is partner time spent on client onboarding
-                  tasks that a well-designed automation could handle in minutes rather than hours.
-                </p>
-
-                <p>
-                  The deployment always starts with the highest-revenue-impact gap — whatever is
-                  leaking the most, gets fixed first. That is why most OARC clients see measurable
-                  improvement within 30 days of going live, and why the improvements compound
-                  as the engagement matures: each layer we add closes a new gap and connects
-                  to the layers already running.
-                </p>
               </div>
             </m.div>
           </div>
         </section>
 
-        <ApprovedQuotes quotes={solutionsQuotes} tone="dark" />
+        {/* ========== REVENUE LEAKAGE PROSE — Where Revenue Disappears ========== */}
+        <section className={s.sec} data-testid="section-solutions-prose">
+          <div className={s.in}>
+            <m.div className={s.prose}>
+              <h2 className={s.h2} data-speakable>
+                Where Revenue Disappears in a Malta Business
+              </h2>
+
+              <div className={s.text}>
+                <div>
+                  <p className={s.point}>Most Malta businesses do not have a growth problem.</p>
+                  <p>
+                    They have a compounding inefficiency problem that looks like a growth problem from the inside.
+                  </p>
+                  <p>
+                    The symptoms are familiar: the sales pipeline is inconsistent, the team is stretched, and nobody can give you a clear number on which activity is actually generating revenue versus which is generating busy-ness.
+                  </p>
+                </div>
+
+                <div>
+                  <p className={s.point}>The pattern shows up across every sector.</p>
+                  <p>
+                    A hospitality operator cannot tell you which booking channel is profitable at the table-type level, so marketing spend goes to the channel that looks busiest rather than the one that fills the most covers.
+                  </p>
+                  <p>
+                    A Malta-based financial advisory firm has qualified prospects sitting in the pipeline for three months because nobody has a structured follow-up process — the advisor meant to send that email but the week ran away.
+                  </p>
+                  <p>
+                    A professional services practice spends two weeks on new client onboarding because it runs entirely through email threads where critical information gets buried and tasks fall through the gaps.
+                  </p>
+                </div>
+
+                <div>
+                  <p className={s.point}>The problem in each case is not effort.</p>
+                  <p>
+                    Everyone is working. The problem is that the business is running on disconnected systems — a CRM that nobody updates consistently, a booking platform that does not talk to the marketing stack, an inbox that doubles as a project management tool.
+                  </p>
+                  <p>
+                    The gaps between those systems are where revenue disappears.
+                  </p>
+                  <p>
+                    A lead that arrives at 11pm does not get a response until 9am the next morning, by which point they have already contacted two competitors.
+                  </p>
+                  <p>
+                    An invoice sent with no automated follow-up sits unpaid for 45 days.
+                  </p>
+                  <p>
+                    A customer asks a question on WhatsApp, gets no response, and leaves a review explaining why they chose someone else.
+                  </p>
+                </div>
+
+                <div>
+                  <p className={s.point}>The OARC solutions stack is designed around the specific topology of that gap.</p>
+                  <p>
+                    The AI workforce layer — AI SDR agent, AI support specialist, AI admin agent — closes the response-time and coverage gaps that the human team cannot fill because the human team is already at capacity.
+                  </p>
+                  <p>
+                    The automation layer — revenue automation, marketing automation suite, funnel automation — wires the disconnected systems together so handoffs happen automatically rather than depending on someone remembering to update a field.
+                  </p>
+                  <p>
+                    The intelligence layer — AI data analyst reporting daily in plain English — gives the owner or commercial director a reliable picture of what is actually working and what is not.
+                  </p>
+                </div>
+
+                <div>
+                  <p className={s.point}>This is not a technology transformation project.</p>
+                  <p>
+                    It is a revenue operations project.
+                  </p>
+                  <p>
+                    The question we ask at the start of every engagement is not what technology do you want, but where is your revenue leaking? The answer to that question shapes the deployment roadmap, the order in which we build, and the metrics we measure against in the first 90 days.
+                  </p>
+                  <p>
+                    <strong>For an iGaming operator,</strong> the answer is typically: player acquisition costs are rising because acquisition and CRM are managed by separate teams with separate tools and no shared attribution model.
+                  </p>
+                  <p>
+                    <strong>For a Malta restaurant group,</strong> it is missed cover capacity during shoulder hours because reservation follow-up is manual.
+                  </p>
+                  <p>
+                    <strong>For a law firm,</strong> it is partner time spent on client onboarding tasks that a well-designed automation could handle in minutes rather than hours.
+                  </p>
+                </div>
+
+                <div>
+                  <p className={s.point}>The deployment always starts with the highest-revenue-impact gap — whatever is leaking the most, gets fixed first.</p>
+                  <p>
+                    That is why most OARC clients see measurable improvement within 30 days of going live, and why the improvements compound as the engagement matures: each layer we add closes a new gap and connects to the layers already running.
+                  </p>
+                </div>
+              </div>
+            </m.div>
+          </div>
+        </section>
+
+        <div className={s.quotes}>
+          <ApprovedQuotes quotes={solutionsQuotes} />
+        </div>
 
         {/* ========== 90 / 180 / 360 DAY REVENUE ROADMAP ========== */}
-        <section className="py-24 px-6 border-t border-white/5 bg-zinc-950" data-testid="section-solutions-roadmap">
-          <div className="max-w-6xl mx-auto">
+        <section className={`${s.sec} ${s.dark}`} data-testid="section-solutions-roadmap">
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-14"
+              className={`${s.head} ${s.plain}`}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4" data-speakable>
+              <h2 className={s.h2} data-speakable>
                 What Results Look Like at 90, 180, and 360 Days
               </h2>
-              <p className="text-white/60 text-lg max-w-3xl" data-speakable>
+              <p className={s.p} data-speakable>
                 Most Malta businesses arrive with the same problem: manual tasks consuming the team, leads
                 falling through gaps in the follow-up process, and no clear view of which activities are
                 generating revenue. The OARC solutions stack addresses each layer in sequence — so results
@@ -756,7 +700,7 @@ export default function PageContent() {
               </p>
             </m.div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className={s.road}>
               {[
                 {
                   period: "Day 1–90",
@@ -794,32 +738,28 @@ export default function PageContent() {
               ].map((phase, idx) => (
                 <m.div
                   key={phase.period}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
                 >
-                  <div className="h-full p-8 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col gap-5">
+                  <div className={s.phase}>
                     <div>
-                      <div className="text-6xl font-black text-white/[0.06] leading-none mb-2 select-none" aria-hidden="true">
+                      <div className={s.num} aria-hidden="true">
                         {phase.period_no}
                       </div>
-                      <span className="text-xs font-semibold text-[#c4ff4d]/70 uppercase tracking-widest block mb-1">
+                      <span className={s.period}>
                         {phase.period}
                       </span>
-                      <h3 className="text-white font-bold text-xl">{phase.headline}</h3>
+                      <h3>{phase.headline}</h3>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-white/40 uppercase tracking-widest mb-2">{phase.problem}</p>
-                      <p className="text-white/60 text-sm leading-relaxed">{phase.problemDesc}</p>
+                      <p className={s.lab}>{phase.problem}</p>
+                      <p>{phase.problemDesc}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-white/40 uppercase tracking-widest mb-2">{phase.solution}</p>
-                      <p className="text-white/60 text-sm leading-relaxed">{phase.solutionDesc}</p>
+                      <p className={s.lab}>{phase.solution}</p>
+                      <p>{phase.solutionDesc}</p>
                     </div>
-                    <div className="mt-auto pt-4 border-t border-white/[0.08]">
-                      <p className="text-xs font-semibold text-[#c4ff4d]/70 uppercase tracking-widest mb-2">{phase.outcome}</p>
-                      <p className="text-white/70 text-sm leading-relaxed">{phase.outcomeDesc}</p>
+                    <div className={s.out}>
+                      <p className={s.lab}>{phase.outcome}</p>
+                      <p>{phase.outcomeDesc}</p>
                     </div>
                   </div>
                 </m.div>
@@ -829,18 +769,15 @@ export default function PageContent() {
         </section>
 
         {/* ========== EXPLORE THE STACK — 10 SPOKES + IMAGE GRID ========== */}
-        <section className="py-24 px-6 border-t border-white/5 bg-black" data-testid="section-solutions-spokes">
-          <div className="max-w-6xl mx-auto">
+        <section className={`${s.sec} ${s.tint}`} data-testid="section-solutions-spokes">
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
+              className={`${s.head} ${s.plain}`}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              <h2 className={s.h2}>
                 Explore the Revenue & Automation Stack
               </h2>
-              <p className="text-white/60 text-lg max-w-3xl mx-auto">
+              <p className={s.p}>
                 Ten focused services make up the OARC revenue stack for Malta SMBs and EU operators.
                 Each one ships standalone, and they compound when run together — your AI workforce, your
                 marketing engine, and your funnel, on one balance sheet.
@@ -848,8 +785,8 @@ export default function PageContent() {
             </m.div>
 
             {/* Image grid — hero + 4 supporting from the registry */}
-            <div className="grid grid-cols-12 gap-3 mb-12" data-testid="grid-solutions-images">
-              <picture className="col-span-12 md:col-span-8 rounded-2xl overflow-hidden border border-white/5 block">
+            <div className={s.mosaic} data-testid="grid-solutions-images">
+              <picture>
                 <source srcSet="/images/registry/ai-product-solutions-malta-revenue-stack.avif" type="image/avif" />
                 <source srcSet="/images/registry/ai-product-solutions-malta-revenue-stack.webp" type="image/webp" />
                 <img
@@ -857,10 +794,9 @@ export default function PageContent() {
                   alt="OARC Digital Malta revenue stack — AI product solutions across sales, support and ops"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
                 />
               </picture>
-              <picture className="col-span-6 md:col-span-4 rounded-2xl overflow-hidden border border-white/5 block">
+              <picture>
                 <source srcSet="/images/registry/workflow-automations-malta-revenue-operations.avif" type="image/avif" />
                 <source srcSet="/images/registry/workflow-automations-malta-revenue-operations.webp" type="image/webp" />
                 <img
@@ -868,10 +804,9 @@ export default function PageContent() {
                   alt="Workflow automation map — revenue operations for Malta SMBs"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
                 />
               </picture>
-              <picture className="col-span-6 md:col-span-4 rounded-2xl overflow-hidden border border-white/5 block">
+              <picture>
                 <source srcSet="/images/registry/operations-360-from-chaos-to-control-malta.avif" type="image/avif" />
                 <source srcSet="/images/registry/operations-360-from-chaos-to-control-malta.webp" type="image/webp" />
                 <img
@@ -879,10 +814,9 @@ export default function PageContent() {
                   alt="Operations 360 — from chaos to control framework for Malta operators"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
                 />
               </picture>
-              <picture className="col-span-6 md:col-span-4 rounded-2xl overflow-hidden border border-white/5 block">
+              <picture>
                 <source srcSet="/images/registry/operations-360-time-money-savings-framework.avif" type="image/avif" />
                 <source srcSet="/images/registry/operations-360-time-money-savings-framework.webp" type="image/webp" />
                 <img
@@ -890,10 +824,9 @@ export default function PageContent() {
                   alt="Hours and Euros recovered every month across business functions"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
                 />
               </picture>
-              <picture className="col-span-12 md:col-span-4 rounded-2xl overflow-hidden border border-white/5 block">
+              <picture>
                 <source srcSet="/images/registry/ai-agent-multichannel-orchestration.avif" type="image/avif" />
                 <source srcSet="/images/registry/ai-agent-multichannel-orchestration.webp" type="image/webp" />
                 <img
@@ -901,13 +834,12 @@ export default function PageContent() {
                   alt="AI agent orchestrating WhatsApp, email and web chat from one inbox"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover aspect-[16/10]"
                 />
               </picture>
             </div>
 
             {/* 10 spoke cards */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="grid-solutions-spokes">
+            <div className={s.spokes} data-testid="grid-solutions-spokes">
               {[
                 { slug: "hire-ai-employees", title: "Hire AI Employees", desc: "Bring on a full AI workforce — sales, support, ops and admin — billed per role, not per hour." },
                 { slug: "ai-consulting", title: "AI Consulting", desc: "Roadmap your AI rollout: opportunity audit, build-vs-buy calls, and a 90-day deployment plan." },
@@ -926,13 +858,13 @@ export default function PageContent() {
                   data-testid={`link-solutions-spoke-${spoke.slug}`}
                   className="block"
                 >
-                  <GlassCard className="p-6 h-full hover-elevate active-elevate-2">
-                    <h3 className="text-white font-semibold mb-2 flex items-center justify-between gap-2">
+                  <div className={s.spoke}>
+                    <h3>
                       <span>{spoke.title}</span>
-                      <ArrowRight className="w-4 h-4 text-[#c4ff4d] flex-shrink-0" />
+                      <ArrowRight />
                     </h3>
-                    <p className="text-white/60 text-sm leading-relaxed">{spoke.desc}</p>
-                  </GlassCard>
+                    <p>{spoke.desc}</p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -991,16 +923,16 @@ export default function PageContent() {
         </section>
 
 
-        <section className="py-16 px-6 border-t border-white/5 bg-zinc-950" data-testid="section-solutions-agent-economy">
-          <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <section className={s.slim} data-testid="section-solutions-agent-economy">
+          <div className={s.panel}>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4ff4d] mb-2">Agent economy</p>
-              <h2 className="text-2xl font-bold text-white mb-2">Browse marketing agents that work for you</h2>
-              <p className="text-white/55 text-sm max-w-xl">SEO/AEO, creative, outreach, GBP, voice — public marketplace energy on the same OARC rail as solutions and AI staff.</p>
+              <p className={s.kick}>Agent economy</p>
+              <h2>Browse marketing agents that work for you</h2>
+              <p>SEO/AEO, creative, outreach, GBP, voice — public marketplace energy on the same OARC rail as solutions and AI staff.</p>
             </div>
             <Link
               href="/agent-economy"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c4ff4d] text-black text-xs font-bold uppercase tracking-[0.1em] rounded-sm shrink-0"
+              className={s.enter}
               data-testid="cta-solutions-to-economy"
             >
               Enter agent economy
@@ -1008,85 +940,77 @@ export default function PageContent() {
           </div>
         </section>
 
-        <section className="py-12 px-6 border-t border-white/5 bg-black" data-testid="solutions-entity-block">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-base md:text-lg text-white/80 leading-relaxed" data-speakable>
+        <section className={s.entity} data-testid="solutions-entity-block">
+          <div className={s.in}>
+            <p className={s.who} data-speakable>
               OARC Digital is a Birkirkara solutions partner for Malta owners who need creative, AI agents, Voice AI Worker, and automation wired together—so more demand becomes booked work with fewer manual loops.
             </p>
-            <p className="mt-6 text-sm text-white/50" data-testid="solutions-money-links">
+            <p className={s.links} data-testid="solutions-money-links">
               Explore:{" "}
-              <Link href="/" className="text-white/80 underline-offset-2 hover:underline">Home</Link>
+              <Link href="/">Home</Link>
               {" · "}
-              <Link href="/creative" className="text-white/80 underline-offset-2 hover:underline">Creative</Link>
+              <Link href="/creative">Creative</Link>
               {" · "}
-              <Link href="/ai-agents" className="text-white/80 underline-offset-2 hover:underline">AI agents</Link>
+              <Link href="/ai-agents">AI agents</Link>
               {" · "}
-              <Link href="/agent-economy" className="text-white/80 underline-offset-2 hover:underline">Agent economy</Link>
+              <Link href="/agent-economy">Agent economy</Link>
               {" · "}
-              <Link href="/voice-ai-worker" className="text-white/80 underline-offset-2 hover:underline">Voice AI Worker</Link>
+              <Link href="/voice-ai-worker">Voice AI Worker</Link>
               {" · "}
-              <Link href="/services/automation" className="text-white/80 underline-offset-2 hover:underline">Automation</Link>
+              <Link href="/services/automation">Automation</Link>
               {" · "}
-              <Link href="/services/ai-staff" className="text-white/80 underline-offset-2 hover:underline">AI staff</Link>
+              <Link href="/services/ai-staff">AI staff</Link>
               {" · "}
-              <Link href="/services/seo-services" className="text-white/80 underline-offset-2 hover:underline">SEO</Link>
+              <Link href="/services/seo-services">SEO</Link>
               {" · "}
-              <Link href="/h360" className="text-white/80 underline-offset-2 hover:underline">H360</Link>
+              <Link href="/h360">H360</Link>
               {" · "}
-              <Link href="/malta" className="text-white/80 underline-offset-2 hover:underline">Malta hubs</Link>
+              <Link href="/malta">Malta hubs</Link>
             </p>
-            <p className="mt-3 text-sm text-white/45" data-testid="solutions-malta-location-links">
+            <p className={s.links} data-testid="solutions-malta-location-links">
               Malta markets:{" "}
-              <Link href="/malta/valletta" className="text-white/75 underline-offset-2 hover:underline">Valletta</Link>
+              <Link href="/malta/valletta">Valletta</Link>
               {" · "}
-              <Link href="/malta/sliema" className="text-white/75 underline-offset-2 hover:underline">Sliema</Link>
+              <Link href="/malta/sliema">Sliema</Link>
               {" · "}
-              <Link href="/malta/st-julians" className="text-white/75 underline-offset-2 hover:underline">St Julian&apos;s</Link>
+              <Link href="/malta/st-julians">St Julian&apos;s</Link>
               {" · "}
-              <Link href="/malta/mosta" className="text-white/75 underline-offset-2 hover:underline">Mosta</Link>
+              <Link href="/malta/mosta">Mosta</Link>
               {" · "}
-              <Link href="/malta/birkirkara" className="text-white/75 underline-offset-2 hover:underline">Birkirkara</Link>
+              <Link href="/malta/birkirkara">Birkirkara</Link>
               {" · "}
-              <Link href="/malta/qormi" className="text-white/75 underline-offset-2 hover:underline">Qormi</Link>
+              <Link href="/malta/qormi">Qormi</Link>
               {" · "}
-              <Link href="/malta/hamrun" className="text-white/75 underline-offset-2 hover:underline">Ħamrun</Link>
+              <Link href="/malta/hamrun">Ħamrun</Link>
               {" · "}
-              <Link href="/malta/naxxar" className="text-white/75 underline-offset-2 hover:underline">Naxxar</Link>
+              <Link href="/malta/naxxar">Naxxar</Link>
             </p>
           </div>
         </section>
 
         {/* ========== FAQ SECTION ========== */}
-        <div className="border-t border-white/5">
+        <div className={s.faq}>
           <FAQSection 
             faqs={faqItems}
-            darkMode={true}
             schemaId="solutions-faq"
           />
         </div>
 
         {/* ========== FINAL CTA ========== */}
-        <section className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#c4ff4d]/5 rounded-full blur-[200px]" />
-          </div>
-          
-          <div className="max-w-3xl mx-auto text-center relative z-10">
+        <section className={`${s.sec} ${s.end}`}>
+          <div className={s.in}>
             <m.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+              <h2 className={s.h2}>
                 Ready to Transform<br />
                 Your Business?
               </h2>
-              <p className="text-white/50 text-lg mb-10 max-w-xl mx-auto">
+              <p className={s.p}>
                 Whether you need automation, custom software, or both — 
                 let's discuss how we can help you achieve your goals.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className={s.ctas}>
                 <a
                   href={`https://wa.me/${NAP.whatsappNumber}?text=Hi%20OARC%2C%20I%27d%20like%20to%20discuss%20solutions%20for%20my%20business`}
                   target="_blank"
@@ -1094,7 +1018,7 @@ export default function PageContent() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#c4ff4d] text-black hover:bg-[#c4ff4d]/90 rounded-full px-10 py-7 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn}
                     data-testid="button-final-whatsapp"
                   >
                     <SiWhatsapp className="w-6 h-6" />
@@ -1105,7 +1029,7 @@ export default function PageContent() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-white/20 text-white hover:bg-white/5 rounded-full px-10 py-7 text-lg font-semibold gap-3 h-auto w-full sm:w-auto"
+                    className={s.btn2}
                     data-testid="button-final-call"
                   >
                     <Phone className="w-6 h-6" />
@@ -1114,7 +1038,7 @@ export default function PageContent() {
                 </a>
               </div>
               
-              <p className="text-white/30 text-sm mt-8">
+              <p className={s.note}>
                 Average response time: 2 hours during business hours
               </p>
             </m.div>

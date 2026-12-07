@@ -328,7 +328,7 @@ export default function EmailMarketingContent() {
             {SCHEMA.offers.map((offer) => (
               <div key={offer.name} className="rounded-xl border p-6 bg-card flex flex-col" data-testid={`card-offer-${offer.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
                 <h3 className="font-bold text-lg mb-1">{offer.name}</h3>
-                <p className="text-3xl font-bold text-orange-600 mb-1">€{offer.priceFrom.toLocaleString()}</p>
+                <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">per {offer.unitText?.toLowerCase() ?? "month"}</p>
                 <p className="text-sm text-muted-foreground flex-1">{offer.description}</p>
               </div>
@@ -481,7 +481,7 @@ export default function EmailMarketingContent() {
         <section className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Email Marketing Retainer Pricing</h2>
           <p className="text-foreground leading-relaxed mb-4">
-            Email Marketing Automation retainers start at €1,600/month for the Core tier — deliverability setup, welcome flow, one broadcast/month, and a monthly report. The Growth tier at €2,800/month adds full lifecycle flows (post-purchase, win-back, abandoned-cart), A/B testing programme, and bi-weekly standups. The Revenue tier at €4,200/month includes the full automation stack, list growth programme, revenue attribution model, and a quarterly business review with finance-grade reporting. All tiers are month-to-month with 30 days notice to exit.
+            Email Marketing Automation retainers are custom-priced. They start with the Core tier — deliverability setup, welcome flow, one broadcast/month, and a monthly report. The Growth tier adds full lifecycle flows (post-purchase, win-back, abandoned-cart), A/B testing programme, and bi-weekly standups. The Revenue tier includes the full automation stack, list growth programme, revenue attribution model, and a quarterly business review with finance-grade reporting. All tiers are month-to-month with 30 days notice to exit.
           </p>
         </section>
 

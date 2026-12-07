@@ -197,7 +197,7 @@ export default function ShopifyDevelopmentContent() {
               {SCHEMA.offers.map((offer) => (
                 <div key={offer.name} className="rounded-xl border p-6 bg-card flex flex-col">
                   <h3 className="font-bold text-lg mb-1">{offer.name}</h3>
-                  <p className="text-3xl font-bold text-orange-600 mb-1">€{offer.priceFrom.toLocaleString()}</p>
+                  <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">{offer.unitText?.toLowerCase() ?? "project"}</p>
                   <p className="text-sm text-muted-foreground flex-1">{offer.description}</p>
                 </div>

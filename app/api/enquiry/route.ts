@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEnquiry, type EnquiryFields } from "@/lib/enquiry";
+import { sendMetaLead } from "@/lib/meta-capi";
 
 export const runtime = "nodejs";
 
@@ -30,7 +31,9 @@ export async function POST(request: NextRequest) {
     if (!(await sendEnquiry(fields))) {
       return NextResponse.json({ error: "That did not send" }, { status: 502 });
     }
-    return NextResponse.json({ ok: true });
+    const response = NextResponse.json({ ok: true });
+    sendMetaLead(request, response, fields);
+    return response;
   } catch {
     return NextResponse.json({ error: "Invalid enquiry" }, { status: 400 });
   }

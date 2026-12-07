@@ -13,7 +13,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How much does it cost?",
-    a: "It depends on which of the three systems is broken, so we quote after a 20-minute call rather than publishing a list that is wrong for most people. You get a written scope with a fixed monthly figure and what is included, and you keep the work if you leave. Nothing starts before that document exists.",
+    a: "It depends on which of the three systems is broken, so we quote after a consultation call rather than publishing a list that is wrong for most people. You get a written scope with a fixed monthly figure and what is included, and you keep the work if you leave. Nothing starts before that document exists.",
   },
   {
     q: "How quickly will I see results?",

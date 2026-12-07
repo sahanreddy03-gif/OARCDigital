@@ -27,7 +27,7 @@ export const igamingAffiliates: AiSystemContent = {
     h1Highlight: "your affiliate business.",
     sub: "The system checks every page, post and ad against the advert rules and each operator’s terms, and keeps every offer current. AI agents trained on your deals talk to operators, answer readers and chase every euro you’re owed. Nothing goes live without your editor’s yes.",
     primaryCta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     note: "First month free. Set up and run by OARC’s team in Malta.",
   },
 
@@ -356,7 +356,7 @@ export const igamingAffiliates: AiSystemContent = {
     h2Em: "72 hours.",
     body: "We come in, connect your sites, deals and inboxes, and set the whole thing up. Nothing new for your writers to learn.",
     steps: [
-      { when: "Today", title: "A 20-minute call", body: "About your sites, your operators and where the hours and the money go." },
+      { when: "Today", title: "A consultation call", body: "About your sites, your operators and where the hours and the money go." },
       { when: "72 hours", title: "Your first system is live", body: "Usually: every page checked before it goes live, and every operator offer watched." },
       { when: "Week 2", title: "Your deals and statements connected", body: "Agreements, tracking and commission reports in one place." },
       { when: "Every week", title: "It grows with you", body: "It learns your sites and your operators, and the next job goes live." },
@@ -370,7 +370,7 @@ export const igamingAffiliates: AiSystemContent = {
       { title: "Fix one job", body: "Pick the one thing that costs you most and we automate just that.", example: "Example: check every page against the rules before it goes live." },
       { title: "Plug into what you use", body: "Keep your CMS, your tracking software and your sheets. We connect to them.", example: "Example: operator statements matched to your tracking every month." },
       { title: "The full system", body: "Everything on this page, built around your affiliate business, customised and looked after by us.", example: "Example: pages, offers, deals and payouts in one place." },
-      { title: "Not sure yet?", body: "Most affiliates aren’t. We look at your week and show you where the hours and the commission leak.", example: "Free. Takes 20 minutes." },
+      { title: "Not sure yet?", body: "Most affiliates aren’t. We look at your week and show you where the hours and the commission leak.", example: "Free consultation call." },
     ],
   },
 
@@ -379,7 +379,7 @@ export const igamingAffiliates: AiSystemContent = {
     title: "Your first month is free.",
     body: "We set it up in 72 hours and run it with you for a month. You see the pages checked, the offers kept current and the commission gaps found on your own sites first.",
     cta: "Claim your free month",
-    secondaryCta: "Book a 20-minute call",
+    secondaryCta: "Book a consultation call",
     listLabel: "What you get",
     items: [
       { strong: "First month free.", rest: "See it work on your own sites and statements before you decide." },
@@ -448,7 +448,7 @@ export const igamingAffiliates: AiSystemContent = {
     titleEm: "Starting this week.",
     body: "Claim your free first month. We set it up for you in 72 hours.",
     button: "Claim your free month",
-    secondary: "Book a 20-minute call",
+    secondary: "Book a consultation call",
   },
 
   sources: [

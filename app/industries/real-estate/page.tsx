@@ -159,7 +159,7 @@ const faqs = [
   },
   {
     q: "What kind of budget should a Malta agency expect to commit?",
-    a: "Most independent agencies start in the €2.5k–€6k per month range across video, paid and CRM, then add the AI Real Estate Agent once monthly enquiry volume crosses 50–80. Larger agencies and developers running launch campaigns are typically €8k–€18k per month while a launch is live, then settle into a steady-state programme. We will scope an honest minimum viable budget on the first call rather than push a fixed package.",
+    a: "Pricing is custom. Most independent agencies start with video, paid and CRM, then add the AI Real Estate Agent once monthly enquiry volume crosses 50–80. Larger agencies and developers running launch campaigns typically commit more while a launch is live, then settle into a steady-state programme. We will scope an honest minimum viable budget on the first call rather than push a fixed package.",
   },
   {
     q: "What about commission models — do you take a cut of completed sales?",

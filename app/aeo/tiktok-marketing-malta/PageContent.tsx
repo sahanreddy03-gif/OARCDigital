@@ -102,7 +102,7 @@ export default function TikTokMarketingMalta({ faqs, offers }: Props) {
               {offers.map((o) => (
                 <div key={o.name} className="rounded-xl border p-6 bg-card flex flex-col">
                   <h3 className="font-bold text-lg mb-1">{o.name}</h3>
-                  <p className="text-3xl font-bold text-orange-600 mb-1">€{o.priceFrom.toLocaleString()}</p>
+                  <p className="text-3xl font-bold text-orange-600 mb-1">Custom quote</p>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">{o.unitText === 'MONTH' ? 'per month' : 'fixed project'}</p>
                   <p className="text-sm text-muted-foreground flex-1">{o.description}</p>
                 </div>
@@ -138,7 +138,7 @@ export default function TikTokMarketingMalta({ faqs, offers }: Props) {
 
           <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-3">Ready to win TikTok in Malta?</h2>
-            <p className="text-white/90 mb-6 max-w-xl mx-auto">A 30-minute discovery call gets you a written audit of your account, three trend-led format opportunities, and a recommended cadence.</p>
+            <p className="text-white/90 mb-6 max-w-xl mx-auto">A consultation call gets you a written audit of your account, three trend-led format opportunities, and a recommended cadence.</p>
             <Link href="/contact"><Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-bold">Start a conversation <ArrowRight className="ml-2 w-4 h-4" /></Button></Link>
           </div>
         </article>

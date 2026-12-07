@@ -1,0 +1,207 @@
+/* /voice-ai-worker (Tom), this page only. Paper + ink + peach + yellow on ink. The industry pages keep tom.css as it is.
+   ".v:is(.v,#tom)" only makes these rules win over tom.css whatever the load order. */
+.v { --sans:var(--font-inter-tight),"Inter Tight",Arial,sans-serif; --serif:var(--font-instrument-serif),Georgia,serif; --ease:cubic-bezier(.22,1,.36,1); --night:#0a211f; --night2:#15322f; --pap:#f7f9f2; --peach:#ffd9c2; --hi:#f9ff84; }
+.v:is(.v,#tom) { background:var(--night); color:#fff; font-family:var(--sans); letter-spacing:0; }
+.v:is(.v,#tom) :global(.tom-wrap) { width:min(calc(100% - clamp(32px,6.8vw,96px)),1216px); }
+.v:is(.v,#tom) :is(p,li,summary,small,time,figcaption,button,a) { letter-spacing:.006em; }
+
+/* tones */
+.v:is(.v,#tom) :is(:global(.tom-section),:global(.tom-campaign-scene),:global(.tom-promise)) { --bg:var(--night); --fg:#fff; --card:var(--night2); --mark:var(--hi); background:var(--bg); color:var(--fg); padding:clamp(76px,8.4vw,128px) 0; }
+.v:is(.v,#tom) :is(:global(.tom-section):global(.tom-light),:global(.tom-promise)) { --bg:var(--pap); --fg:var(--night); --card:#fff; --mark:var(--night); }
+.v:is(.v,#tom) :is(.peach.peach.peach,:global(.tom-close):global(.tom-section)) { --bg:var(--peach); --fg:var(--night); --card:var(--pap); --mark:var(--night); }
+
+/* type */
+.v:is(.v,#tom) :global(.tom-display) { font-family:var(--sans); font-weight:600; letter-spacing:-.036em; line-height:1.03; color:inherit; text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-section) :is(h2,p):global(.tom-display), .v:is(.v,#tom) :global(.tom-campaign-copy) h2:global(.tom-display) { max-width:17em; font-size:clamp(2.35rem,4.9vw,4.2rem); margin:0; }
+.v:is(.v,#tom) :global(.tom-section) p:global(.tom-display) { max-width:19em; margin-top:clamp(48px,6vw,80px) !important; font-size:clamp(1.9rem,3.6vw,3rem) !important; color:var(--mark); }
+.v:is(.v,#tom) :global(.tom-kicker) { display:block; margin:0 0 18px; font:600 1rem/1.35 var(--sans); letter-spacing:.03em; text-transform:none; color:inherit !important; }
+.v:is(.v,#tom) :is(:global(.tom-split),:global(.tom-graph)) + :global(.tom-kicker), .v:is(.v,#tom) :global(.tom-proof-note) { max-width:44em; margin:22px 0 0 !important; font-weight:500; font-size:1.0625rem; letter-spacing:0; line-height:1.45; }
+.v:is(.v,#tom) :is(:global(.tom-copy),:global(.tom-lead)) { max-width:36em; margin:22px 0 0; font:400 clamp(1.125rem,1.4vw,1.25rem)/1.5 var(--sans); color:inherit; opacity:1; text-wrap:pretty; }
+.v:is(.v,#tom) :global(.tom-copy) a { color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+
+/* first screen */
+.v:is(.v,#tom) :global(.tom-hero) { background:var(--night); color:#fff; }
+.v:is(.v,#tom) :global(.tom-hero)::before, .v:is(.v,#tom) :global(.tom-hero)::after { display:none; }
+.v:is(.v,#tom) :global(.tom-hero-still) { opacity:.16; }
+.v:is(.v,#tom) :global(.tom-hero-grid) { width:min(calc(100% - clamp(32px,6.8vw,96px)),1216px); min-height:0; align-items:center; gap:clamp(40px,5vw,72px); padding:clamp(112px,11vw,150px) 0 clamp(64px,7vw,104px); }
+.v:is(.v,#tom) :global(.tom-hero) h1:global(.tom-display) { max-width:none; margin:0; font-size:clamp(4.4rem,8.6vw,7.8rem); line-height:.96; letter-spacing:-.045em; color:#fff; }
+.v:is(.v,#tom) :global(.tom-hero) h1:global(.tom-display) span:last-child { margin-top:.1em; font-size:.56em; letter-spacing:-.034em; white-space:nowrap; }
+.v:is(.v,#tom) :global(.tom-hero) h1 :global(.tom-italic) { margin-left:0; font-family:var(--serif); font-size:1.18em; letter-spacing:-.012em; -webkit-text-stroke:.012em currentColor; color:var(--hi); transform:none; }
+.v:is(.v,#tom) :global(.tom-plain) { max-width:24em; margin:26px 0 0; font:500 clamp(1.3rem,1.9vw,1.65rem)/1.25 var(--sans); letter-spacing:-.014em; color:#fff; }
+.v:is(.v,#tom) :global(.tom-hero) :global(.tom-lead) { max-width:34em; margin-top:16px; color:#fff; font-size:1.125rem; }
+.v:is(.v,#tom) :global(.tom-actions) { gap:12px; margin-top:32px; }
+.v:is(.v,#tom) :global(.tom-button) { min-height:58px; padding:16px 28px; border:2px solid currentColor; border-radius:999px; justify-content:center; gap:12px; font:600 1.0625rem/1.2 var(--sans); letter-spacing:0; background:transparent; transition:background-color .35s,color .35s,border-color .35s,transform .5s var(--ease); }
+.v:is(.v,#tom) :global(.tom-button):is(:hover,:focus-visible) { background:#fff; border-color:#fff; color:var(--night); transform:translateY(-3px); }
+.v:is(.v,#tom) :global(.tom-button):focus-visible { outline:3px solid var(--hi); outline-offset:3px; }
+.v:is(.v,#tom) :global(.tom-button--red) { background:var(--hi); border-color:var(--hi); color:var(--night); }
+.v:is(.v,#tom) :global(.tom-hero-flow) { max-width:none; gap:22px; margin-top:44px; padding:22px 0 0; border-top:2px solid var(--hi); transform:none; animation:none; background:none; }
+.v:is(.v,#tom) :global(.tom-hero-flow) > div, .v:is(.v,#tom) :global(.tom-hero-flow) > div:not(:first-child) { display:block; padding:0; border:0; }
+.v:is(.v,#tom) :global(.tom-hero-flow) strong { font:600 1.35rem/1 var(--sans); color:var(--hi); }
+.v:is(.v,#tom) :global(.tom-hero-flow) span { margin-top:8px; font:600 1.125rem/1.25 var(--sans); color:#fff; }
+.v:is(.v,#tom) :global(.tom-hero-flow) small { margin-top:6px; font:400 1rem/1.4 var(--sans); color:#fff; }
+.v:is(.v,#tom) :global(.tom-example) { max-width:30rem; margin-top:0; padding:clamp(24px,2.6vw,36px); border-radius:24px; background:var(--peach); color:var(--night); font-family:var(--sans); transition:transform .7s var(--ease); }
+.v:is(.v,#tom) :global(.tom-example):hover { transform:translateY(-6px); }
+.v:is(.v,#tom) :global(.tom-example__head) { font-size:1.0625rem; }
+.v:is(.v,#tom) :global(.tom-example__quote) { margin:22px 0 8px; font:400 clamp(1.9rem,2.7vw,2.45rem)/1.06 var(--serif); font-style:italic; letter-spacing:-.01em; -webkit-text-stroke:.012em currentColor; }
+.v:is(.v,#tom) :global(.tom-example__tr) { font-size:1.0625rem; color:inherit; }
+.v:is(.v,#tom) :global(.tom-example) ol { margin-top:22px; border-top-color:rgba(10,33,31,.35); }
+.v:is(.v,#tom) :global(.tom-example) li { padding:13px 0; border-bottom-color:rgba(10,33,31,.35); font-size:1.0625rem; }
+.v:is(.v,#tom) :global(.tom-example__note) { margin-top:18px; font-size:1.0625rem; }
+.v:is(.v,#tom) :global(.tom-example__note)::before { background:var(--night); }
+
+/* six promises */
+.v:is(.v,#tom) :global(.tom-promise) blockquote { max-width:none; font-family:var(--sans); }
+.v:is(.v,#tom) :global(.tom-promise) blockquote p { padding:clamp(18px,2vw,26px) 0 clamp(18px,2vw,26px) clamp(34px,4vw,60px); border-bottom:1.5px solid rgba(10,33,31,.18); font:500 clamp(1.45rem,2.6vw,2.25rem)/1.18 var(--sans); letter-spacing:-.022em; text-wrap:pretty; transition:padding-left .6s var(--ease); }
+.v:is(.v,#tom) :global(.tom-promise) blockquote p::before { top:calc(clamp(18px,2vw,26px) + .32em); width:.5em; height:.5em; background:var(--night); transition:background-color .4s,transform .6s var(--ease); }
+.v:is(.v,#tom) :global(.tom-promise) blockquote p:hover::before { transform:scale(1.5); }
+.v:is(.v,#tom) :global(.tom-support) { margin-top:36px; font:600 1.125rem/1.4 var(--sans); letter-spacing:0; text-transform:none; color:inherit; }
+
+/* four steps */
+.v:is(.v,#tom) :global(.tom-campaign-grid) { gap:clamp(40px,7vw,110px); }
+.v:is(.v,#tom) :global(.tom-campaign-copy) :global(.tom-copy) { color:#fff; max-width:30em; }
+.v:is(.v,#tom) :global(.tom-workflow) li { grid-template-columns:56px 1fr; gap:20px; padding-bottom:38px; }
+.v:is(.v,#tom) :global(.tom-workflow) li:not(:last-child)::after { left:27px; top:56px; width:2px; background:var(--hi); transform-origin:top; }
+.v:is(.v,#tom) :global(.tom-workflow__n) { width:56px; height:56px; border:2px solid var(--hi); color:var(--hi); font:600 1.4rem/1 var(--sans); }
+.v:is(.v,#tom) :global(.tom-workflow) li:last-child :global(.tom-workflow__n) { background:var(--hi); color:var(--night); }
+.v:is(.v,#tom) :global(.tom-workflow) strong { padding-top:8px; font:600 clamp(1.45rem,2.1vw,1.85rem)/1.1 var(--sans); letter-spacing:-.024em; }
+.v:is(.v,#tom) :global(.tom-workflow) p { font-size:1.125rem; color:#fff; }
+
+/* cards */
+.v:is(.v,#tom) :global(.tom-card-grid) { gap:14px; margin-top:clamp(36px,4.4vw,60px); border:0; }
+.v:is(.v,#tom) :global(.tom-card-grid):has(> :nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.v:is(.v,#tom) :global(.tom-card-grid) > :nth-child(7):last-child { grid-column:span 2; }
+.v:is(.v,#tom) :global(.tom-card) { min-height:0; padding:clamp(24px,2.2vw,30px); border:0; border-radius:20px; background:var(--card); color:var(--fg); box-shadow:none; transition:transform .6s var(--ease),background-color .4s; }
+.v:is(.v,#tom) :global(.tom-card):hover { background:var(--card); transform:translateY(-7px); box-shadow:none; border:0; }
+.v:is(.v,#tom) :global(.tom-card__n) { margin-bottom:34px; font:600 2.6rem/1 var(--sans); letter-spacing:-.04em; color:var(--mark); opacity:1; }
+.v:is(.v,#tom) :is(:global(.tom-card) h3,:global(.tom-card__n) + p b) { display:block; margin:0 0 12px; font:600 clamp(1.45rem,1.9vw,1.7rem)/1.12 var(--sans); letter-spacing:-.026em; color:var(--fg); text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-card) p { font:400 1.0625rem/1.5 var(--sans); color:var(--fg); }
+.v:is(.v,#tom) .buy :global(.tom-card):last-child { background:var(--night); color:#fff; }
+.v:is(.v,#tom) .buy :global(.tom-card):last-child h3 { color:var(--hi); }
+.v:is(.v,#tom) .buy :global(.tom-card):last-child p { color:#fff; }
+
+/* the record */
+.v:is(.v,#tom) :global(.tom-split) { gap:14px; margin-top:clamp(36px,4.4vw,60px); background:none; }
+.v:is(.v,#tom) :global(.tom-panel) { min-height:0; padding:clamp(26px,3vw,44px); border-radius:22px; box-shadow:none; }
+.v:is(.v,#tom) :global(.tom-panel):first-child { background:var(--night); color:#fff; }
+.v:is(.v,#tom) :global(.tom-panel):last-child { background:var(--peach); color:var(--night); }
+.v:is(.v,#tom) :global(.tom-panel) h3 { margin:0 0 24px; font:600 1.0625rem/1.3 var(--sans); letter-spacing:.03em; }
+.v:is(.v,#tom) :global(.tom-panel):first-child h3 { color:var(--hi); }
+.v:is(.v,#tom) :global(.tom-log) { gap:0; font:500 1.125rem/1.4 var(--sans); }
+.v:is(.v,#tom) :global(.tom-log) div { padding:14px 0; border-top:1.5px solid currentColor; font-size:1.125rem; line-height:1.4; border-top-color:rgba(128,140,130,.5); }
+.v:is(.v,#tom) :global(.tom-log) div::before { display:none; }
+
+/* the clock and the loop */
+.v:is(.v,#tom) :global(.tom-chain) { gap:10px; margin-top:clamp(30px,3.6vw,48px); font-family:var(--sans); }
+.v:is(.v,#tom) :global(.tom-chain) :global(.tom-button) { width:auto; min-height:52px; padding:12px 22px; border:2px solid #fff; background:transparent; font-size:1.125rem; }
+.v:is(.v,#tom) :global(.tom-chain) :global(.tom-button):hover { background:#fff; color:var(--night); }
+.v:is(.v,#tom) :global(.tom-chain) :global(.tom-button)[aria-pressed=true] { background:var(--hi); border-color:var(--hi); color:var(--night); }
+.v:is(.v,#tom) :global(.tom-day) :global(.tom-card) { margin-top:14px !important; padding:clamp(28px,4vw,56px); }
+.v:is(.v,#tom) :global(.tom-day) :global(.tom-card) strong { margin-bottom:18px; font:600 1.125rem/1.35 var(--sans); letter-spacing:0; text-transform:none; color:var(--hi); opacity:1; }
+.v:is(.v,#tom) :global(.tom-day) :global(.tom-card) h3 { max-width:24em; margin:0; font-size:clamp(1.5rem,2.7vw,2.25rem); line-height:1.2; font-weight:500; }
+.v:is(.v,#tom) :global(.tom-chain) span { padding:14px 22px; border:0; border-radius:999px; background:var(--night); color:#fff; font:500 1.125rem/1.2 var(--sans); transition:transform .5s var(--ease); }
+.v:is(.v,#tom) :global(.tom-chain) span:hover { background:var(--night); transform:translateY(-4px); }
+.v:is(.v,#tom) :global(.tom-chain) i { color:var(--hi); }
+
+/* lists */
+.v:is(.v,#tom) :global(.tom-list) { gap:0 56px; margin-top:clamp(32px,4vw,52px); border-top:1.5px solid rgba(10,33,31,.18); }
+.v:is(.v,#tom) :global(.tom-list) li { padding:20px 0; border-bottom:1.5px solid rgba(10,33,31,.18); font:500 1.1875rem/1.4 var(--sans); }
+.v:is(.v,#tom) :global(.tom-list) li::before { color:inherit; }
+.v:is(.v,#tom) :global(#industries) :global(.tom-list) { border-top-color:rgba(255,255,255,.4); }
+.v:is(.v,#tom) :global(.tom-industry-link) { padding:22px 0; border-bottom:1.5px solid rgba(255,255,255,.4); font:500 clamp(1.1875rem,1.5vw,1.35rem)/1.35 var(--sans); color:#fff; transition:padding-left .5s var(--ease),color .3s; }
+.v:is(.v,#tom) :global(.tom-industry-link) div::before, .v:is(.v,#tom) :global(.tom-industry-link) b { color:var(--hi); }
+.v:is(.v,#tom) :global(.tom-industry-link) div { display:flex; gap:10px; align-items:baseline; }
+.v:is(.v,#tom) :global(.tom-industry-link) div::before { margin-right:0; }
+.v:is(.v,#tom) :global(.tom-industry-link) b { float:none; margin-left:auto; }
+.v:is(.v,#tom) :global(.tom-industry-link)::after { height:2px; background:var(--hi); transition:transform .7s var(--ease); }
+.v:is(.v,#tom) :global(.tom-industry-link):is(:hover,:focus-visible) { padding-left:14px; background:none; color:var(--hi); text-decoration:none; }
+.v:is(.v,#tom) :global(.tom-industry-link):focus-visible::after { transform:scaleX(1); }
+
+/* graph */
+.v:is(.v,#tom) :global(.tom-graph) { height:clamp(230px,28vw,380px); border:0; border-radius:22px; overflow:hidden; background:var(--pap); }
+.v:is(.v,#tom) :global(.tom-graph) path { vector-effect:non-scaling-stroke; }
+.v:is(.v,#tom) :global(.tom-graph) path:first-child { stroke:var(--night); }
+.v:is(.v,#tom) :global(.tom-graph) path:last-child { stroke:var(--night); stroke-width:7px; }
+
+/* questions */
+.v:is(.v,#tom) :global(.tom-faq) { margin-top:clamp(32px,4vw,52px); border-top:0; display:grid; gap:10px; }
+.v:is(.v,#tom) :global(.tom-faq) details { padding:0; border:0; border-radius:18px; background:#fff; transition:background-color .4s; }
+.v:is(.v,#tom) :global(.tom-faq) details[open] { background:var(--peach); }
+.v:is(.v,#tom) :global(.tom-faq) summary { padding:24px clamp(20px,2.4vw,32px); font:600 clamp(1.1875rem,1.6vw,1.4rem)/1.25 var(--sans); letter-spacing:-.012em; border-radius:18px; }
+.v:is(.v,#tom) :global(.tom-faq) summary:focus-visible { outline:3px solid var(--night); }
+.v:is(.v,#tom) :global(.tom-faq) p { max-width:46em; margin:0; padding:0 clamp(20px,2.4vw,32px) 26px; font:400 1.125rem/1.5 var(--sans); color:inherit; }
+
+/* proof */
+.v:is(.v,#tom) :global(.tom-proof-led):global(.tom-proof-led) { --bg:var(--night); --fg:#fff; --card:var(--night2); --mark:var(--hi); }
+.v:is(.v,#tom) :global(.tom-proof-grid) { gap:14px; margin-top:clamp(36px,4.4vw,60px); background:none; }
+.v:is(.v,#tom) :global(.tom-proof-card) { min-height:21rem; padding:clamp(24px,2.2vw,30px); border-radius:20px; background:var(--night2); color:#fff; transition:background-color .4s,color .4s,transform .6s var(--ease); }
+.v:is(.v,#tom) :global(.tom-proof-card__status) { font:500 1rem/1.35 var(--sans); letter-spacing:0; color:inherit; }
+.v:is(.v,#tom) :global(.tom-proof-card) strong { padding-top:34px; font:600 clamp(3.6rem,5.2vw,4.9rem)/.95 var(--sans); letter-spacing:-.05em; color:var(--hi); transition:color .4s; }
+.v:is(.v,#tom) :global(.tom-proof-card) h3 { margin:16px 0 6px; font:600 1.4rem/1.12 var(--sans); letter-spacing:-.024em; }
+.v:is(.v,#tom) :global(.tom-proof-card) :is(p,small) { font:400 1.0625rem/1.4 var(--sans); letter-spacing:0; text-transform:none; color:inherit; }
+.v:is(.v,#tom) :global(.tom-proof-card) small { margin-top:8px; font-weight:600; }
+.v:is(.v,#tom) :global(.tom-proof-card):is(:hover,:focus-visible) { background:var(--hi); color:var(--night); transform:translateY(-7px); }
+.v:is(.v,#tom) :global(.tom-proof-card):is(:hover,:focus-visible) strong { color:var(--night); }
+
+/* close */
+.v:is(.v,#tom) :global(.tom-close) h2:global(.tom-display) { font-size:clamp(2.8rem,7vw,6rem); letter-spacing:-.042em; }
+.v:is(.v,#tom) :global(.tom-close) :global(.tom-button) { color:var(--night); }
+.v:is(.v,#tom) :global(.tom-close) :global(.tom-button):is(:hover,:focus-visible) { background:var(--night); border-color:var(--night); color:#fff; }
+.v:is(.v,#tom) :global(.tom-close) :global(.tom-button--red) { background:var(--night); border-color:var(--night); color:var(--hi); }
+
+@media (max-width:1100px) { .v:is(.v,#tom) :is(:global(.tom-card-grid),:global(.tom-proof-grid)) { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) {
+  .v:is(.v,#tom) :global(.tom-hero-grid) { grid-template-columns:minmax(0,1fr); }
+  .v:is(.v,#tom) :global(.tom-example) { justify-self:stretch; max-width:none; }
+  .v:is(.v,#tom) :global(.tom-card-grid):has(> :nth-child(3):last-child) { grid-template-columns:minmax(0,1fr); }
+  .v:is(.v,#tom) :global(.tom-workflow) { margin-top:16px; max-width:none; }
+}
+@media (max-width:620px) {
+  .v:is(.v,#tom) :global(.tom-hero) h1:global(.tom-display) { font-size:clamp(4rem,19vw,6rem); }
+  .v:is(.v,#tom) :is(:global(.tom-card-grid),:global(.tom-proof-grid)) { grid-template-columns:minmax(0,1fr); }
+  .v:is(.v,#tom) :global(.tom-card-grid) > :nth-child(7):last-child { grid-column:auto; }
+  .v:is(.v,#tom) :global(.tom-card__n) { margin-bottom:18px; }
+  .v:is(.v,#tom) :global(.tom-proof-card) { min-height:0; }
+  .v:is(.v,#tom) :global(.tom-list) { grid-template-columns:minmax(0,1fr); }
+  .v:is(.v,#tom) :global(.tom-hero-flow) { gap:20px; }
+}
+
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .v:is(.v,#tom) :global(.tom-workflow) li:not(:last-child)::after { animation:grow linear both; animation-timeline:view(); animation-range:entry 60% cover 45%; }
+    .v:is(.v,#tom) :global(.tom-graph) svg { animation:draw linear both; animation-timeline:view(); animation-range:entry 30% cover 55%; }
+    .v:is(.v,#tom) :is(:global(.tom-split),:global(.tom-graph),:global(.tom-proof-grid)) { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+  }
+}
+@media (prefers-reduced-motion:no-preference) { .v:is(.v,#tom) :global(.tom-hero-still) { animation:drift 24s ease-in-out infinite alternate; } }
+@keyframes drift { from { scale:1; } to { scale:1.1; } }
+@keyframes grow { from { transform:scaleY(0); } to { transform:none; } }
+@keyframes rise { from { translate:0 34px; } to { translate:0 0; } }
+@keyframes draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@media (prefers-reduced-motion:reduce) { .v:is(.v,#tom) * { transition:none !important; } }
+/* phone reading */
+.v:is(.v,#tom) :global(.tom-kicker) { text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-list) li { display:flex; gap:14px; text-wrap:pretty; }
+.v:is(.v,#tom) :global(.tom-list) li::before { flex:none; margin-right:0; }
+.v:is(.v,#tom) :global(.tom-log) div { text-wrap:pretty; }
+.v:is(.v,#tom) :global(.tom-copy), .v:is(.v,#tom) :global(.tom-card) p, .v:is(.v,#tom) :global(.tom-support) { text-wrap:pretty; }
+/* questions: a clean block summary with a plus on the right, so long ones do not wrap under the triangle */
+.v:is(.v,#tom) :global(.tom-faq) summary { position:relative; display:block; padding-right:68px; list-style:none; cursor:pointer; text-wrap:balance; }
+.v:is(.v,#tom) :global(.tom-faq) summary::-webkit-details-marker { display:none; }
+.v:is(.v,#tom) :global(.tom-faq) summary::before, .v:is(.v,#tom) :global(.tom-faq) summary::after { content:""; position:absolute; right:24px; top:50%; width:18px; height:2px; margin-top:-1px; background:var(--night); transition:transform .4s var(--ease); }
+.v:is(.v,#tom) :global(.tom-faq) summary::after { transform:rotate(90deg); }
+.v:is(.v,#tom) :global(.tom-faq) details[open] > summary::after { transform:none; }
+@media (max-width:620px) {
+  .v:is(.v,#tom) :global(.tom-proof-card__status) { font-size:.9375rem; letter-spacing:-.01em; white-space:nowrap; }
+  .v:is(.v,#tom) :global(.tom-proof-card) strong { padding-top:22px; }
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) and (max-width:900px) {
+    .v:is(.v,#tom) :global(.tom-workflow) li:not(:last-child)::after { animation-range:entry 20% cover 28%; }
+    .v:is(.v,#tom) :global(.tom-graph) svg { animation-range:entry 10% cover 34%; }
+  }
+}
+.v:is(.v,#tom) :global(.tom-example__quote), .v:is(.v,#tom) :global(.tom-industry-link) { text-wrap:balance; }
+@media (max-width:639px) {
+  .v:is(.v,#tom) :global(.tom-day) :global(.tom-chain) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .v:is(.v,#tom) :global(.tom-day) :global(.tom-chain) :global(.tom-button) { justify-content:center; padding:12px 8px; }
+}

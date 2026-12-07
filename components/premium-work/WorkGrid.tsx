@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import s from "./workindex.module.css";
 
 export type WorkCard = {
   slug: string;
@@ -22,7 +23,7 @@ export default function WorkGrid({ cards, groups }: { cards: WorkCard[]; groups:
 
   return (
     <>
-      <div className="wx-filters" role="group" aria-label="Show work by industry">
+      <div className={s.filters} role="group" aria-label="Show work by industry">
         {["All", ...groups].map((item) => (
           <button key={item} type="button" aria-pressed={group === item} onClick={() => setGroup(item)}>
             {item}
@@ -31,19 +32,19 @@ export default function WorkGrid({ cards, groups }: { cards: WorkCard[]; groups:
         ))}
       </div>
 
-      <ul className="wx-grid">
+      <ul className={s.grid}>
         {visible.map((card, index) => (
-          <li key={card.slug} className={index === 0 ? "wx-wide" : undefined}>
-            <Link href={`/our-work/${card.slug}`} className="wx-card">
+          <li key={card.slug}>
+            <Link href={`/our-work/${card.slug}`} className={s.tile}>
               <figure>
                 {card.image ? (
                   <img src={card.image} alt={card.alt} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
                 ) : (
-                  <span className="wx-noimage" aria-hidden="true">{card.brand}</span>
+                  <span className={s.noimage} aria-hidden="true">{card.brand}</span>
                 )}
               </figure>
-              <div className="wx-copy">
-                <strong>{card.brand}</strong>
+              <div className={s.copy}>
+                <strong>{card.brand.replace(" · ", " · ")}</strong>
                 <h3>{card.headline}</h3>
                 <p>
                   <span>( {card.industry} )</span>

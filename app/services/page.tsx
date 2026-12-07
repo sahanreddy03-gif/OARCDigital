@@ -6,6 +6,7 @@ import { supportingPagesSEO } from "@/data/seoMetadata";
 import PageContent from "./PageContent";
 import ApprovedQuotes from "@/components/ApprovedQuotes";
 import { servicesHubQuotes } from "@/lib/reviews/approvedQuotes";
+import s from "./services.module.css";
 import { ogImageEntry, ogImageUrl } from "@/lib/seo/ogImageUrl";
 
 
@@ -39,8 +40,11 @@ export default function Page() {
           description="Browse OARC services: creative, AI employees, SEO, automation, H360 hospitality, and more—one Birkirkara team for revenue outcomes."
           faqs={SUPPORTING_PAGE_SCHEMAS["/services"].faqs}
         />
-      <PageContent />
-      <ApprovedQuotes quotes={servicesHubQuotes} />
+      <PageContent>
+        <div className={s.quotes}>
+          <ApprovedQuotes quotes={servicesHubQuotes} />
+        </div>
+      </PageContent>
     </>
   );
 }

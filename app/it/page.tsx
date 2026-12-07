@@ -58,6 +58,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [POSTER.url] },
 };
 
+const HOME_COLOURS = {
+  "--paper": "#F7F9F2",
+  "--ink": "#0A211F",
+  "--background": "77 37% 96%",
+  "--primary": "175 53% 8%",
+} as React.CSSProperties;
+
 export default function Page() {
   const heroVideoJsonLd = {
     "@context": "https://schema.org",
@@ -71,31 +78,35 @@ export default function Page() {
   };
 
   return (
-    <LocalePage locale={LOCALE} path={PATH}>
+    <LocalePage locale={LOCALE} path={PATH} showNavLogo={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoJsonLd) }} />
       <LocaleSchema locale={LOCALE} path={PATH} title={TITLE} description={DESCRIPTION} faqs={faqs} />
       {/* Same structure as app/page.tsx. overflow-x is intentionally NOT set here: an
           overflow:hidden ancestor breaks position:sticky descendants in iOS Safari. */}
       <div>
         <HeroSection />
+        {/* Homepage colours (Superside-style): paper ground, ink words. */}
+        <div style={HOME_COLOURS}>
 
-        <div style={{ background: "#F2EFE9" }}>
+        <div style={{ background: "#F7F9F2" }}>
           <div id="homepage-floating-controls-trigger" aria-hidden="true" className="h-px w-full" />
           <HomepageNeedsSection />
         </div>
 
         <TrustedBrandsSection />
         <AICreativeSection />
-        <Section5 />
-        <HomepageWhyOarc />
         <HomepageAIStaff />
+
+        <Section5 />
         <HomepageOurWork />
+        <HomepageWhyOarc />
         <BlogPreviewSection />
         <DiagnosticsTeaser />
         <MoneyBackGuaranteeSection />
         <NeedHelpCTA />
         <MostPopularServices />
         <FAQ />
+        </div>
       </div>
     </LocalePage>
   );
