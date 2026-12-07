@@ -9,6 +9,7 @@
 export type EnquiryFields = Record<string, string>;
 
 const FORMSPREE = "https://formspree.io/f/xlgavdlp";
+const RESEND = "https://api.resend.com/emails";
 const TIMEOUT_MS = 8000;
 
 // Both services reject the whole message when the reply address is not a real email,
@@ -17,15 +18,23 @@ export function emailIn(value: string | undefined): string | undefined {
   return value?.match(/[^\s@·,;<>()]+@[^\s@·,;<>()]+\.[a-z]{2,}/i)?.[0];
 }
 
-async function attempt(label: string, url: string, init: RequestInit): Promise<boolean> {
+type Outcome = { ok: boolean; status?: number; reason?: string };
+
+async function attempt(label: string, url: string, init: RequestInit): Promise<Outcome> {
   try {
     const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
-    // Log the status only: contact details must never enter application logs.
-    if (!res.ok) console.error(`Enquiry: ${label} returned`, res.status);
-    return res.ok;
+    if (res.ok) return { ok: true, status: res.status };
+    // Log the status and the service's own error code only: contact details must never
+    // enter application logs, and a service's error text can quote an address.
+    const reason = await res
+      .json()
+      .then((body) => (typeof body?.name === "string" ? body.name.slice(0, 60) : undefined))
+      .catch(() => undefined);
+    console.error(`Enquiry: ${label} returned`, res.status, reason ?? "");
+    return { ok: false, status: res.status, reason };
   } catch {
     console.error(`Enquiry: ${label} could not be reached`);
-    return false;
+    return { ok: false };
   }
 }
 
@@ -39,28 +48,62 @@ function viaFormspree(fields: EnquiryFields, subject: string, replyTo?: string) 
       ...(replyTo ? { _replyto: replyTo, email: replyTo } : {}),
       _subject: subject,
     }),
-  });
+  }).then((outcome) => outcome.ok);
 }
 
-function viaResend(fields: EnquiryFields, subject: string, to: string, replyTo?: string) {
+// A key pasted into Vercel with a line break, quotes, a label in front or pasted twice makes
+// the request fail before it leaves. Read every key-shaped piece of the value instead of
+// trusting the whole of it. Never log any part of the key.
+export function resendKeys(raw: string | undefined): string[] {
+  const value = raw ?? "";
+  const keys = new Set<string>();
+  for (const piece of value.match(/re_[A-Za-z0-9]+_[A-Za-z0-9]+/g) ?? []) {
+    keys.add(piece);
+    // Pasted twice with nothing between: the second key's "re" sticks to the end of the first.
+    if (piece.endsWith("re")) keys.add(piece.slice(0, -2));
+  }
+  const plain = value.trim();
+  if (!keys.size && /^[\x21-\x7e]+$/.test(plain)) keys.add(plain);
+  return [...keys].slice(0, 4);
+}
+
+/** What is wrong with the stored key, in words that cannot reveal it. Empty when it looks right. */
+export function resendKeyProblem(raw: string | undefined): string {
+  const plain = (raw ?? "").trim();
+  if (!plain) return "";
+  if (/^re_[A-Za-z0-9]+_[A-Za-z0-9]+$/.test(plain)) return "";
+  return (
+    `length ${plain.length}, starts with re_: ${plain.startsWith("re_")}, ` +
+    `spaces or line breaks inside: ${/\s/.test(plain)}, ` +
+    `other odd characters: ${/[^\x21-\x7e\s]/.test(plain)}, ` +
+    `key-shaped pieces found: ${(plain.match(/re_[A-Za-z0-9]+_[A-Za-z0-9]+/g) ?? []).length}`
+  );
+}
+
+async function viaResend(fields: EnquiryFields, subject: string, to: string, keys: string[], replyTo?: string) {
   const text = Object.entries(fields)
     .filter(([key, value]) => value && !key.startsWith("_"))
     .map(([key, value]) => `${key}: ${value}`)
     .join("\n");
-  return attempt("Resend", "https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.RESEND_API_KEY?.trim()}`,
-    },
-    body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM || "OARC website <onboarding@resend.dev>",
-      to: [to],
-      subject,
-      text,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-    }),
+  const body = JSON.stringify({
+    from: process.env.ENQUIRY_FROM || "OARC website <onboarding@resend.dev>",
+    to: [to],
+    subject,
+    text,
+    ...(replyTo ? { reply_to: replyTo } : {}),
   });
+  for (const key of keys) {
+    const outcome = await attempt("Resend", RESEND, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body,
+    });
+    if (outcome.ok) return true;
+    // Only a refused key is worth a second reading of the value; anything else would fail again.
+    const refusedKey = outcome.status === 401 || /api_key/.test(outcome.reason ?? "");
+    if (!refusedKey) return false;
+  }
+  return false;
 }
 
 /** True when at least one service accepted the enquiry. */
@@ -70,10 +113,16 @@ export async function sendEnquiry(fields: EnquiryFields): Promise<boolean> {
   const subject = (fields._subject || `New OARC enquiry: ${who}`).replace(/\s+/g, " ").slice(0, 150);
 
   const sends = [viaFormspree(fields, subject, replyTo)];
-  if (process.env.RESEND_API_KEY?.trim()) {
+  const stored = process.env.RESEND_API_KEY;
+  if (stored?.trim()) {
+    const problem = resendKeyProblem(stored);
+    if (problem) console.error(`Enquiry: RESEND_API_KEY in Vercel is not a clean key (${problem})`);
+    const keys = resendKeys(stored);
     const inboxes = (process.env.ENQUIRY_TO ?? "").split(",").map((v) => v.trim()).filter(Boolean);
+    if (!keys.length) console.error("Enquiry: Resend skipped, no usable key");
+    if (!inboxes.length) console.error("Enquiry: Resend skipped, ENQUIRY_TO is empty");
     // One message per inbox: a refused address must not stop the other one.
-    for (const to of inboxes) sends.push(viaResend(fields, subject, to, replyTo));
+    if (keys.length) for (const to of inboxes) sends.push(viaResend(fields, subject, to, keys, replyTo));
   }
   return (await Promise.all(sends)).some(Boolean);
 }
