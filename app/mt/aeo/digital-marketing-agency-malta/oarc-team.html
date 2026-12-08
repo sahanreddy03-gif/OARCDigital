@@ -424,11 +424,8 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 .lede{margin-top:8px;font-size:15.5px;color:var(--mute)}
 .fld{display:block;margin-top:14px}
 .fld>span{display:block;margin-bottom:7px;font:600 14px/1 var(--ui)}
-.fld em{font-style:normal;font-weight:500;color:var(--soft)}
-.fld input,.fld textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#F7F9F2;font:500 16px var(--ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.fld textarea{height:auto;min-height:76px;padding:12px 14px;line-height:1.45;resize:none}
-.fld input:focus,.fld textarea:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(10,33,31,.08)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld input{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#F7F9F2;font:500 16px var(--ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(10,33,31,.08)}
 .err{margin-top:12px;font-size:14px;color:#B42318}
 .wide{width:100%;margin-top:18px}
 .fine{margin-top:12px;text-align:center;font-size:14px;color:var(--soft)}
@@ -531,7 +528,6 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .dl li{padding:0 0 28px 26px}
   .dl li::before{left:-5px;top:2px}
   .acc p{padding-right:8px}
-  .two{grid-template-columns:minmax(0,1fr)}
   .veil{align-items:flex-end;padding:0}
   .sheet{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;padding:28px 20px 22px}
   .fgrid .wa2{width:min(520px,100%)}
@@ -866,7 +862,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <h3>Il-baġit tiegħek, <span class="nw">aktar xogħol.</span></h3>
       <p>Diġà qed tonfoq €2,000 jew aktar fix-xahar fuq il-marketing? Ikseb tim imfassal għalik. Inżuruk, nippjanaw flimkien u nuruk eżatt x'jixtri l-baġit tiegħek.</p>
       <ul><li>Gruppi b'aktar minn post wieħed</li><li>Strateġista għandek kull ġimgħa</li><li>Aktar filming, aktar kanali, aktar kontenut</li><li>Tnedijiet, kampanji kbar u bejgħ barra minn Malta</li></ul>
-      <button class="btn btn-k" type="button" data-start data-fill="Nonfqu madwar €___ fix-xahar fuq il-marketing. X'nieħdu magħkom?">Kellimna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn btn-k" type="button" data-start data-fill="Diġà nonfqu €2,000 jew aktar fix-xahar fuq il-marketing. X'nieħdu magħkom?">Kellimna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>
   </div>
   <p class="swipe" aria-hidden="true">Żerżaq għal aktar <span>→</span></p>
@@ -1009,7 +1005,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <h2 class="h2 ln">Tibqax tħallas eluf. <br><i>Ikseb sieħbek <span class="nw">għat-tkabbir.</span></i></h2>
     <div class="fgrid ln">
       <form class="oplan" id="oplan2" novalidate>
-        <label class="sr" for="o-site2">Il-websajt, l-Instagram jew isem in-negozju tiegħek</label>
+        <label class="sr" for="o-site2">Il-websajt jew isem in-negozju tiegħek</label>
         <input id="o-site2" autocomplete="url" enterkeyhint="go" placeholder="Websajt jew isem in-negozju">
         <button class="btn btn-y" type="submit" data-get-my-plan>Irrid il-pjan tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
@@ -1031,16 +1027,8 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <form id="details" novalidate>
       <h3 id="dt">Fejn għandu jsibek it-tim tiegħek?</h3>
       <p class="lede">Nikkuntattjawk illum biex niftiehmu fuq żjara.</p>
-      <label class="fld" for="d-co"><span>Isem in-negozju</span><input id="d-co" autocomplete="organization" required></label>
-      <div class="two">
-        <label class="fld" for="d-ph"><span>Telefon</span><input id="d-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+356" required></label>
-        <label class="fld" for="d-em"><span>Email <em>mhux obbligatorju</em></span><input id="d-em" type="email" inputmode="email" autocomplete="email"></label>
-      </div>
-      <div class="two">
-        <label class="fld" for="d-web"><span>Websajt <em>mhux obbligatorju</em></span><input id="d-web" inputmode="url" autocomplete="url"></label>
-        <label class="fld" for="d-ig"><span>Instagram <em>mhux obbligatorju</em></span><input id="d-ig" placeholder="@"></label>
-      </div>
-      <label class="fld" for="need"><span>X'trid tkabbar? <em>mhux obbligatorju</em></span><textarea id="need" rows="2"></textarea></label>
+      <label class="fld" for="d-co"><span>Ismek jew isem in-negozju</span><input id="d-co" autocomplete="name" autocapitalize="words" required></label>
+      <label class="fld" for="d-ph"><span>Telefon jew email</span><input id="d-ph" inputmode="email" autocomplete="tel" autocapitalize="none" spellcheck="false" required></label>
       <p class="err" id="derr" hidden></p>
       <button class="btn btn-k wide" type="submit">Ibgħat lit-tim tiegħi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="fine">Nużaw dan biss biex nikkuntattjawk dwar it-talba tiegħek.</p>
@@ -1156,18 +1144,9 @@ if(dash){
   }
 }
 
-/* the one open question lives in the details sheet */
-var need=$("#need");
-function grow(){ need.style.height="auto"; need.style.height=Math.min(need.scrollHeight,220)+"px"; }
-need.addEventListener("input",grow);
-
 /* the sheet asks "where should your team reach you?", or "where should we send your plan?" for a plan */
-var dt=$("#dt"), dtTeam=dt.textContent, planMode=false, autoNeed="";
+var dt=$("#dt"), dtTeam=dt.textContent, planMode=false, ask="";
 function sheetFor(plan){ planMode=plan; dt.textContent=plan?"Fejn għandna nibagħtulek il-pjan?":dtTeam; }
-/* buttons may write the wish for them, but never over something they typed */
-function fillNeed(t){
-  if(!need.value||need.value===autoNeed){ need.value=t||""; autoNeed=t||""; }
-}
 function focusFirst(){
   var first=["#d-co","#d-ph"].map(function(s){ return $(s); }).filter(function(x){ return !x.value.trim(); })[0]||$("#d-ph");
   setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(err){} },60);
@@ -1175,26 +1154,22 @@ function focusFirst(){
 
 /* the form always comes back ready, even after a send, with what they typed still there */
 function openSheet(plan,fill){
-  closeAll(); sheetFor(plan); fillNeed(fill);
+  closeAll(); sheetFor(plan); ask=fill||"";
   $("#details").hidden=false; $("#done").hidden=true; $("#derr").hidden=true;
-  openVeil($("#veil")); grow(); focusFirst();
+  openVeil($("#veil")); focusFirst();
 }
 
-/* every team button opens the details sheet; data-plan opens it for a plan, data-fill writes the wish */
+/* every team button opens the details sheet; data-plan opens it for a plan, data-fill says what they asked for */
 $$("[data-start]").forEach(function(b){ b.addEventListener("click",function(){
   var plan=b.hasAttribute("data-plan");
   openSheet(plan,b.getAttribute("data-fill")||(plan?"Ibgħatuli l-pjan imfassal għalija.":""));
 }); });
 
-/* the plan bar at the close: what they type goes into the right field (website, Instagram or company name) */
+/* the plan bar at the close: what they type is their name or company */
 $$("form.oplan").forEach(function(f){ f.addEventListener("submit",function(e){
   e.preventDefault();
   var v=$("input",f).value.trim();
-  if(v){
-    if(/^@|instagram\.com/i.test(v)) $("#d-ig").value=v;
-    else if(/^https?:|^www\.|\.[a-z]{2,}(\/|$)/i.test(v)) $("#d-web").value=v;
-    else $("#d-co").value=v;
-  }
+  if(v) $("#d-co").value=v;
   openSheet(true,"Ibgħatuli l-pjan imfassal għalija.");
 }); });
 
@@ -1208,14 +1183,16 @@ $$(".veil").forEach(function(v){ v.addEventListener("click",function(e){ if(e.ta
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeVeil(); });
 $("#details").addEventListener("submit",function(e){
   e.preventDefault();
-  var co=$("#d-co").value.trim(), ph=$("#d-ph").value.replace(/\D/g,""), em=$("#d-em").value.trim(), miss=[];
-  if(!co) miss.push("isem in-negozju tiegħek"); if(ph.length<8) miss.push("numru tat-telefon"); if(em&&!/^\S+@\S+\.\S+$/.test(em)) miss.push("email valida");
-  var err=$("#derr"); if(miss.length){ err.textContent="Żid "+miss.join(", ").replace(/, ([^,]*)$/," u $1")+" biex it-tim tiegħek ikun jista' jikkuntattjak."; err.hidden=false; return; }
+  var co=$("#d-co").value.trim(), con=$("#d-ph").value.trim(), miss=[];
+  /* one box takes either: an email, or a phone number of 8 digits or more */
+  var reach=/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(con)||con.replace(/\S*@\S*/g,"").replace(/\D/g,"").length>=8;
+  if(!co) miss.push("ismek jew isem in-negozju tiegħek"); if(!reach) miss.push("numru tat-telefon jew email");
+  var err=$("#derr"); if(miss.length){ err.textContent="Żid "+miss.join(", ").replace(/, ([^,]*)$/," u $1")+" biex it-tim tiegħek ikun jista' jikkuntattjak."; err.hidden=false; $(co?"#d-ph":"#d-co").focus(); return; }
   err.hidden=true; $("#details").hidden=true; $("#done").hidden=false;
-  var msg=[planMode?"Hello OARC. Ibgħatuli l-pjan imfassal għalija (tim ta' €500).":"Hello OARC. Irrid it-tim ta' €500.","Negozju: "+co,"Telefon: "+$("#d-ph").value,"Email: "+em,"Websajt: "+($("#d-web").value||""),"Instagram: "+($("#d-ig").value||""),"Talba: "+((document.getElementById("need")&&document.getElementById("need").value)||"")].join("\n");
+  var msg=[planMode?"Hello OARC. Ibgħatuli l-pjan imfassal għalija (tim ta' €500).":"Hello OARC. Irrid it-tim ta' €500.","Isem: "+co,"Telefon jew email: "+con].concat(ask?["Talba: "+ask]:[]).join("\n");
   var wurl="https://wa.me/35679711799?text="+encodeURIComponent(msg); $("#dwa").href=wurl;
   var sendFailed=function(){ $("#dtitle").textContent='Kważi lesti.'; $("#dfine").textContent='Ma waslitx fl-inbox tagħna. Agħfas ibgħat fuq WhatsApp biex tasal għand it-tim tiegħek.'; };
-  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (MT)",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer-mt"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
+  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:con,service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (MT)",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer-mt"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
   window.open(wurl,"_blank","noopener");
 });
 
