@@ -424,11 +424,8 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
 .lede{margin-top:8px;font-size:15.5px;color:var(--mute)}
 .fld{display:block;margin-top:14px}
 .fld>span{display:block;margin-bottom:7px;font:600 14px/1 var(--ui)}
-.fld em{font-style:normal;font-weight:500;color:var(--soft)}
-.fld input,.fld textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#F7F9F2;font:500 16px var(--ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.fld textarea{height:auto;min-height:76px;padding:12px 14px;line-height:1.45;resize:none}
-.fld input:focus,.fld textarea:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(10,33,31,.08)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld input{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#F7F9F2;font:500 16px var(--ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(10,33,31,.08)}
 .err{margin-top:12px;font-size:14px;color:#B42318}
 .wide{width:100%;margin-top:18px}
 .fine{margin-top:12px;text-align:center;font-size:14px;color:var(--soft)}
@@ -531,7 +528,6 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
   .dl li{padding:0 0 28px 26px}
   .dl li::before{left:-5px;top:2px}
   .acc p{padding-right:8px}
-  .two{grid-template-columns:minmax(0,1fr)}
   .veil{align-items:flex-end;padding:0}
   .sheet{width:100%;max-height:92dvh;border-radius:24px 24px 0 0;padding:28px 20px 22px}
   .fgrid .wa2{width:min(520px,100%)}
@@ -866,7 +862,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
       <h3>Il tuo budget, <span class="nw">più lavoro fatto.</span></h3>
       <p>Spendi già €2,000 o più al mese in marketing? Scegli un team costruito attorno a te. Veniamo da te, pianifichiamo insieme e ti mostriamo con precisione cosa compra il tuo budget.</p>
       <ul><li>Gruppi con più di una sede</li><li>Uno strategist da te ogni settimana</li><li>Più riprese, più canali, più contenuti</li><li>Lanci, grandi campagne e vendite all’estero</li></ul>
-      <button class="btn btn-k" type="button" data-start data-fill="Spendiamo circa €___ al mese in marketing. Cosa otterremmo con voi?">Parla con noi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn btn-k" type="button" data-start data-fill="Spendiamo già €2,000 o più al mese in marketing. Cosa otterremmo con voi?">Parla con noi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>
   </div>
   <p class="swipe" aria-hidden="true">Scorri per vedere altro <span>→</span></p>
@@ -1009,7 +1005,7 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <h2 class="h2 ln">Basta pagare migliaia. <br><i>Scegli il tuo partner <span class="nw">di crescita.</span></i></h2>
     <div class="fgrid ln">
       <form class="oplan" id="oplan2" novalidate>
-        <label class="sr" for="o-site2">Il tuo sito web, Instagram o il nome della tua attività</label>
+        <label class="sr" for="o-site2">Il tuo sito web o il nome della tua attività</label>
         <input id="o-site2" autocomplete="url" enterkeyhint="go" placeholder="Sito web o nome dell’attività">
         <button class="btn btn-y" type="submit" data-get-my-plan>Voglio il mio piano <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
@@ -1031,16 +1027,8 @@ details[open] .pm::after{transform:rotate(0);opacity:0}
     <form id="details" novalidate>
       <h3 id="dt">Dove può contattarti il tuo team?</h3>
       <p class="lede">Ti contattiamo oggi per fissare una visita.</p>
-      <label class="fld" for="d-co"><span>Nome dell’attività</span><input id="d-co" autocomplete="organization" required></label>
-      <div class="two">
-        <label class="fld" for="d-ph"><span>Telefono</span><input id="d-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+356" required></label>
-        <label class="fld" for="d-em"><span>Email <em>facoltativa</em></span><input id="d-em" type="email" inputmode="email" autocomplete="email"></label>
-      </div>
-      <div class="two">
-        <label class="fld" for="d-web"><span>Sito web <em>facoltativo</em></span><input id="d-web" inputmode="url" autocomplete="url"></label>
-        <label class="fld" for="d-ig"><span>Instagram <em>facoltativo</em></span><input id="d-ig" placeholder="@"></label>
-      </div>
-      <label class="fld" for="need"><span>Cosa vuoi far crescere? <em>facoltativo</em></span><textarea id="need" rows="2"></textarea></label>
+      <label class="fld" for="d-co"><span>Nome o attività</span><input id="d-co" autocomplete="name" autocapitalize="words" required></label>
+      <label class="fld" for="d-ph"><span>Telefono o email</span><input id="d-ph" inputmode="email" autocomplete="tel" autocapitalize="none" spellcheck="false" required></label>
       <p class="err" id="derr" hidden></p>
       <button class="btn btn-k wide" type="submit">Invia al mio team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="fine">Usiamo questi dati solo per contattarti sulla tua richiesta.</p>
@@ -1156,18 +1144,9 @@ if(dash){
   }
 }
 
-/* the one open question lives in the details sheet */
-var need=$("#need");
-function grow(){ need.style.height="auto"; need.style.height=Math.min(need.scrollHeight,220)+"px"; }
-need.addEventListener("input",grow);
-
 /* the sheet asks "where should your team reach you?", or "where should we send your plan?" for a plan */
-var dt=$("#dt"), dtTeam=dt.textContent, planMode=false, autoNeed="";
+var dt=$("#dt"), dtTeam=dt.textContent, planMode=false, ask="";
 function sheetFor(plan){ planMode=plan; dt.textContent=plan?"Dove ti mandiamo il tuo piano?":dtTeam; }
-/* buttons may write the wish for them, but never over something they typed */
-function fillNeed(t){
-  if(!need.value||need.value===autoNeed){ need.value=t||""; autoNeed=t||""; }
-}
 function focusFirst(){
   var first=["#d-co","#d-ph"].map(function(s){ return $(s); }).filter(function(x){ return !x.value.trim(); })[0]||$("#d-ph");
   setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(err){} },60);
@@ -1175,26 +1154,22 @@ function focusFirst(){
 
 /* the form always comes back ready, even after a send, with what they typed still there */
 function openSheet(plan,fill){
-  closeAll(); sheetFor(plan); fillNeed(fill);
+  closeAll(); sheetFor(plan); ask=fill||"";
   $("#details").hidden=false; $("#done").hidden=true; $("#derr").hidden=true;
-  openVeil($("#veil")); grow(); focusFirst();
+  openVeil($("#veil")); focusFirst();
 }
 
-/* every team button opens the details sheet; data-plan opens it for a plan, data-fill writes the wish */
+/* every team button opens the details sheet; data-plan opens it for a plan, data-fill says what they asked for */
 $$("[data-start]").forEach(function(b){ b.addEventListener("click",function(){
   var plan=b.hasAttribute("data-plan");
   openSheet(plan,b.getAttribute("data-fill")||(plan?"Mandatemi il mio piano su misura.":""));
 }); });
 
-/* the plan bar at the close: what they type goes into the right field (website, Instagram or company name) */
+/* the plan bar at the close: what they type is their name or company */
 $$("form.oplan").forEach(function(f){ f.addEventListener("submit",function(e){
   e.preventDefault();
   var v=$("input",f).value.trim();
-  if(v){
-    if(/^@|instagram\.com/i.test(v)) $("#d-ig").value=v;
-    else if(/^https?:|^www\.|\.[a-z]{2,}(\/|$)/i.test(v)) $("#d-web").value=v;
-    else $("#d-co").value=v;
-  }
+  if(v) $("#d-co").value=v;
   openSheet(true,"Mandatemi il mio piano su misura.");
 }); });
 
@@ -1208,14 +1183,16 @@ $$(".veil").forEach(function(v){ v.addEventListener("click",function(e){ if(e.ta
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeVeil(); });
 $("#details").addEventListener("submit",function(e){
   e.preventDefault();
-  var co=$("#d-co").value.trim(), ph=$("#d-ph").value.replace(/\D/g,""), em=$("#d-em").value.trim(), miss=[];
-  if(!co) miss.push("il nome della tua attività"); if(ph.length<8) miss.push("un numero di telefono"); if(em&&!/^\S+@\S+\.\S+$/.test(em)) miss.push("un’email valida");
-  var err=$("#derr"); if(miss.length){ err.textContent="Aggiungi "+miss.join(", ").replace(/, ([^,]*)$/," e $1")+", così il tuo team può contattarti."; err.hidden=false; return; }
+  var co=$("#d-co").value.trim(), con=$("#d-ph").value.trim(), miss=[];
+  /* one box takes either: an email, or a phone number of 8 digits or more */
+  var reach=/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(con)||con.replace(/\S*@\S*/g,"").replace(/\D/g,"").length>=8;
+  if(!co) miss.push("il tuo nome o quello della tua attività"); if(!reach) miss.push("un telefono o un’email");
+  var err=$("#derr"); if(miss.length){ err.textContent="Aggiungi "+miss.join(", ").replace(/, ([^,]*)$/," e $1")+", così il tuo team può contattarti."; err.hidden=false; $(co?"#d-ph":"#d-co").focus(); return; }
   err.hidden=true; $("#details").hidden=true; $("#done").hidden=false;
-  var msg=[planMode?"Ciao OARC. Mandatemi il mio piano su misura (team da €500).":"Ciao OARC. Voglio il team da €500.","Attività: "+co,"Telefono: "+$("#d-ph").value,"Email: "+em,"Sito web: "+($("#d-web").value||""),"Instagram: "+($("#d-ig").value||""),"Richiesta: "+((document.getElementById("need")&&document.getElementById("need").value)||"")].join("\n");
+  var msg=[planMode?"Ciao OARC. Mandatemi il mio piano su misura (team da €500).":"Ciao OARC. Voglio il team da €500.","Nome o attività: "+co,"Telefono o email: "+con].concat(ask?["Richiesta: "+ask]:[]).join("\n");
   var wurl="https://wa.me/35679711799?text="+encodeURIComponent(msg); $("#dwa").href=wurl;
   var sendFailed=function(){ $("#dtitle").textContent='Ci siamo quasi.'; $("#dfine").textContent='La nostra casella non l’ha ricevuto. Premi invia su WhatsApp così arriva al tuo team.'; };
-  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:$("#d-ph").value+(em?" · "+em:""),service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (IT)",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer-it"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
+  try{ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({name:co,contact:con,service:"€500 team (offer page)",source:"/aeo/digital-marketing-agency-malta (IT)",transcript:msg})}).then(function(r){ if(!r.ok){ sendFailed(); return; } try{ window.dispatchEvent(new CustomEvent("oarc:lead",{detail:{form:"offer-it"}})); }catch(e){} }).catch(sendFailed); }catch(err){ sendFailed(); }
   window.open(wurl,"_blank","noopener");
 });
 
