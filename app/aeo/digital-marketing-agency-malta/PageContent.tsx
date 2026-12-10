@@ -41,7 +41,7 @@ export default function PageContent({
     <Layout navTheme="light">
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap"
       />
       <style dangerouslySetInnerHTML={{ __html: css }} />
       {/* Phones: room under the page for the fixed WhatsApp + Call bar, so it never covers the price, text or footer,
