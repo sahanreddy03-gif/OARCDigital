@@ -62,31 +62,27 @@ function memoryConsume(key: string): { allowed: boolean; retryAfterSeconds: numb
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
+/** Counts in this server's memory: used when there is no database, or when it cannot be reached. */
+function memoryLimit(contactServiceKey: string, ipKey: string): AgentAccessRateLimitResult {
+  const contactResult = memoryConsume(contactServiceKey);
+  if (!contactResult.allowed) return { ...contactResult, available: true };
+  return { ...memoryConsume(ipKey), available: true };
+}
+
 /**
- * Production requests fail closed when the durable counter cannot be checked.
- * Local development can use the bounded in-memory fallback to keep the
- * endpoint usable without DATABASE_URL.
+ * The site runs without DATABASE_URL, so the in-memory count is the normal one. It is per
+ * server instance, which is looser than a shared count, but an enquiry must never be
+ * refused only because the counter is missing.
  */
 export async function consumeAgentAccessRateLimit(
   input: AgentAccessRateLimitInput,
 ): Promise<AgentAccessRateLimitResult> {
-  const production = process.env.NODE_ENV === "production";
   const ipKey = digest(`agent-access:ip:${normalise(input.ipAddress)}`);
   const contactServiceKey = digest(
     `agent-access:contact-service:${normalise(input.contact)}:${normalise(input.service)}`,
   );
 
-  if (!process.env.DATABASE_URL) {
-    if (production) return { allowed: false, available: false, retryAfterSeconds: 0 };
-    const contactResult = memoryConsume(contactServiceKey);
-    if (!contactResult.allowed) return { ...contactResult, available: true };
-    const ipResult = memoryConsume(ipKey);
-    return {
-      allowed: ipResult.allowed,
-      available: true,
-      retryAfterSeconds: Math.max(contactResult.retryAfterSeconds, ipResult.retryAfterSeconds),
-    };
-  }
+  if (!process.env.DATABASE_URL) return memoryLimit(contactServiceKey, ipKey);
 
   try {
     // Check the stable contact/service key first, then the address key. Both
@@ -101,14 +97,6 @@ export async function consumeAgentAccessRateLimit(
       retryAfterSeconds: Math.max(contactResult.retryAfterSeconds, ipResult.retryAfterSeconds),
     };
   } catch {
-    if (production) return { allowed: false, available: false, retryAfterSeconds: 0 };
-    const contactResult = memoryConsume(contactServiceKey);
-    if (!contactResult.allowed) return { ...contactResult, available: true };
-    const ipResult = memoryConsume(ipKey);
-    return {
-      allowed: ipResult.allowed,
-      available: true,
-      retryAfterSeconds: Math.max(contactResult.retryAfterSeconds, ipResult.retryAfterSeconds),
-    };
+    return memoryLimit(contactServiceKey, ipKey);
   }
 }
