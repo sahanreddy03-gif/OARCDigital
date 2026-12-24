@@ -43,7 +43,8 @@ export async function POST(request: NextRequest) {
       );
     }
     const response = NextResponse.json({ success: true, emailed: submission.emailed, lead: submission.lead });
-    sendMetaLead(request, response, { contact: result.data.contact, _gotcha: body._gotcha ? "1" : "" });
+    // followUp: the same chat visitor adding another detail. Emailed, but not a second lead for Meta.
+    if (!body.followUp) sendMetaLead(request, response, { contact: result.data.contact, _gotcha: body._gotcha ? "1" : "" });
     return response;
   } catch {
     console.error("Lead capture error");

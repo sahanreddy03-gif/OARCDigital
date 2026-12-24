@@ -9,6 +9,7 @@ import { checkInstantResponse } from '@/lib/instantResponses';
 import { getRandomGreeting, H360_SUGGESTIONS } from '@/lib/arc/arcPromptShared';
 import { NAP } from "@/lib/seo/nap";
 import { announceLead } from "@/lib/leadHandoff";
+import { contactsIn, nameIn } from "@/lib/arc/chatContacts";
 
 interface Message {
   id: string;
@@ -23,16 +24,6 @@ interface ARCChatProps {
   isMobile: boolean;
   initialPrompt?: string | null;
   contextMode?: 'default' | 'h360';
-}
-
-const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
-const PHONE_RE = /(\+?\d[\d\s().-]{6,}\d)/;
-function extractContact(text: string): string | null {
-  const e = text.match(EMAIL_RE);
-  if (e) return e[0];
-  const p = text.match(PHONE_RE);
-  if (p) return p[0].trim();
-  return null;
 }
 
 const MALTA_PHONE = NAP.phoneE164;
@@ -64,9 +55,9 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
   const [isStreaming, setIsStreaming]     = useState(false);
   const [followups, setFollowups]         = useState<string[]>([]);
   const [hasStarted, setHasStarted]       = useState(false);
-  const [proactiveLeadSent, setProactiveLeadSent] = useState(false);
-  // Contact details whose send failed: tried again with the visitor's next message.
-  const unsentContactRef = useRef<string | null>(null);
+  // Contact details already on their way to the team.
+  const sentContactsRef = useRef<Set<string>>(new Set());
+  const leadAnnouncedRef = useRef(false);
 
   const initialPromptSentRef = useRef(false);
   const messagesEndRef        = useRef<HTMLDivElement>(null);
@@ -118,27 +109,37 @@ export function ARCChat({ onClose, isMobile, initialPrompt, contextMode = 'defau
     setInput('');
     setFollowups([]);
 
-    // Proactive contact capture
-    const contact = extractContact(messageText) ?? unsentContactRef.current;
-    if (contact && (!proactiveLeadSent || unsentContactRef.current)) {
-      setProactiveLeadSent(true);
-      unsentContactRef.current = null;
+    // Contact capture: each new email or phone number is sent to the team, together with
+    // everything given so far. Whatever failed to send goes again with the next message.
+    const typed = newMessages.filter(m => m.isUser).map(m => m.content);
+    const contacts = contactsIn(typed);
+    const unsent = contacts.filter(c => !sentContactsRef.current.has(c));
+    if (unsent.length) {
+      const firstSend = !leadAnnouncedRef.current;
+      unsent.forEach(c => sentContactsRef.current.add(c));
+      const failed = () => unsent.forEach(c => sentContactsRef.current.delete(c));
       void fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
         body: JSON.stringify({
-          name: 'Website visitor',
-          contact,
+          name: nameIn(typed) ?? 'Website visitor',
+          contact: contacts.join(' · '),
           service: 'ARC Chat',
           source: 'ARC Chat — proactive',
-          transcript: newMessages.map(m => `${m.isUser ? 'USER' : 'ARC'}: ${m.content}`).join('\n\n'),
+          followUp: !firstSend,
+          transcript: newMessages.map(m => `${m.isUser ? 'USER' : 'ARC'}: ${m.content}`).join('\n\n').slice(-12000),
         }),
       })
         .then((res) => {
-          if (res.ok) announceLead('arc-chat');
-          else unsentContactRef.current = contact;
+          if (!res.ok) { failed(); return; }
+          // One visitor counts as one lead, however many details they add.
+          if (!leadAnnouncedRef.current) {
+            leadAnnouncedRef.current = true;
+            announceLead('arc-chat');
+          }
         })
-        .catch(() => { unsentContactRef.current = contact; });
+        .catch(failed);
     }
 
     // Fast path: local instant response
